@@ -132,6 +132,8 @@ The workflow is `.github/workflows/review-site.yml`. It installs dependencies an
 | Tracking by reference and phone number | Tours or careers added after the last snapshot |
 | Careers application form (accepts, sends nothing) | |
 
+A small dark tag in the corner (bottom right on desktop, under the header on phones) reminds reviewers that nothing is sent and gives the sign-in code. It fades out as soon as the page scrolls and comes back at the top.
+
 Everything a reviewer does is kept in their browser (localStorage). To start fresh, clear site data for the review site.
 
 **Updating the tours and careers shown.** The review build reads a snapshot of the seeded database (`apps/web/src/demo/snapshot.json`). After changing tours or postings locally, refresh it:

@@ -4,6 +4,7 @@
 // from the demo store, since a static host has no session or database.
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Info } from "@vizamore/ui/icons";
 import { buttonClass } from "@vizamore/ui";
 import { EnquiryBoard, type BoardLead } from "@/components/account/enquiry-board";
 import { LiveUpdatesPrompt } from "@/components/account/live-updates";
@@ -103,10 +104,26 @@ export function DemoTrack() {
 }
 
 /** A quiet note so reviewers know nothing is really sent. */
+/**
+ * The review build's note: a small tag in a corner that fades out once the
+ * page scrolls and comes back at the top. It never takes a click.
+ */
 export function DemoBanner() {
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setHidden(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <p className="pointer-events-none fixed bottom-[calc(var(--tabbar-h,0px)+12px)] left-1/2 z-[85] -translate-x-1/2 whitespace-nowrap rounded-pill bg-deep/90 px-4 py-2 text-xs font-semibold text-snow shadow-lg max-lg:bottom-auto max-lg:top-[88px]">
-      Review build: nothing is sent. Sign-in code {DEMO_CODE}.
+    <p
+      aria-hidden={hidden || undefined}
+      className={`pointer-events-none fixed right-4 top-[84px] z-[85] flex items-center gap-1.5 rounded-pill bg-deep/85 px-3 py-1.5 text-xs font-semibold text-snow shadow-md transition-[opacity,transform] duration-300 motion-reduce:transition-none lg:bottom-4 lg:right-5 lg:top-auto ${hidden ? "translate-y-1 opacity-0" : "opacity-100"}`}
+    >
+      <Info aria-hidden className="size-3.5 text-sky-300" />
+      Review build, nothing is sent. Code <span className="font-data">{DEMO_CODE}</span>
     </p>
   );
 }

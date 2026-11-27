@@ -51,6 +51,8 @@
 
 - [x] Footer credit: "Designed by Shine Labs Innovations" linking to www.shinelabsinnovations.com (new tab)
 
+- [x] Review build: the "nothing is sent, sign-in code" note is a small corner tag (bottom right on desktop, under the header on phones) that fades out on scroll and returns at the top
+
 ## Open
 - [ ] Generate production VAPID keys and test push on real devices
 - [ ] Virus scanning for shared files (ClamAV on the server) before launch
