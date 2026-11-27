@@ -1,0 +1,121 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Vizamore design tokens (W3C Design Tokens format). Import into Figma Tokens Studio, Style Dictionary, etc.",
+  "brand": {
+    "sky-blue":    { "$type": "color", "$value": "#0593C6", "$description": "Primary" },
+    "snowy-white": { "$type": "color", "$value": "#FEFDFE", "$description": "Primary" },
+    "coral-red":   { "$type": "color", "$value": "#FD614B", "$description": "Accent" },
+    "deep-sea":    { "$type": "color", "$value": "#0A1E2B", "$description": "Ink / text color (derived)" }
+  },
+  "color": {
+    "sky": {
+      "50":  { "$type": "color", "$value": "#EEF7FB" },
+      "100": { "$type": "color", "$value": "#DAEFF6" },
+      "200": { "$type": "color", "$value": "#B4DFEE" },
+      "300": { "$type": "color", "$value": "#82C9E3" },
+      "400": { "$type": "color", "$value": "#44AED4" },
+      "500": { "$type": "color", "$value": "#0593C6" },
+      "600": { "$type": "color", "$value": "#067EAA" },
+      "700": { "$type": "color", "$value": "#07698E" },
+      "800": { "$type": "color", "$value": "#085472" },
+      "900": { "$type": "color", "$value": "#093F56" }
+    },
+    "coral": {
+      "50":  { "$type": "color", "$value": "#FFF4F2" },
+      "100": { "$type": "color", "$value": "#FFE7E4" },
+      "200": { "$type": "color", "$value": "#FED0C9" },
+      "300": { "$type": "color", "$value": "#FEB0A5" },
+      "400": { "$type": "color", "$value": "#FE8978" },
+      "500": { "$type": "color", "$value": "#FD614B" },
+      "600": { "$type": "color", "$value": "#E0523D" },
+      "700": { "$type": "color", "$value": "#C34230" },
+      "800": { "$type": "color", "$value": "#A53322" },
+      "900": { "$type": "color", "$value": "#882315" }
+    },
+    "neutral": {
+      "0":   { "$type": "color", "$value": "#FEFDFE" },
+      "50":  { "$type": "color", "$value": "#F7FAFC" },
+      "100": { "$type": "color", "$value": "#EFF5F8" },
+      "200": { "$type": "color", "$value": "#E3EAEF" },
+      "300": { "$type": "color", "$value": "#C9D4DC" },
+      "400": { "$type": "color", "$value": "#9AAAB6" },
+      "500": { "$type": "color", "$value": "#5F717E" },
+      "600": { "$type": "color", "$value": "#4E5F6C" },
+      "700": { "$type": "color", "$value": "#36454F" },
+      "800": { "$type": "color", "$value": "#1F2E39" },
+      "900": { "$type": "color", "$value": "#0A1E2B" }
+    },
+    "status": {
+      "success":    { "$type": "color", "$value": "#1F7A4F" },
+      "success-bg": { "$type": "color", "$value": "#E8F5EE" },
+      "warning":    { "$type": "color", "$value": "#9A5B00" },
+      "warning-bg": { "$type": "color", "$value": "#FFF4E0" },
+      "error":      { "$type": "color", "$value": "#B3261E" },
+      "error-bg":   { "$type": "color", "$value": "#FDECEA" },
+      "info":       { "$type": "color", "$value": "{color.sky.700}" },
+      "info-bg":    { "$type": "color", "$value": "{color.sky.50}" }
+    }
+  },
+  "semantic": {
+    "bg":             { "$type": "color", "$value": "{brand.snowy-white}" },
+    "surface":        { "$type": "color", "$value": "#FFFFFF" },
+    "surface-soft":   { "$type": "color", "$value": "{color.sky.50}" },
+    "text":           { "$type": "color", "$value": "{brand.deep-sea}" },
+    "text-muted":     { "$type": "color", "$value": "{color.neutral.600}" },
+    "text-subtle":    { "$type": "color", "$value": "{color.neutral.500}" },
+    "link":           { "$type": "color", "$value": "{color.sky.700}" },
+    "primary":        { "$type": "color", "$value": "{color.sky.600}" },
+    "primary-hover":  { "$type": "color", "$value": "{color.sky.700}" },
+    "brand-fill":     { "$type": "color", "$value": "{color.sky.500}" },
+    "accent":         { "$type": "color", "$value": "{color.coral.500}" },
+    "accent-on":      { "$type": "color", "$value": "{brand.deep-sea}" },
+    "accent-strong":  { "$type": "color", "$value": "{color.coral.700}" },
+    "border":         { "$type": "color", "$value": "{color.neutral.200}" },
+    "focus-ring":     { "$type": "color", "$value": "{color.sky.500}" }
+  },
+  "font": {
+    "family": {
+      "primary": { "$type": "fontFamily", "$value": ["Nunito", "Segoe UI", "system-ui", "sans-serif"], "$description": "System font — UI, headings, body" },
+      "accent":  { "$type": "fontFamily", "$value": ["Charm", "cursive"], "$description": "Accent script — short flourishes only, min 24px" },
+      "meta":    { "$type": "fontFamily", "$value": ["Signika", "Nunito", "sans-serif"], "$description": "Tertiary — labels, data, figures; use cautiously" }
+    },
+    "weight": {
+      "regular":   { "$type": "fontWeight", "$value": 400 },
+      "semibold":  { "$type": "fontWeight", "$value": 600 },
+      "bold":      { "$type": "fontWeight", "$value": 700 },
+      "extrabold": { "$type": "fontWeight", "$value": 800 }
+    },
+    "size": {
+      "xs":   { "$type": "dimension", "$value": "12px" },
+      "sm":   { "$type": "dimension", "$value": "14px" },
+      "base": { "$type": "dimension", "$value": "16px" },
+      "md":   { "$type": "dimension", "$value": "18px" },
+      "lg":   { "$type": "dimension", "$value": "20px" },
+      "xl":   { "$type": "dimension", "$value": "24px" },
+      "2xl":  { "$type": "dimension", "$value": "30px" },
+      "3xl":  { "$type": "dimension", "$value": "36px" },
+      "4xl":  { "$type": "dimension", "$value": "48px" },
+      "5xl":  { "$type": "dimension", "$value": "60px" },
+      "6xl":  { "$type": "dimension", "$value": "72px" }
+    }
+  },
+  "radius": {
+    "sm":   { "$type": "dimension", "$value": "6px" },
+    "md":   { "$type": "dimension", "$value": "12px" },
+    "lg":   { "$type": "dimension", "$value": "20px" },
+    "xl":   { "$type": "dimension", "$value": "32px" },
+    "pill": { "$type": "dimension", "$value": "999px" }
+  },
+  "space": {
+    "1":  { "$type": "dimension", "$value": "4px" },
+    "2":  { "$type": "dimension", "$value": "8px" },
+    "3":  { "$type": "dimension", "$value": "12px" },
+    "4":  { "$type": "dimension", "$value": "16px" },
+    "5":  { "$type": "dimension", "$value": "24px" },
+    "6":  { "$type": "dimension", "$value": "32px" },
+    "7":  { "$type": "dimension", "$value": "48px" },
+    "8":  { "$type": "dimension", "$value": "64px" },
+    "9":  { "$type": "dimension", "$value": "96px" },
+    "10": { "$type": "dimension", "$value": "128px" }
+  }
+}

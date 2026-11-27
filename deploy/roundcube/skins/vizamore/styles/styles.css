@@ -1,0 +1,2017 @@
+/**
+ * Vizamore: the Roundcube skin for mail.vizamore.com.
+ * An Elastic overlay built on Shine Labs' Vizamore skin structure, recoloured
+ * to the Vizamore brand kit (Sky Blue, Snowy White, a Coral spark, Deep Sea
+ * ink), set in self-hosted Nunito, with a liquid-glass sign-in page.
+ *
+ * Install: deploy/roundcube/README.md. After editing this file, copy it to
+ * styles.min.css (Roundcube loads the .min file).
+ */
+
+@import url("../../elastic/styles/styles.min.css");
+
+@font-face {
+	font-family: "Nunito";
+	font-style: normal;
+	font-weight: 200 1000;
+	font-display: swap;
+	src: url("../fonts/nunito-latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+	font-family: "Nunito";
+	font-style: normal;
+	font-weight: 200 1000;
+	font-display: swap;
+	src: url("../fonts/nunito-latin-ext.woff2") format("woff2");
+	unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Palette (brand-kit/tokens/vizamore-tokens.css)
+ * ------------------------------------------------------------------ */
+
+:root {
+	--gl-font: Nunito, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+
+	--gl-page-bg: #eef7fb;
+	--gl-surface: #ffffff;
+	--gl-surface-2: #f7fafc;
+	--gl-text: #0a1e2b;
+	--gl-text-2: #4e5f6c;
+	--gl-border: #e3eaef;
+	--gl-pane-shadow: 0 1px 2px rgba(10, 30, 43, .06), 0 4px 12px rgba(10, 30, 43, .06);
+
+	--gl-accent: #067eaa;
+	--gl-accent-hover: #07698e;
+	--gl-accent-contrast: #fefdfe;
+	--gl-accent-soft: #daeff6;
+	--gl-ring: rgba(5, 147, 198, .28);
+
+	--gl-hover: #eff5f8;
+	--gl-selected-bg: #daeff6;
+	--gl-selected-text: #085472;
+	--gl-search-bg: #eef7fb;
+
+	--gl-rail-fg: #36454f;
+	--gl-rail-hover: #daeff6;
+	--gl-rail-active-bg: #0a1e2b;
+	--gl-rail-active-fg: #fefdfe;
+
+	--gl-badge-bg: #fd614b;
+	--gl-badge-fg: #0a1e2b;
+	--gl-unread-dot: #fd614b;
+	--gl-row-read-bg: rgba(10, 30, 43, .035);
+
+	--gl-menu-bg: #ffffff;
+	--gl-input-bg: #ffffff;
+	--gl-danger: #b3261e;
+	--gl-warning: #9a5b00;
+	--gl-success: #1f7a4f;
+	--gl-on-danger: #ffffff;
+	--gl-on-warning: #ffffff;
+	--gl-on-success: #ffffff;
+	--gl-flag: #e0523d;
+	--gl-scroll: #b4dfee;
+	--gl-check-bg: #067eaa;
+
+	--gl-list-canvas: #ffffff;
+	--gl-card-read: #f3f8fb;
+	--gl-card-unread: #e3f1f7;
+	--gl-card-hover: #e8f3f9;
+	--gl-dialog-shadow: 0 16px 40px rgba(10, 30, 43, .18);
+}
+
+html.dark-mode {
+	--gl-page-bg: #0a1e2b;
+	--gl-surface: #12293a;
+	--gl-surface-2: #0f2333;
+	--gl-text: #fefdfe;
+	--gl-text-2: #c9d4dc;
+	--gl-border: #233a4b;
+	--gl-pane-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 2px 10px rgba(0, 0, 0, .25);
+
+	--gl-accent: #44aed4;
+	--gl-accent-hover: #82c9e3;
+	--gl-accent-contrast: #0a1e2b;
+	--gl-accent-soft: rgba(68, 174, 212, .16);
+	--gl-ring: rgba(68, 174, 212, .35);
+
+	--gl-hover: rgba(254, 253, 254, .06);
+	--gl-selected-bg: #093f56;
+	--gl-selected-text: #b4dfee;
+	--gl-search-bg: rgba(254, 253, 254, .08);
+
+	--gl-rail-fg: #c9d4dc;
+	--gl-rail-hover: rgba(254, 253, 254, .07);
+	--gl-rail-active-bg: #44aed4;
+	--gl-rail-active-fg: #0a1e2b;
+
+	--gl-badge-bg: #fd614b;
+	--gl-badge-fg: #0a1e2b;
+	--gl-unread-dot: #fd614b;
+	--gl-row-read-bg: rgba(0, 0, 0, .14);
+
+	--gl-menu-bg: #12293a;
+	--gl-input-bg: #0f2333;
+	--gl-danger: #f28b82;
+	--gl-warning: #fdd663;
+	--gl-success: #81c995;
+	--gl-on-danger: #0a1e2b;
+	--gl-on-warning: #0a1e2b;
+	--gl-on-success: #0a1e2b;
+	--gl-flag: #fd614b;
+	--gl-scroll: #2a4b61;
+	--gl-check-bg: #44aed4;
+
+	--gl-list-canvas: #12293a;
+	--gl-card-read: #183348;
+	--gl-card-unread: #1f3f57;
+	--gl-card-hover: #1c3a50;
+	--gl-dialog-shadow: 0 16px 40px rgba(0, 0, 0, .55);
+}
+
+/* ------------------------------------------------------------------ *
+ *  Base
+ * ------------------------------------------------------------------ */
+
+body,
+html.dark-mode body {
+	font-family: var(--gl-font);
+	color: var(--gl-text);
+	background-color: var(--gl-page-bg);
+}
+
+.btn, .form-control, .input-group-text, .custom-select, input, button, select, textarea {
+	font-family: var(--gl-font);
+}
+
+a, html.dark-mode a { color: var(--gl-accent); }
+a:hover, html.dark-mode a:hover { color: var(--gl-accent-hover); }
+
+html { scrollbar-color: var(--gl-scroll) transparent; }
+html.dark-mode { scrollbar-color: var(--gl-scroll) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+	background: var(--gl-scroll);
+	border-radius: 99px;
+	border: 3px solid transparent;
+	background-clip: padding-box;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Gmail's icon set (Material Symbols) on the most visible icons:
+ *  the left task rail, the message toolbar, folder rows and search.
+ *  Elastic ships FontAwesome glyphs via a `content: <codepoint>` + a
+ *  shared `font-family: 'Icons'` (aliased to FontAwesome) on `:before`.
+ *
+ *  These were originally swapped to a Material Symbols *ligature* font
+ *  loaded from Google Fonts — but that's a second external network
+ *  dependency (see the Roboto comment above) and it silently broke on
+ *  any host that blocks it: no fallback glyph, just literal text like
+ *  "reply_all" rendered at codepoint size, or nothing at all depending
+ *  on the browser. Self-hosted SVGs applied as a `mask-image` have no
+ *  font to fail to load, and recolor for free via `currentColor`, so
+ *  a single rule set now covers both light and dark mode. */
+.menu a.mail:before,
+.menu a.contacts:before,
+.menu a.settings:before,
+.menu a.compose:before,
+.menu a.theme.dark:before,
+.menu a.theme.light:before,
+.menu a.about:before,
+.menu a.logout:before,
+.menu a.refresh:before,
+.menu a.reply:before,
+.menu a.reply-all:before,
+.menu a.reply.all:before,
+.menu a.reply.list:before,
+.menu a.forward:before,
+.menu a.forward.attachment:before,
+.menu a.forward.bounce:before,
+.menu a.forward.inline:before,
+.menu a.delete:before,
+.menu a.markmessage:before,
+.menu a.more:before,
+.menu a.dropdown:before,
+.menu a.search:before,
+.menu a.back:before,
+.menu a.prev:before,
+.menu a.print:before,
+.menu a.extwin:before,
+.menu a.download:before,
+.folderlist li.mailbox.inbox > a:before,
+.folderlist li.mailbox.trash a:before,
+.folderlist li.mailbox.drafts a:before,
+.folderlist li.mailbox.sent a:before,
+.folderlist li.mailbox.junk a:before,
+.folderlist li.mailbox.archive > a:before {
+	font-family: inherit;
+	content: "";
+	display: inline-block;
+	vertical-align: middle;
+	background-color: currentColor;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+}
+
+/* Elastic pins glyph boxes to a fixed height (`.font-icon-class` 1em, and
+   `.menu.toolbar a::before` 1.75rem) sized for FontAwesome's tight em box.
+   The masked SVGs are drawn full-bleed to their own viewBox instead of
+   sitting inside a font's em box, so give them an explicit square and
+   let mask-size:contain fit the artwork within it. Selector below is
+   written to outrank `.menu.toolbar a::before` (0,3,1) — but Elastic's
+   own `.menu.toolbar a::before{width:auto!important}` (sized for a
+   FontAwesome ligature, which has intrinsic width from its text content)
+   still wins on `!important` alone regardless of specificity or source
+   order. With `content:""` (no ligature text) and no `!important` of our
+   own, that resolved to `width:auto` on empty content — i.e. 0 — so
+   every masked icon rendered at zero size (invisible, not just
+   "not found"). Width/height need `!important` here too. */
+.menu.toolbar a:before,
+#taskmenu a:before,
+#mailtoolbar a:before,
+.folderlist li.mailbox > a:before,
+html.dark-mode .menu.toolbar a:before,
+html.dark-mode #taskmenu a:before,
+html.dark-mode #mailtoolbar a:before,
+html.dark-mode .folderlist li.mailbox > a:before {
+	width: 1.35em !important;
+	height: 1.35em !important;
+	line-height: 1;
+	overflow: visible;
+}
+
+.menu a.mail:before { -webkit-mask-image: url(../icons/mail.svg); mask-image: url(../icons/mail.svg); }
+.menu a.contacts:before { -webkit-mask-image: url(../icons/contacts.svg); mask-image: url(../icons/contacts.svg); }
+.menu a.settings:before { -webkit-mask-image: url(../icons/settings.svg); mask-image: url(../icons/settings.svg); }
+.menu a.compose:before { -webkit-mask-image: url(../icons/edit.svg); mask-image: url(../icons/edit.svg); }
+.menu a.theme.dark:before { -webkit-mask-image: url(../icons/dark_mode.svg); mask-image: url(../icons/dark_mode.svg); }
+.menu a.theme.light:before { -webkit-mask-image: url(../icons/light_mode.svg); mask-image: url(../icons/light_mode.svg); }
+.menu a.about:before { -webkit-mask-image: url(../icons/help.svg); mask-image: url(../icons/help.svg); }
+.menu a.logout:before { -webkit-mask-image: url(../icons/logout.svg); mask-image: url(../icons/logout.svg); }
+.menu a.refresh:before { -webkit-mask-image: url(../icons/refresh.svg); mask-image: url(../icons/refresh.svg); }
+.menu a.reply:before { -webkit-mask-image: url(../icons/reply.svg); mask-image: url(../icons/reply.svg); }
+.menu a.reply-all:before, .menu a.reply.all:before, .menu a.reply.list:before { -webkit-mask-image: url(../icons/reply_all.svg); mask-image: url(../icons/reply_all.svg); }
+.menu a.forward:before, .menu a.forward.attachment:before, .menu a.forward.bounce:before, .menu a.forward.inline:before { -webkit-mask-image: url(../icons/forward.svg); mask-image: url(../icons/forward.svg); }
+.menu a.delete:before { -webkit-mask-image: url(../icons/delete.svg); mask-image: url(../icons/delete.svg); }
+.menu a.markmessage:before { -webkit-mask-image: url(../icons/label.svg); mask-image: url(../icons/label.svg); }
+.menu a.more:before { -webkit-mask-image: url(../icons/more_vert.svg); mask-image: url(../icons/more_vert.svg); }
+.menu a.dropdown:before { -webkit-mask-image: url(../icons/arrow_drop_down.svg); mask-image: url(../icons/arrow_drop_down.svg); }
+.menu a.search:before { -webkit-mask-image: url(../icons/search.svg); mask-image: url(../icons/search.svg); }
+.menu a.back:before, .menu a.prev:before { -webkit-mask-image: url(../icons/arrow_back.svg); mask-image: url(../icons/arrow_back.svg); }
+.menu a.print:before { -webkit-mask-image: url(../icons/print.svg); mask-image: url(../icons/print.svg); }
+.menu a.extwin:before { -webkit-mask-image: url(../icons/open_in_new.svg); mask-image: url(../icons/open_in_new.svg); }
+.menu a.download:before { -webkit-mask-image: url(../icons/download.svg); mask-image: url(../icons/download.svg); }
+.folderlist li.mailbox.inbox > a:before { -webkit-mask-image: url(../icons/inbox.svg); mask-image: url(../icons/inbox.svg); }
+.folderlist li.mailbox.trash a:before { -webkit-mask-image: url(../icons/delete.svg); mask-image: url(../icons/delete.svg); }
+.folderlist li.mailbox.drafts a:before { -webkit-mask-image: url(../icons/edit_note.svg); mask-image: url(../icons/edit_note.svg); }
+.folderlist li.mailbox.sent a:before { -webkit-mask-image: url(../icons/send.svg); mask-image: url(../icons/send.svg); }
+.folderlist li.mailbox.junk a:before { -webkit-mask-image: url(../icons/report.svg); mask-image: url(../icons/report.svg); }
+.folderlist li.mailbox.archive > a:before { -webkit-mask-image: url(../icons/archive.svg); mask-image: url(../icons/archive.svg); }
+
+.searchbar form:before,
+html.dark-mode .searchbar form:before {
+	font-family: inherit;
+	content: "";
+	display: inline-block;
+	background-color: currentColor;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-image: url(../icons/search.svg);
+	mask-image: url(../icons/search.svg);
+}
+
+/* ------------------------------------------------------------------ *
+ *  Layout: floating rounded panes on the canvas
+ * ------------------------------------------------------------------ */
+
+#layout, html.dark-mode #layout {
+	background-color: var(--gl-page-bg);
+}
+
+@media screen and (min-width: 1024px) {
+	#layout {
+		padding: 16px 16px 16px 0;
+		gap: 16px;
+	}
+
+	#layout > div,
+	html.dark-mode #layout > div {
+		border-radius: 20px;
+		overflow: hidden;
+		border: 0;
+		background-color: var(--gl-surface);
+		box-shadow: var(--gl-pane-shadow);
+	}
+
+	#layout > #layout-menu,
+	html.dark-mode #layout > #layout-menu {
+		background-color: transparent;
+		box-shadow: none;
+		border-radius: 0;
+	}
+}
+
+#layout > div.listbox,
+#layout > div#layout-content,
+html.dark-mode #layout > div.listbox,
+html.dark-mode #layout > div#layout-content {
+	background-color: var(--gl-surface);
+	border-left: 0;
+	border-right: 0;
+}
+
+#layout > div > .header,
+#layout > div > .footer,
+html.dark-mode #layout > div > .header,
+html.dark-mode #layout > div > .footer {
+	background-color: var(--gl-surface);
+	color: var(--gl-text);
+	border-color: var(--gl-border);
+}
+
+#layout > div > .header { border-bottom: 1px solid var(--gl-border); padding: 0 1.1rem; }
+#layout > div > .footer { border-top: 1px solid var(--gl-border); border-bottom: 0; padding: 0 1.1rem; }
+
+.header > .header-title,
+html.dark-mode .header > .header-title {
+	color: var(--gl-text);
+	font-weight: 600;
+	letter-spacing: .01em;
+}
+
+/* Elastic centres this with margin:0 -20rem, letting it run underneath the
+   header's buttons; a long address (or folder name) then collides with the
+   actions button on the right. Keep it inside the flex row so it ellipsises
+   against the buttons instead of overlapping them. Selector mirrors
+   Elastic's own `#layout > div > .header .header-title` (1,2,1). */
+#layout > div > .header > .header-title,
+html.dark-mode #layout > div > .header > .header-title {
+	margin: 0 .5rem;
+	min-width: 0;
+}
+
+#layout-content, html.dark-mode #layout-content { border-color: var(--gl-border); }
+
+/* ------------------------------------------------------------------ *
+ *  Task menu rail
+ * ------------------------------------------------------------------ */
+
+/* Transparent ONLY at the desktop breakpoint, where the rail sits directly
+   on the page canvas and is meant to read as part of it. Below 1024px
+   Elastic turns `#layout-menu` into a slide-over panel that overlays the
+   message list (`#layout-menu.popover{left:0!important}`) and gives it an
+   opaque background of its own — `#layout-menu{background-color:#2f3a3f}`
+   in light mode, `html.dark-mode.layout-phone #layout-menu{background:
+   #161b1d}` on a dark phone. A blanket `background-color: transparent`
+   here wiped out the light-mode one (the dark-phone rule is more specific
+   and survived, which is why only light mode went see-through), leaving the
+   menu unreadable with the message list showing straight through it. */
+@media screen and (min-width: 1024px) {
+	#layout-menu, html.dark-mode #layout-menu { background-color: transparent; }
+	#taskmenu, html.dark-mode #taskmenu { background-color: transparent; }
+}
+
+/* Give the slide-over a surface in the skin's own palette rather than
+   inheriting Elastic's slate. */
+@media screen and (max-width: 1023px) {
+	/* The third selector is not redundant: Elastic's own dark-phone rule is
+	   `html.dark-mode.layout-phone #layout-menu` (1,2,1), which outranks a
+	   plain `html.dark-mode #layout-menu` (1,1,1) — without matching it, the
+	   dark slide-over keeps Elastic's #161b1d slate and all three skins look
+	   identical there instead of each using its own surface tone. */
+	#layout-menu,
+	html.dark-mode #layout-menu,
+	html.dark-mode.layout-phone #layout-menu {
+		background-color: var(--gl-surface);
+		box-shadow: 0 0 40px rgba(0, 0, 0, .35);
+	}
+	#taskmenu, html.dark-mode #taskmenu { background-color: transparent; }
+}
+
+#layout-menu .popover-header,
+#taskmenu .special-buttons,
+html.dark-mode #layout-menu .popover-header,
+html.dark-mode #taskmenu .special-buttons {
+	/* Elastic hardcodes a dark slate background here with !important,
+	   which reads as a jarring black square around the logo in light mode. */
+	background-color: transparent !important;
+}
+
+/* The rail logo is `<roundcube:object name="logo" src="/images/logo.svg">`
+   in elastic/templates/includes/menu.html. Roundcube resolves that src via
+   get_skin_file(), which unshifts `$this->base_path` onto the FRONT of the
+   skin search path — and while parsing an *included* template, base_path is
+   the skin the include itself was found in, not the active skin. No skin
+   here ships templates/includes/menu.html, so the include comes from
+   Elastic, base_path becomes skins/elastic, and `/images/logo.svg` matches
+   elastic/images/logo.svg before this skin's own copy. That is why the
+   top-left mark stayed Elastic's grey/blue shape on all three skins while
+   the "no message selected" watermark showed the right one: each skin does
+   ship its own watermark.html, so that file's relative url() resolves
+   inside the skin directory.
+   Repointing the <img> from CSS is deliberate in preference to shipping a
+   per-skin copy of menu.html: forking that template would freeze the task
+   rail (compose, dark-mode toggle, plugin taskbar container) against future
+   Roundcube releases, which is the exact failure mode this skin's
+   @import-Elastic architecture exists to avoid. The url() below is relative
+   to THIS stylesheet, so it always resolves inside the active skin. */
+#layout-menu .popover-header img#logo,
+html.dark-mode #layout-menu .popover-header img#logo {
+	content: url(../images/logo.svg);
+	border-radius: 10px;
+	max-height: 40px;
+	padding: 0;
+}
+
+#taskmenu a,
+#taskmenu a:before,
+html.dark-mode #taskmenu a,
+html.dark-mode #taskmenu a:before {
+	color: var(--gl-rail-fg);
+}
+
+/* The pill radius is desktop-rail geometry. Below 1024px Elastic lays the
+   rail out as a 47px-tall, full-width, left-aligned list with
+   `border-bottom: 1px solid !important` on every row; an 18px radius on top
+   of that draws rounded outlines that visibly overlap the flat divider of
+   the row below (the "clipping into each other" report). Keep the list flat
+   there and let the row separators do the work. */
+#taskmenu a {
+	transition: background-color .15s ease, color .15s ease;
+}
+
+@media screen and (min-width: 1024px) {
+	#taskmenu a { border-radius: 18px; }
+}
+
+@media screen and (max-width: 1023px) {
+	#taskmenu a,
+	html.dark-mode #taskmenu a {
+		border-radius: 0;
+		border-bottom-color: var(--gl-border) !important;
+	}
+
+	/* Elastic's phone rail floats the icon left (`#taskmenu a:before
+	   { float: left !important }`) and centres it by giving the row
+	   `line-height: 47px`, which the pseudo inherits. That works for a
+	   FontAwesome glyph — the glyph paints centred inside its 47px line box
+	   even though the element itself is only ~1em tall — but this skin's
+	   icons are `mask-image` artwork with no text in them at all, so there
+	   is no line box to centre: the mask simply fills its own short box,
+	   which the float parks at the top of the row. Hence Vizamore's rail icons
+	   sitting high against their labels while SLI's and Nordlys's (still
+	   FontAwesome here) look fine. Flex on the row computes the float to
+	   `none` and centres the icon box itself, which works for both kinds. */
+	html.layout-phone #taskmenu a,
+	html.dark-mode.layout-phone #taskmenu a {
+		display: flex;
+		align-items: center;
+	}
+}
+
+/* Below the desktop rail breakpoint, Elastic's own `.menu a` sets
+   overflow:hidden + text-overflow:ellipsis unconditionally, and at
+   Elastic's own tablet/phone widths the icon+label share less room than
+   labels like "Contacts"/"Settings" need, truncating mid-word — true of
+   vanilla Elastic too, not something this skin introduces. Going
+   icon-only here (same visually-hidden technique as the mail toolbar)
+   sidesteps it and reads as a cleaner, more app-like compact rail. */
+/* ...but NOT on a phone. There, Elastic stops rendering the rail as a
+   narrow 42/78px strip and turns it into a full-width slide-over laid out
+   as a 47px-per-row labelled list (`#taskmenu a{text-align:left;
+   line-height:47px;height:47px}` + `a:before{float:left!important}`), which
+   has all the room a label needs. Hiding `.inner` there produced the
+   reported result: a column of bare icons, each floated to the left of an
+   otherwise empty full-width row, with nothing naming them. Keep icon-only
+   for the genuinely narrow rail widths, keep labels on the slide-over. */
+@media screen and (max-width: 1023px) {
+	html:not(.layout-phone) #taskmenu a .inner {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+}
+
+/* margin/width tweaks are desktop-rail-only (matching Elastic's own
+   "widescreen" breakpoint) so phones/tablets keep Elastic's native,
+   already-responsive rail sizing untouched.
+
+   Icon-over-label stacking used to fall out "for free" from Elastic's own
+   rules at this breakpoint (`#taskmenu a:before{float:none}` on a
+   block-level :before, no text-align set) — a floated/inline element and
+   a block one don't share a line, so they stacked by accident, left-
+   aligned. The masked icons above are `display:inline-block` (needed for
+   the mask itself, not for this layout), which instead flows them inline
+   with the label — no more stacking, no more accidental left-alignment
+   either. Make both explicit with flex instead of relying on that. */
+@media screen and (min-width: 1024px) {
+	#layout-menu, html.dark-mode #layout-menu { width: 92px; }
+
+	#taskmenu a {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		margin: 4px 7px;
+		box-sizing: border-box;
+	}
+
+	/* line-height matched to the 1.35em box the masked-icon sizing rule sets.
+	   The masks don't care — the artwork fills the box — but any rail icon
+	   with no SVG mask (a plugin's taskbar button) is a FontAwesome glyph,
+	   and a glyph's line box sits at the TOP of a taller box, leaving it
+	   above the icons beside it. Same defect as the message toolbar. */
+	/* The dark-mode twin is required, not redundant: the masked-icon sizing
+	   rule near the top of this file lists `html.dark-mode #taskmenu a:before`
+	   (1,1,2) alongside the plain one, and that outranks a lone
+	   `#taskmenu a:before` (1,0,1) — so without it the line-height fix below
+	   silently applied in light mode only. */
+	#taskmenu a:before,
+	html.dark-mode #taskmenu a:before {
+		float: none;
+		margin: 0 0 .3rem 0;
+		line-height: 1.35em;
+	}
+}
+
+/* Elastic paints a dark slate onto #taskmenu a:hover / a.selected:hover /
+   a:focus. The :focus and .selected:hover selectors are more specific than
+   a plain a:hover override, so without matching them the rail item turns
+   near-black (and its label unreadable) on hover and stays that way while
+   focused after a click. */
+#taskmenu a:hover,
+#taskmenu a:focus,
+html.dark-mode #taskmenu a:hover,
+html.dark-mode #taskmenu a:focus {
+	background-color: var(--gl-rail-hover);
+	color: var(--gl-rail-fg);
+}
+#taskmenu a:hover:before,
+#taskmenu a:focus:before,
+html.dark-mode #taskmenu a:hover:before,
+html.dark-mode #taskmenu a:focus:before { color: var(--gl-rail-fg); }
+
+#taskmenu a.selected,
+#taskmenu a.selected:hover,
+#taskmenu a.selected:focus,
+html.dark-mode #taskmenu a.selected,
+html.dark-mode #taskmenu a.selected:hover,
+html.dark-mode #taskmenu a.selected:focus {
+	background-color: var(--gl-rail-active-bg);
+	color: var(--gl-rail-active-fg);
+}
+#taskmenu a.selected:before,
+#taskmenu a.selected:hover:before,
+html.dark-mode #taskmenu a.selected:before,
+html.dark-mode #taskmenu a.selected:hover:before { color: var(--gl-rail-active-fg); }
+
+/* Compose: Gmail-style prominent rounded action */
+#taskmenu .action-buttons a.compose,
+html.dark-mode #taskmenu .action-buttons a.compose {
+	background-color: var(--gl-accent);
+	color: var(--gl-accent-contrast);
+	border-radius: 999px;
+	box-shadow: 0 2px 8px var(--gl-ring);
+}
+
+@media screen and (min-width: 1024px) {
+	#taskmenu .action-buttons a.compose,
+	html.dark-mode #taskmenu .action-buttons a.compose {
+		box-sizing: border-box;
+		margin: 10px 7px 12px 7px;
+	}
+}
+/* On a phone the slide-over stretches every rail item to the full panel
+   width, so a 999px radius stops reading as a pill and becomes a single
+   huge ellipse spanning the menu. Give it the same flat row shape as its
+   neighbours there. */
+@media screen and (max-width: 1023px) {
+	#taskmenu .action-buttons a.compose,
+	html.dark-mode #taskmenu .action-buttons a.compose {
+		border-radius: 0;
+		box-shadow: none;
+	}
+}
+
+#taskmenu .action-buttons a.compose:before,
+html.dark-mode #taskmenu .action-buttons a.compose:before { color: var(--gl-accent-contrast); }
+#taskmenu .action-buttons a.compose:hover,
+html.dark-mode #taskmenu .action-buttons a.compose:hover {
+	background-color: var(--gl-accent-hover);
+	color: var(--gl-accent-contrast);
+}
+
+#taskmenu a.logout:hover,
+html.dark-mode #taskmenu a.logout:hover { color: var(--gl-danger); }
+#taskmenu a.logout:hover:before,
+html.dark-mode #taskmenu a.logout:hover:before { color: var(--gl-danger); }
+
+/* ------------------------------------------------------------------ *
+ *  Search bar: pill
+ * ------------------------------------------------------------------ */
+
+.searchbar,
+html.dark-mode .searchbar {
+	background-color: var(--gl-search-bg);
+	border: 0;
+	border-radius: 999px;
+	/* no bottom margin: table.messagelist's border-spacing already puts an
+	   equal gap above the first row, so a bottom margin here on top of that
+	   made the searchbar-to-first-row gap much bigger than the gap between
+	   rows */
+	margin: 12px 16px 0 16px;
+	color: var(--gl-text);
+}
+
+.searchbar input,
+html.dark-mode .searchbar input {
+	background-color: transparent;
+	color: var(--gl-text);
+}
+
+.searchbar input::placeholder,
+html.dark-mode .searchbar input::placeholder { color: var(--gl-text-2); opacity: 1; }
+
+.searchbar a,
+.searchbar form:before,
+html.dark-mode .searchbar a,
+html.dark-mode .searchbar form:before {
+	color: var(--gl-text-2);
+}
+
+.searchbar a.selected, html.dark-mode .searchbar a.selected { color: var(--gl-accent); }
+.searchbar a:hover, html.dark-mode .searchbar a:hover { color: var(--gl-accent); }
+
+/* The "no bottom margin" reasoning above only holds at the desktop
+   breakpoint, where `table.messagelist { border-spacing: 0 10px }` supplies
+   the gap above the first card. Below 1024px that table rule doesn't apply
+   at all (Elastic reflows the rows and the skin deliberately keeps its
+   native layout), so nothing separated the search pill from the first row
+   and they sat flush against each other. */
+@media screen and (max-width: 1023px) {
+	.searchbar, html.dark-mode .searchbar { margin-bottom: 10px; }
+}
+
+/* ------------------------------------------------------------------ *
+ *  Folder list & generic listings
+ * ------------------------------------------------------------------ */
+
+.listing li, .listing tbody tr,
+html.dark-mode .listing li, html.dark-mode .listing tbody tr {
+	border-color: transparent;
+}
+
+/* Elastic paints the li itself; we paint the rounded <a> instead */
+.listing li.selected,
+html.dark-mode .listing li.selected { background-color: transparent; }
+
+.listing li.selected ul,
+html.dark-mode .listing li.selected ul { background-color: transparent; }
+
+.listing li a,
+html.dark-mode .listing li a {
+	color: var(--gl-text);
+}
+
+.folderlist li a {
+	/* Elastic sets width:100% on .listing li a; margin alone would push
+	   this past the row and get clipped by the row's overflow:hidden. */
+	width: calc(100% - 20px);
+	border-radius: 999px;
+	margin: 2px 10px;
+	transition: background-color .12s ease;
+	/* .unreadcount is positioned absolute; without this the browser walks
+	   up to the row (li) for its containing block instead of the pill
+	   itself, and its "right" offset ends up measured from the wrong box,
+	   poking the badge outside the pill's rounded edge. */
+	position: relative;
+	/* Elastic's icon is `float:left`, and a float ignores `vertical-align`
+	   entirely (that property only affects inline/inline-block boxes in
+	   normal flow) — it sits at the top of the line box instead, a few
+	   pixels above the label's own vertical center. Flex sidesteps floats
+	   altogether (a flex container computes any child's `float` to `none`)
+	   and centers icon + label on the same axis for real. */
+	display: flex;
+	align-items: center;
+}
+
+.listing li a:hover, .listing li a:focus,
+ul.treelist li a:hover, ul.treelist li a:focus,
+html.dark-mode .listing li a:hover, html.dark-mode .listing li a:focus,
+html.dark-mode ul.treelist li a:hover, html.dark-mode ul.treelist li a:focus {
+	background-color: var(--gl-hover);
+	color: var(--gl-text);
+}
+
+.listing li.selected > a,
+ul.treelist li.selected > a,
+ul.treelist li.selected > div > a,
+html.dark-mode .listing li.selected > a,
+html.dark-mode ul.treelist li.selected > a,
+html.dark-mode ul.treelist li.selected > div > a {
+	background-color: var(--gl-selected-bg);
+	color: var(--gl-selected-text);
+	font-weight: 600;
+}
+
+.listing li.selected > a:before,
+ul.treelist li.selected > a:before,
+html.dark-mode .listing li.selected > a:before,
+html.dark-mode ul.treelist li.selected > a:before { color: var(--gl-selected-text); }
+
+.folderlist li a:before,
+html.dark-mode .folderlist li a:before { color: var(--gl-text-2); }
+
+/* Generic folders (anything not one of the special mailboxes above,
+   which get an optically-centered SVG mask instead) still render
+   Elastic's own FontAwesome glyph (\f07b). Even at line-height:1 its
+   ink sits a fraction high within its own em-box — a property of the
+   glyph's own design, not something `text-align`/`line-height` can
+   reach — so it reads as "a little top-aligned" next to the mask icons
+   beside it. A small nudge down is the standard fix for icon-font
+   baseline quirks like this. Scoped away from the special mailboxes so
+   their already-centered masks don't get pushed off-center too. */
+.folderlist li.mailbox:not(.inbox):not(.trash):not(.drafts):not(.sent):not(.junk):not(.archive) > a:before,
+html.dark-mode .folderlist li.mailbox:not(.inbox):not(.trash):not(.drafts):not(.sent):not(.junk):not(.archive) > a:before {
+	transform: translateY(2px);
+}
+.folderlist li.selected > a:before,
+html.dark-mode .folderlist li.selected > a:before { color: var(--gl-selected-text); }
+
+/* The `html.touch` selectors are not redundant. Elastic re-declares the
+   badge for narrow viewports as `html.touch .folderlist li.mailbox
+   .unreadcount { line-height: 2rem; margin: 9.5px }` (0,4,2), which
+   outranks a plain `.folderlist li.mailbox .unreadcount` (0,3,1) — so on
+   mobile the `margin: 0` below lost and Elastic's 9.5px margin was applied
+   on top of the `top:50%` centring, pushing the badge off-centre. It looked
+   correct in dark mode purely by accident: the dark pair below is
+   `html.dark-mode .folderlist li.mailbox .unreadcount`, also (0,4,2), which
+   ties with Elastic's touch rule and wins on source order. Light mode had
+   no such twin, hence "misaligned in light mode, fine in dark". */
+.folderlist li .unreadcount,
+.folderlist li.mailbox .unreadcount,
+html.touch .folderlist li.mailbox .unreadcount,
+html.dark-mode .folderlist li .unreadcount,
+html.dark-mode .folderlist li.mailbox .unreadcount,
+html.dark-mode.touch .folderlist li.mailbox .unreadcount {
+	background-color: var(--gl-badge-bg);
+	color: var(--gl-badge-fg);
+	border-radius: 999px;
+	font-weight: 600;
+	font-size: .78rem;
+	line-height: 1.5;
+	padding: .1em .65em;
+	/* Elastic positions this absolutely with a margin tuned to its own
+	   font-size; re-center it for our larger padding instead of inheriting that. */
+	top: 50%;
+	right: .6rem;
+	margin: 0;
+	transform: translateY(-50%);
+}
+
+.treelist div.treetoggle,
+html.dark-mode .treelist div.treetoggle { color: var(--gl-text-2); }
+
+/* Treetoggle (the expand/collapse chevron on parent folders) has no
+   explicit height of its own — Elastic only sizes its floated :before
+   glyph — and `top: 0` was tuned for Elastic's own 47px-tall rows, so
+   on our 35px rows it sits near the top instead of centered. `top:50%`
+   was tried first, but percentages resolve against the *whole <li>*,
+   which for an expanded parent folder includes every nested child row
+   too, not just the folder's own — it drifted down to wherever the true
+   midpoint of the whole subtree landed (often a child row, not the
+   parent's). It also lost outright to Elastic's own more specific
+   `ul.treelist li div.treetoggle` selector (2 classes + 3 type
+   selectors beats our 2 classes), so in practice neither version ever
+   actually applied. Giving the toggle its own explicit height matching
+   just the row, then centering *within that* with flex, sidesteps the
+   "which containing block" question entirely and doesn't need to win
+   any specificity fight since Elastic never sets height/display here. */
+/* A folder row's height comes entirely from Elastic's `.listing li
+   { line-height: 35px }` — which it re-declares as `html.touch
+   .listing:not(.toolbar) li { line-height: 47px }` on any viewport ≤1024px.
+   The chevron is absolutely positioned against the <li>, so it can only be
+   centred by being told that height explicitly, and the previous hard-coded
+   35px was therefore 12px out everywhere `html.touch` applies. Track both
+   values from one variable instead of repeating the number. */
+.folderlist { --gl-folder-row: 35px; }
+html.touch .folderlist { --gl-folder-row: 47px; }
+
+.folderlist .treetoggle,
+html.dark-mode .folderlist .treetoggle {
+	/* +4px is the row anchor's own `margin: 2px 10px` top and bottom. The
+	   toggle starts at the <li>'s top edge but the <a> starts 2px below it,
+	   so without this the chevron centres on the <li> and sits 2px high. */
+	height: calc(var(--gl-folder-row) + 4px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	/* treelist.js puts an &nbsp; inside the toggle, which becomes an
+	   anonymous flex item carrying the row's 35px line box. Zero it so only
+	   the :before governs the toggle's contents. */
+	line-height: 1;
+	z-index: 1;
+}
+
+/* Centring the toggle's BOX is not enough — the glyph inside it also has to
+   be centred in that box, and it isn't by default. Elastic gives the pseudo
+   `height: 1em` but no `line-height`, so it inherits the row's (35px, or
+   47px under html.touch). A line box is laid out from the TOP of its
+   containing box and is here 2.5x taller than it, which drops the chevron
+   ~10px below the row's centre while the box itself measures dead-centre —
+   so it looks misaligned no matter how carefully the box is positioned.
+   Matching line-height to the pseudo's own height fixes it; the same
+   box-height-vs-line-height mismatch is documented for the mail toolbar,
+   the task rail and the popover submenu chevron. */
+ul.folderlist li div.treetoggle:before,
+html.dark-mode ul.folderlist li div.treetoggle:before {
+	line-height: 1;
+}
+
+/* The chevron sits in an absolutely-positioned 1.5em gutter at the row's
+   left edge (`ul.treelist li div.treetoggle { position: absolute; left: 0;
+   width: 1.5em }`) which overlaps the rounded pill this skin paints on the
+   <a> — that pill starts only 10px in. Indent rows that have a chevron so
+   the pill begins after it rather than underneath it; without this the two
+   collide and the chevron reads as clipped by the folder's hover overlay.
+
+   `:has()` rather than `.treetoggle + a`: the chevron is NOT in the
+   template. treelist.js injects it with
+   `$('<div class="treetoggle …">&nbsp;</div>').appendTo(li)`, so it lands
+   AFTER the <a>, and an adjacent-sibling selector therefore matched nothing
+   at all on a real server — it only ever appeared to work because this
+   project's preview markup had the chevron written before the <a>. Don't
+   put both forms in one selector list: in a browser without `:has()` the
+   unsupported branch would invalidate the entire rule, not just itself. */
+.folderlist li:has(> .treetoggle) > a,
+html.dark-mode .folderlist li:has(> .treetoggle) > a {
+	margin-left: calc(10px + 1.5em);
+	width: calc(100% - 20px - 1.5em);
+}
+
+/* ------------------------------------------------------------------ *
+ *  Message list: rounded rows
+ * ------------------------------------------------------------------ */
+
+/* The list pane gets the muted canvas tone so message rows read as cards
+   sitting on top of it. Written as `#layout > div#layout-list` (2,0,1) to
+   outrank Elastic's `#layout > div.listbox` (1,1,1), which otherwise keeps
+   the pane white — and a white unread card on a white pane is invisible. */
+#layout > div#layout-list,
+html.dark-mode #layout > div#layout-list { background-color: var(--gl-list-canvas); }
+
+#layout > div#layout-list > .header, #layout > div#layout-list > .footer,
+html.dark-mode #layout > div#layout-list > .header,
+html.dark-mode #layout > div#layout-list > .footer {
+	background-color: var(--gl-list-canvas);
+}
+
+/* The spaced "card per row" list and letter avatars are desktop-only.
+   Elastic renders message rows very differently on phones/tablets
+   (flexbox rows, repositioned flag column, denser spacing to fit small
+   screens) — fighting that with a fixed-size avatar gutter and
+   table border-spacing would break it, so those screens keep Elastic's
+   own compact, already-responsive row layout untouched. */
+@media screen and (min-width: 1024px) {
+	/* `table.messagelist` (0,1,1) to outrank Elastic's `table.listing`,
+	   which forces border-spacing:0 and would collapse the card gaps. */
+	table.messagelist {
+		border-collapse: separate;
+		/* horizontal breathing room comes from the table's own padding;
+		   border-spacing supplies the gap between stacked cards. No
+		   top padding: border-spacing already adds that same gap above
+		   the first row, so top padding on top of it doubled the gap
+		   between the searchbar and the first card versus card-to-card. */
+		border-spacing: 0 10px;
+		padding: 0 16px 12px 16px;
+	}
+
+	.messagelist tbody tr,
+	html.dark-mode .messagelist tbody tr {
+		background-color: transparent;
+	}
+
+	/* Cards are fill-only: no border, no drop shadow. A row is several
+	   <td>s, so any per-cell edge treatment (1px border, or a blurred
+	   shadow bleeding sideways) draws a seam where the subject cell meets
+	   the flags cell, making the flag area look like a separate boxed card.
+	   Contrast against the pane's canvas tone plus the gap between rows is
+	   what makes these read as cards. */
+	.messagelist tbody td,
+	html.dark-mode .messagelist tbody td {
+		background-color: var(--gl-card-read);
+		border: 0;
+		box-shadow: none;
+		transition: background-color .12s ease;
+	}
+
+	/* A real Roundcube row is FOUR cells, not two:
+	     <td.selection><td.threads><td.subject><td.flags>
+	   `selection` is inserted as firstChild by rcube_list_widget when
+	   checkbox selection is available, and Elastic hides it until the list
+	   is in selection mode (`.listing:not(.withselection) td.selection
+	   {display:none}`). `threads` is always present too — Roundcube's
+	   js_message_list() unconditionally array_unshift()es it onto the
+	   column list.
+	   `:first-child` therefore matches the *hidden* selection cell, so the
+	   left rounding was being painted on a box with no pixels while
+	   `td.threads` — the first cell that actually renders — kept square
+	   corners. That is the "left side of the rows is squared off" report:
+	   the right side looked fine because `td.flags` genuinely is
+	   `:last-child`. Round the first cell that is actually visible.
+	   (This project's preview markup used to omit both cells, which is why
+	   the bug was invisible here and only showed on a live server.) */
+	.messagelist tbody td:first-child,
+	table.messagelist:not(.withselection) tbody td.selection + td { border-radius: 14px 0 0 14px; }
+	.messagelist tbody td:last-child { border-radius: 0 14px 14px 0; }
+	.messagelist tbody td:only-child { border-radius: 14px; }
+
+	/* Elastic's `html.touch .messagelist td.flags {background-color:
+	   transparent}` (0,3,2) outranks this skin's card fill on
+	   `html.dark-mode .messagelist tbody td` (0,2,3), so the flag cell drops
+	   out to the pane canvas while the rest of the row keeps the card tone —
+	   a hard vertical edge at the subject/flags boundary that reads as a
+	   border around the flag area. It shows up per-row rather than
+	   uniformly, because `tr.unread td` (0,4,4) happens to outrank Elastic's
+	   rule and read rows do not. Most obvious in dark mode, where the canvas
+	   is darker than the card; in light mode the same strip is white.
+	   `html.touch` is width-driven (ui.js: `touch = width <= 1024`), so this
+	   only overlaps the desktop card layout in a narrow band — but the band
+	   is real, and these selectors are specificity-matched to win there
+	   without `!important`. */
+	html.touch .messagelist tbody td.flags,
+	html.dark-mode.touch .messagelist tbody td.flags { background-color: var(--gl-card-read); }
+	html.touch .messagelist tbody tr.unread td.flags,
+	html.dark-mode.touch .messagelist tbody tr.unread td.flags { background-color: var(--gl-card-unread); }
+	html.touch .messagelist tbody tr:hover td.flags,
+	html.dark-mode.touch .messagelist tbody tr:hover td.flags { background-color: var(--gl-card-hover); }
+	html.touch .messagelist tbody tr.selected td.flags,
+	html.dark-mode.touch .messagelist tbody tr.selected td.flags { background-color: var(--gl-selected-bg); }
+
+	/* Gmail-style letter avatar, injected by ../avatars.js when a row has
+	   no contact photo. td.subject gets left padding to make room for it. */
+	.messagelist td.subject {
+		position: relative;
+		padding-left: 44px;
+	}
+
+	.rc-avatar {
+		position: absolute;
+		left: 8px;
+		top: 50%;
+		transform: translateY(-50%);
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: .72rem;
+		font-weight: 700;
+		color: #fff;
+		text-transform: uppercase;
+		user-select: none;
+		line-height: 1;
+	}
+}
+
+@media screen and (max-width: 1023px) {
+	.rc-avatar { display: none; }
+}
+
+/* Elastic hides the flag/delete column behind `visibility:hidden` under
+   `html.touch` (a device-capability class, independent of viewport width —
+   it fires on any touchscreen laptop/monitor regardless of pane layout)
+   expecting a hover/tap-to-reveal pattern that has no visible affordance
+   of its own. On a desktop-width layout this reads as the icons only
+   "appearing on hover like a tooltip" instead of sitting inline with the
+   row. Force them back to static and visible within the desktop
+   breakpoint; the `html.layout-phone` narrow-viewport behavior is left
+   alone since Elastic's own responsive reflow still needs it there. */
+@media screen and (min-width: 1024px) {
+	html.touch .messagelist td.flags,
+	html.dark-mode.touch .messagelist td.flags {
+		position: static;
+	}
+
+	html.touch .messagelist td.flags .flag,
+	html.dark-mode.touch .messagelist td.flags .flag {
+		visibility: visible;
+	}
+}
+
+/* Unread reads as a brighter, more raised card (plus Elastic's own status
+   dot and our bold type) — Gmail's approach. A full accent-colored outline
+   around every unread row was the previous approach and looked noisy. */
+/* Unread also gets a tight drop shadow. Negative spread keeps it from
+   bleeding sideways past the cell edge — a blurred shadow on the flags
+   cell would otherwise paint over its neighbour and draw a seam. */
+/* Fill only — no drop shadow. This was the last per-cell edge treatment
+   left in the list, and this file's own rule says any of them draws a seam:
+   an outset shadow is painted per <td>, so the square-cornered `td.subject`
+   in the middle paints its own square silhouette against the rounded
+   `td.threads` and `td.flags` at either end, which in dark mode (where the
+   shadow is rgba(0,0,0,.7) against a light card) reads as a square outline
+   boxing in the left and right ends of every unread row. The negative
+   spread kept it from bleeding far, but "not far" is still visible at a
+   hard corner. Contrast between --*-card-unread, --*-card-read and the pane
+   canvas is what makes these read as raised cards; the shadow was never
+   doing the work. */
+.messagelist tbody tr.unread td,
+html.dark-mode .messagelist tbody tr.unread td {
+	background-color: var(--gl-card-unread);
+	box-shadow: none;
+}
+
+/* Elastic reserves a 2px left border on the first cell of every list row
+   (`html:not(.touch) .listing tbody tr>td:first-child`, and the
+   `td.selection+td` twin for when the selection cell is hidden) and turns it
+   `#9ddfff` on the focused row of a focused list. That is a light blue
+   square bar in dark mode, sitting exactly where this skin already draws
+   its own rounded inset accent. Drop Elastic's; the inset version above
+   respects the cell's border-radius, this one cannot. Specificity is
+   matched to Elastic's own (0,6,5) and wins on source order. */
+html:not(.touch) .messagelist tbody tr > td:first-child,
+html:not(.touch) .messagelist:not(.withselection) tbody tr > td.selection + td,
+html:not(.touch) .messagelist.focus tbody tr.focused > td:first-child,
+html:not(.touch) .messagelist.focus:not(.withselection) tbody tr.focused > td.selection + td {
+	border-left: 0;
+}
+
+.messagelist tbody tr:hover td,
+html.dark-mode .messagelist tbody tr:hover td {
+	background-color: var(--gl-card-hover);
+}
+
+.messagelist tbody tr.selected td,
+html.dark-mode .messagelist tbody tr.selected td {
+	background-color: var(--gl-selected-bg);
+}
+
+.messagelist tr.selected td.subject span,
+.messagelist tr.selected td.subject a,
+html.dark-mode .messagelist tr.selected td.subject span,
+html.dark-mode .messagelist tr.selected td.subject a,
+html.dark-mode .messagelist tr:not(.flagged):not(.deleted).selected td.subject a,
+html.dark-mode .messagelist tr:not(.flagged):not(.deleted).selected td.subject span {
+	color: var(--gl-selected-text);
+}
+
+.messagelist td.subject span.subject a,
+html.dark-mode .messagelist td.subject span.subject a { color: var(--gl-text); }
+
+.messagelist td.subject span.fromto,
+.messagelist td.subject span.date,
+.messagelist td.subject span.size,
+html.dark-mode .messagelist td.subject span.fromto,
+html.dark-mode .messagelist td.subject span.date,
+html.dark-mode .messagelist td.subject span.size,
+html.dark-mode .messagelist tr:not(.flagged):not(.deleted) td.subject span.fromto,
+html.dark-mode .messagelist tr:not(.flagged):not(.deleted) td.subject span.date,
+html.dark-mode .messagelist tr:not(.flagged):not(.deleted) td.subject span.size {
+	color: var(--gl-text-2);
+}
+
+.messagelist tr.unread td.subject span.subject a,
+.messagelist tr.unread td.subject span.fromto,
+html.dark-mode .messagelist tr.unread td.subject span.subject a,
+html.dark-mode .messagelist tr.unread td.subject span.fromto,
+html.dark-mode .messagelist tr:not(.flagged):not(.deleted).unread td.subject span.subject a,
+html.dark-mode .messagelist tr:not(.flagged):not(.deleted).unread td.subject span.fromto {
+	color: var(--gl-text);
+	font-weight: 700;
+}
+
+.messagelist td.subject span.msgicon.status:before,
+html.dark-mode .messagelist td.subject span.msgicon.status:before { color: var(--gl-text-2); }
+
+.messagelist tr.unread td.subject span.msgicon.status:before,
+html.dark-mode .messagelist tr.unread td.subject span.msgicon.status:before {
+	color: var(--gl-unread-dot);
+}
+
+.messagelist span.flagged:before,
+html.dark-mode .messagelist span.flagged:before { color: var(--gl-flag); }
+
+.messagelist tr.deleted td.subject span,
+.messagelist tr.deleted td.subject a,
+html.dark-mode .messagelist tr.deleted td.subject span,
+html.dark-mode .messagelist tr.deleted td.subject a {
+	color: var(--gl-text-2);
+	opacity: .6;
+}
+
+/* focus indicator — inset only, so it never bleeds outside the cell.
+   Same hidden-`td.selection` trap as the row rounding above: on a message
+   list `td:first-child` has `display:none`, so the accent bar was being
+   drawn on a zero-width box. The sibling selector puts it on the first
+   cell that actually renders. */
+.listing tbody tr.focused > td:first-child,
+table.messagelist:not(.withselection) tbody tr.focused > td.selection + td,
+html.dark-mode .listing tbody tr.focused > td:first-child,
+html.dark-mode table.messagelist:not(.withselection) tbody tr.focused > td.selection + td {
+	box-shadow: inset 3px 0 0 var(--gl-accent);
+}
+
+/* ------------------------------------------------------------------ *
+ *  Toolbars & pagenav
+ * ------------------------------------------------------------------ */
+
+.toolbar a, .toolbar a.button,
+html.dark-mode .toolbar a, html.dark-mode .toolbar a.button {
+	color: var(--gl-text-2);
+	border-radius: 999px;
+}
+
+.toolbar a:before, html.dark-mode .toolbar a:before { color: inherit; }
+
+/* Select/Options (icon-over-label) sit right at the top edge of the header
+   with Elastic's uniform 6.3px padding. A plain padding-top increase here
+   previously overflowed Elastic's fixed 58px box (it has overflow:hidden),
+   clipping the label — flex-centering the content instead guarantees it
+   always fits, then padding-top biases that centering downward instead of
+   perfectly centering, for the same "more top breathing room" look. */
+#messagelist-header .toolbar.menu a,
+html.dark-mode #messagelist-header .toolbar.menu a {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding-top: 12px;
+	overflow: visible;
+}
+
+/* Refresh (icon-only) likewise switches from Elastic's line-height:58px
+   centering trick to flex, so it can't clip either; padding-top biases it
+   down to match Select/Options. */
+/* gap covers the case where a label shows next to the icon (Elastic shows
+   one at some in-between widths); Elastic's own icon:before only carries
+   margin-right when floated for a *different* layout, so without this the
+   label sits flush against the icon at those widths. */
+.header a.icon.toolbar-button,
+html.dark-mode .header a.icon.toolbar-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: .45rem;
+	line-height: normal;
+	overflow: visible;
+}
+
+/* padding-top biases the flex centering downward to line up with the
+   Select/Options pair beside it — but that pair only exists at the desktop
+   breakpoint. On a phone the refresh button is alone in the header next to
+   Elastic's own line-height-centred menu buttons, and the bias just pushed
+   it off-centre. */
+@media screen and (min-width: 1024px) {
+	.header a.icon.toolbar-button,
+	html.dark-mode .header a.icon.toolbar-button { padding-top: 14px; }
+}
+
+/* Elastic centres these glyphs by giving the <a> `line-height: 58px` and
+   letting the :before inherit it inside its own `height: 58px` box
+   (`#layout>div>.header a.button:before`). The `line-height: normal` above
+   — needed so a label can't be clipped when Elastic shows one — is
+   inherited by that :before too, which leaves the glyph drawn at the TOP of
+   its still-58px box, ~15px above the neighbouring buttons. Most obvious on
+   a phone, where the refresh button sits directly beside untouched ones.
+   Collapsing the box to its own glyph and letting the parent's flex
+   centering do the work fixes it in both directions. Needs the `#layout >
+   div >` prefix to outrank Elastic's own ID-carrying selector. */
+#layout > div > .header a.icon.toolbar-button:before,
+html.dark-mode #layout > div > .header a.icon.toolbar-button:before {
+	height: auto;
+	line-height: 1;
+}
+
+.toolbar a:not(.disabled):hover,
+html.dark-mode .toolbar a:not(.disabled):hover {
+	background-color: var(--gl-hover);
+	color: var(--gl-text);
+}
+
+.header a.button.icon,
+html.dark-mode .header a.button.icon { color: var(--gl-text-2); border-radius: 999px; }
+.header a.button.icon:hover,
+html.dark-mode .header a.button.icon:hover { background-color: var(--gl-hover); color: var(--gl-text); }
+
+.pagenav a.button,
+html.dark-mode .pagenav a.button { color: var(--gl-text-2); border-radius: 999px; }
+.pagenav a.button:not(.disabled):hover,
+html.dark-mode .pagenav a.button:not(.disabled):hover { background-color: var(--gl-hover); color: var(--gl-text); }
+.pagenav-text, html.dark-mode .pagenav-text,
+.menu.pagenav .pagenav-text, html.dark-mode .menu.pagenav .pagenav-text { color: var(--gl-text-2); }
+.pagenav input.form-control { border-radius: 8px; }
+
+/* Icon-only message-view action toolbar (Reply/Delete/Mark/More/etc),
+   matching Gmail's own toolbar. Elastic renders icon+label together and
+   the label text has no room at typical message-pane widths, truncating
+   mid-word ("Reply all" -> "Reply al…"). Label stays in the
+   accessibility tree (visually hidden, not display:none); the existing
+   title="..." attribute still supplies the hover tooltip. */
+/* Every rule in this block is written for BOTH `#mailtoolbar` and the
+   structural path `#layout-content > .header > .toolbar.menu`, which
+   selects the same element (elastic/templates/includes/mail-menu.html is
+   included straight into `#layout-content > .header` by both mail.html and
+   message.html). The ID alone is the obvious selector, but if it is ever
+   absent — a plugin re-rendering the toolbar, or a Roundcube release
+   renaming it — the whole block silently stops applying at once, and the
+   toolbar reverts to Elastic's icon+label buttons at `min-width:3.2rem;
+   max-width:6rem`: visible labels, buttons spread right across the pane,
+   and no dropdown carets. Matching structurally as well means one of the
+   two always lands. */
+#mailtoolbar .inner,
+#layout-content > .header > .toolbar.menu .inner,
+html.dark-mode #mailtoolbar .inner,
+html.dark-mode #layout-content > .header > .toolbar.menu .inner {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Elastic floats every `.menu.toolbar a` left but leaves the two
+   `.dropbutton` wrappers (reply-all, forward) as unfloated inline-blocks.
+   Floats are pulled out of normal flow and packed first, so the rendered
+   order becomes Reply, Delete, Mark, More, *then* Reply-all and Forward —
+   the two split buttons jump to the end of the row, far from the buttons
+   they belong beside, which is most of the "icons are far spread" look.
+   Making the toolbar a flex row fixes the order for free (a flex container
+   computes `float` to `none` on its items) and pins the spacing to an
+   explicit gap instead of Elastic's per-button min-width, so the row can
+   no longer stretch itself across the pane. */
+/* Desktop-only, per the 1024px contract. On a phone Elastic *moves* these
+   buttons out of the header into the content frame's bottom nav
+   (`ui.js register_content_buttons()` → `env.frame_nav .buttons`), and it
+   only does so once the content frame has loaded. Laying the toolbar out as
+   a flex row before that happens crams every button into the narrow phone
+   header, which renders as a row of sliced glyph fragments until opening a
+   message triggers the move — exactly the reported "broken characters in
+   the top bar until the right pane is opened once". Leaving Elastic's own
+   float layout alone below 1024px lets its relocation work as designed. */
+@media screen and (min-width: 1024px) {
+	#mailtoolbar,
+	#layout-content > .header > .toolbar.menu,
+	html.dark-mode #mailtoolbar,
+	html.dark-mode #layout-content > .header > .toolbar.menu {
+		display: flex;
+		align-items: center;
+		gap: 2px;
+	}
+
+	#mailtoolbar .dropbutton,
+	#layout-content > .header > .toolbar.menu .dropbutton {
+		display: flex;
+		align-items: center;
+	}
+
+	/* Elastic's `.menu.toolbar > .spacer { width: 1em }` collapses to 0 as a
+	   flex item (it has no content and flex items don't take width from a
+	   `width` alone once they can shrink). Pin it. */
+	#mailtoolbar > .spacer,
+	#layout-content > .header > .toolbar.menu > .spacer {
+		flex: 0 0 1em;
+	}
+
+	/* Elastic's `.menu.toolbar a { max-width: 6rem }` is sized for an
+	   icon+label button; with the label visually hidden it just lets each
+	   button grow to ~96px of mostly empty space. */
+	#mailtoolbar a:not(.dropdown),
+	#layout-content > .header > .toolbar.menu a:not(.dropdown) {
+		max-width: 2.8rem;
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	#mailtoolbar a.dropdown,
+	#layout-content > .header > .toolbar.menu a.dropdown {
+		max-width: 1.3rem;
+	}
+}
+
+/* Centre each icon in its own hit area. Elastic's :before is floated left
+   with a right margin (it expects a label beside it); with the label gone
+   that leaves every glyph sitting left-of-centre in its button.
+   `.dropbutton > a` matches BOTH the reply-all/forward button AND its
+   narrow dropdown-caret sibling — giving the caret the same 2.2rem
+   min-width as a full toolbar button widened it well past what Elastic's
+   own caret CSS expects (`padding:0 .3rem; font-size:75%; min-width:0`),
+   pushing the `.dropbutton` group wider than the toolbar row and either
+   clipping the caret off (invisible) or leaving it adrift with visible
+   extra space on either side. Only the primary button gets the shared
+   hit-area size; the caret keeps its own, narrower one below. */
+/* Deliberately DESCENDANT selectors, not `#mailtoolbar > a`. The child
+   combinator only matches buttons that are direct children of the toolbar,
+   and the reply-all/forward buttons are not — they sit inside a
+   `.dropbutton` wrapper, so they were reached through a descendant path and
+   got centred while the plain buttons beside them did not whenever anything
+   (a plugin re-rendering the toolbar, an extra wrapper element) put one
+   more level between `#mailtoolbar` and its `<a>`s. That asymmetry is
+   exactly the "only reply all and forward are vertically centred" report:
+   the un-centred buttons were falling back to Elastic's block layout, where
+   the icon sits at the top of the content box, offset by its `.45rem`
+   padding. Matching by descent removes the dependency on nesting depth. */
+#mailtoolbar a:not(.dropdown),
+#layout-content > .header > .toolbar.menu a:not(.dropdown) {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2.2rem;
+	text-align: center;
+}
+
+#mailtoolbar a.dropdown,
+#layout-content > .header > .toolbar.menu a.dropdown {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 1.3rem;
+	text-align: center;
+}
+
+/* Elastic pins the glyph box to a fixed height (`.menu.toolbar a::before
+   { height: 1.75rem !important }`, overridden to 1.35em by the masked-icon
+   sizing rule near the top of this file) but never gives it a matching
+   `line-height`. A masked icon doesn't care — the artwork fills the box.
+   A *font* glyph does: its text is laid out in a line box of `line-height`
+   at the TOP of the taller box, so it paints several pixels above centre
+   while every masked icon beside it is centred. That is why only some
+   toolbar icons looked vertically centred, and why the reply-all/forward
+   carets looked right — the caret is the one pseudo whose height (1em) and
+   line-height already agreed. Matching the two makes a font glyph centre in
+   its own box, which matters here because any icon this skin has no SVG
+   mask for — notably a plugin-supplied button such as markasjunk's Junk —
+   still renders as FontAwesome. */
+#mailtoolbar a:not(.dropdown):before,
+#layout-content > .header > .toolbar.menu a:not(.dropdown):before {
+	line-height: 1.35em;
+}
+
+#mailtoolbar a.dropdown:before,
+#layout-content > .header > .toolbar.menu a.dropdown:before {
+	line-height: 1em;
+}
+
+/* Elastic paints its own hover onto the `.dropbutton` WRAPPER
+   (`.menu.toolbar .dropbutton:not(.disabled):hover { background-color:
+   #ececec }`, `html.dark-mode … { #374549 }`) and a second, different one
+   onto the caret (`.dropbutton a.dropdown:hover { #e0e0e0 }` / `#425358`).
+   Neither is this skin's hover colour, and because the wrapper hover spans
+   both children it renders as one wide square block instead of the rounded
+   pill every other toolbar button gets. Clear the wrapper and let each <a>
+   take the normal `.toolbar a:hover` treatment; the ID prefix is needed to
+   outrank Elastic's `.menu.toolbar .dropbutton a.dropdown:hover` (0,5,1). */
+#mailtoolbar .dropbutton:not(.disabled):hover,
+#layout-content > .header > .toolbar.menu .dropbutton:not(.disabled):hover,
+html.dark-mode #mailtoolbar .dropbutton:not(.disabled):hover,
+html.dark-mode #layout-content > .header > .toolbar.menu .dropbutton:not(.disabled):hover {
+	background-color: transparent;
+}
+
+#mailtoolbar .dropbutton a:not(.disabled):hover,
+#layout-content > .header > .toolbar.menu .dropbutton a:not(.disabled):hover,
+html.dark-mode #mailtoolbar .dropbutton a:not(.disabled):hover,
+html.dark-mode #layout-content > .header > .toolbar.menu .dropbutton a:not(.disabled):hover {
+	background-color: var(--gl-hover);
+	color: var(--gl-text);
+	border-radius: 999px;
+}
+
+/* NOT `width: auto!important` here: with `content:""` (masked icons have
+   no ligature text to size themselves from) that resolves to 0 width —
+   invisible, same bug as the shared sizing rule above. The icon keeps
+   its explicit 1.35em box from that rule; only float/margin need
+   resetting since the parent `<a>` now centers it via flex instead. */
+#mailtoolbar a:before,
+#layout-content > .header > .toolbar.menu a:before {
+	float: none !important;
+	margin: 0 !important;
+}
+
+/* The masked SVG caret was sized like every other toolbar icon (1.35em)
+   by the shared rule above; Elastic's own caret is meant to render at
+   75% scale next to a full-size icon. Match that here too. */
+#mailtoolbar a.dropdown:before,
+#layout-content > .header > .toolbar.menu a.dropdown:before,
+html.dark-mode #mailtoolbar a.dropdown:before,
+html.dark-mode #layout-content > .header > .toolbar.menu a.dropdown:before {
+	width: 1em !important;
+	height: 1em !important;
+}
+
+#quotadisplay, .quota-widget,
+html.dark-mode #quotadisplay, html.dark-mode .quota-widget { color: var(--gl-text-2); }
+
+/* Skin credit — a real link (glide/templates/mail.html adds one <a>) as a
+   sibling of #folderlist-content, NOT inside it: #layout-sidebar is a flex
+   column, so a fixed-height sibling here is pinned immediately above the
+   footer's border-top regardless of how many folders there are, rather
+   than flowing right after the last folder (which left a gap before the
+   border on a short folder list, or scrolled out of view on a long one).
+   Not put inside the footer itself: the quota widget already fills that
+   row, leaving only ~70px, far too narrow for this string — it ellipsised
+   there. Desktop-only; hidden where the sidebar is a slide-over. */
+a#skin-credit, html.dark-mode a#skin-credit { display: none; }
+
+@media screen and (min-width: 1024px) {
+	a#skin-credit,
+	html.dark-mode a#skin-credit {
+		display: block;
+		flex-shrink: 0;
+		padding: .5rem 1rem;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		font-size: .66rem;
+		font-weight: 400;
+		letter-spacing: .01em;
+		color: var(--gl-text-2);
+		opacity: .65;
+		text-decoration: none;
+	}
+
+	a#skin-credit:hover,
+	html.dark-mode a#skin-credit:hover {
+		color: var(--gl-accent);
+		opacity: 1;
+		text-decoration: underline;
+	}
+}
+
+/* Settings page brand link (glide/templates/settings.html adds one <a>,
+   same minimal-diff pattern as mail.html's #skin-credit). Settings'
+   #layout-list has no .footer to sit above, so it gets its own top
+   border instead of relying on one nearby. */
+a#brand-credit, html.dark-mode a#brand-credit { display: none; }
+
+@media screen and (min-width: 1024px) {
+	a#brand-credit,
+	html.dark-mode a#brand-credit {
+		display: block;
+		flex-shrink: 0;
+		padding: .7rem 1rem;
+		border-top: 1px solid var(--gl-border);
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		font-size: .72rem;
+		font-weight: 600;
+		letter-spacing: .01em;
+		color: var(--gl-text-2);
+		text-decoration: none;
+	}
+
+	a#brand-credit:hover,
+	html.dark-mode a#brand-credit:hover {
+		color: var(--gl-accent);
+		text-decoration: underline;
+	}
+}
+
+/* ------------------------------------------------------------------ *
+ *  Buttons
+ * ------------------------------------------------------------------ */
+
+.btn { border-radius: 999px; font-weight: 500; }
+
+.btn-primary, button.mainaction,
+html.dark-mode .btn-primary, html.dark-mode button.mainaction {
+	background-color: var(--gl-accent);
+	border-color: var(--gl-accent);
+	color: var(--gl-accent-contrast);
+}
+
+.btn-primary:not(:disabled):hover, .btn-primary:not(:disabled):focus,
+.btn-primary:not(:disabled):active, .btn-primary:not(:disabled):not(.disabled).active,
+html.dark-mode .btn-primary:not(:disabled):hover, html.dark-mode .btn-primary:not(:disabled):focus,
+html.dark-mode .btn-primary:not(:disabled):active {
+	background-color: var(--gl-accent-hover);
+	border-color: var(--gl-accent-hover);
+	color: var(--gl-accent-contrast);
+}
+
+.btn-primary:focus, .btn-primary:not(:disabled):active:focus,
+html.dark-mode .btn-primary:focus { box-shadow: 0 0 0 .2rem var(--gl-ring); }
+
+.btn-secondary,
+html.dark-mode .btn-secondary {
+	background-color: transparent;
+	border-color: var(--gl-border);
+	color: var(--gl-accent);
+}
+
+.btn-secondary:not(:disabled):hover,
+html.dark-mode .btn-secondary:not(:disabled):hover {
+	background-color: var(--gl-hover);
+	border-color: var(--gl-border);
+	color: var(--gl-accent-hover);
+}
+
+.btn-danger, html.dark-mode .btn-danger {
+	background-color: var(--gl-danger);
+	border-color: var(--gl-danger);
+	color: #fff;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Forms
+ * ------------------------------------------------------------------ */
+
+.form-control, .custom-select, select.form-control, textarea.form-control,
+html.dark-mode .form-control, html.dark-mode .custom-select,
+html.dark-mode select.form-control, html.dark-mode textarea.form-control {
+	background-color: var(--gl-input-bg);
+	border-color: var(--gl-border);
+	color: var(--gl-text);
+	border-radius: 12px;
+}
+
+.form-group, .form-group.row { margin-bottom: 1.1rem; }
+.propform .formcontent { padding: 4px 2px; }
+
+.form-control:focus, .custom-select:focus,
+html.dark-mode .form-control:focus, html.dark-mode .custom-select:focus {
+	border-color: var(--gl-accent);
+	box-shadow: 0 0 0 .2rem var(--gl-ring);
+	background-color: var(--gl-input-bg);
+	color: var(--gl-text);
+}
+
+.form-control::placeholder,
+html.dark-mode .form-control::placeholder { color: var(--gl-text-2); opacity: .8; }
+
+/* Compose HTML-editor toolbar (the bar with the image button) is absolutely
+   positioned inset 1px inside the body textarea, and Elastic hard-codes its
+   top corners at .25rem — a mismatch now that the textarea .form-control is
+   rounded to 12px, so the toolbar's tighter corners poke past the textarea's.
+   Match the toolbar's radius to the textarea's, less the 1px inset. */
+.html-editor .editor-toolbar,
+html.dark-mode .html-editor .editor-toolbar { border-radius: 11px 11px 0 0; }
+
+.input-group-text,
+html.dark-mode .input-group-text {
+	background-color: var(--gl-surface-2);
+	border-color: var(--gl-border);
+	color: var(--gl-text-2);
+	border-radius: 12px;
+}
+
+label, .col-form-label, html.dark-mode label, html.dark-mode .col-form-label { color: var(--gl-text); }
+.form-text, .hint, html.dark-mode .form-text, html.dark-mode .hint { color: var(--gl-text-2); }
+
+.custom-control-input:checked ~ .custom-control-label::before,
+html.dark-mode .custom-control-input:checked ~ .custom-control-label::before {
+	background-color: var(--gl-check-bg);
+	border-color: var(--gl-check-bg);
+}
+
+.custom-control-input:focus ~ .custom-control-label::before,
+html.dark-mode .custom-control-input:focus ~ .custom-control-label::before {
+	box-shadow: 0 0 0 .2rem var(--gl-ring);
+}
+
+input[type=checkbox]:checked, html.dark-mode input[type=checkbox]:checked { accent-color: var(--gl-check-bg); }
+
+/* ------------------------------------------------------------------ *
+ *  Popovers, menus, dialogs
+ * ------------------------------------------------------------------ */
+
+.popover,
+html.dark-mode .popover {
+	background-color: var(--gl-menu-bg);
+	border: 1px solid var(--gl-border);
+	border-radius: 18px;
+	box-shadow: 0 8px 28px rgba(0, 0, 0, .16);
+	overflow: hidden;
+}
+
+.popover .popover-header,
+html.dark-mode .popover .popover-header {
+	background-color: transparent;
+	color: var(--gl-text);
+	border-bottom: 1px solid var(--gl-border);
+	font-weight: 600;
+}
+
+.popover .popover-body { padding: 10px 14px; }
+
+/* Elastic centres a popover menu row's icon by giving the row
+   `line-height: 35px` and having the floated `:before` inherit it
+   (`.popover .menu li a:before { line-height: inherit; float: left
+   !important }`). A FontAwesome glyph paints centred inside that 35px line
+   box; a `mask-image` icon has no text and therefore no line box at all, so
+   it just fills its own short box and the float parks it at the top of the
+   row — Vizamore's icons sitting high against their labels in the mobile
+   toolbar menu, while SLI and Nordlys (still FontAwesome here) look fine.
+   Flex centres the icon box itself and makes `float` inert, which is
+   correct for both kinds. */
+.menu.listing li a,
+html.dark-mode .menu.listing li a {
+	width: calc(100% - 12px);
+	color: var(--gl-text);
+	border-radius: 9px;
+	margin: 2px 6px;
+	padding-top: .5em;
+	padding-bottom: .5em;
+	display: flex;
+	align-items: center;
+}
+
+/* The submenu chevron is a `:after` that Elastic pushes right by giving the
+   row `display:flex` and the label `flex: 1`. Our flex row keeps that, but
+   the chevron also carries `float: left` from Elastic's shared icon class,
+   which a flex container ignores — so it would land immediately after the
+   label instead of at the row's right edge. Pin it there explicitly, and
+   let the label take the slack. */
+.popover .menu.listing li a > span.inner,
+html.dark-mode .popover .menu.listing li a > span.inner {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* The submenu chevron is a `:after` carrying `height: 1em` from Elastic's
+   shared icon class but no `line-height` of its own, so it inherits the
+   row's `line-height: 35px`. Its glyph is therefore laid out in a 35px line
+   box inside a ~1em tall element — the line box overflows downward and the
+   chevron paints well below the row's centre, while the icon and label
+   beside it are correctly centred. Give it a line box that matches its own
+   box and let the flex row centre it, the same fix as the `:before`. */
+.popover .menu.listing li a[aria-haspopup]:after,
+html.dark-mode .popover .menu.listing li a[aria-haspopup]:after {
+	margin-left: auto;
+	flex: 0 0 auto;
+	line-height: 1;
+	align-self: center;
+}
+
+/* Elastic sizes popover-menu icons with `.popover .menu li a:before
+   { height: inherit !important }`. `inherit` copies the parent's *computed*
+   height, which for these rows is `auto` — that is harmless for a
+   FontAwesome glyph, whose own line box gives the box its height, but a
+   masked icon has no text in it at all, so `auto` resolves to **zero** and
+   the icon disappears entirely rather than merely being mis-sized. Give
+   them a real box; `!important` is required to beat Elastic's own, and
+   `line-height` is matched to that height so the FontAwesome icons sharing
+   this menu (anything with no SVG mask, e.g. a plugin's Junk button) stay
+   centred in it rather than riding at the top. */
+.popover .menu.listing li a:before,
+html.dark-mode .popover .menu.listing li a:before {
+	height: 1.35em !important;
+	line-height: 1.35em;
+	float: none !important;
+	margin-right: .6rem !important;
+}
+
+.ui-dialog-content:not(.iframe),
+html.dark-mode .ui-dialog-content:not(.iframe) {
+	/* Elastic sets box-sizing:initial (content-box) here for a resize-handle
+	   edge case; with border-box our larger padding is guaranteed to stay
+	   inside the dialog's own (JS-computed) width instead of overflowing it. */
+	box-sizing: border-box !important;
+	padding: 1.25rem 1.4rem !important;
+}
+
+/* Elastic fixes the buttonpane at `height:58px!important` and its
+   buttons at `min-width:5rem`, sized for its own default 2-button
+   layout. Roundcube JS computes each dialog's width from its content,
+   and a short dialog (e.g. a plain confirm) can end up narrower than
+   2-3 buttons' combined min-width, so Save/Cancel spill past the pane's
+   right edge ("overflowing out of its container"). Letting the
+   buttonset wrap onto a second line — with the pane's height freed from
+   `!important` to grow with it — fixes the narrow case without touching
+   the normal single-row layout, which never needs to wrap. Selectors
+   need `!important` of their own to outrank Elastic's on the same
+   specificity. */
+.ui-dialog .ui-dialog-buttonpane,
+html.dark-mode .ui-dialog .ui-dialog-buttonpane {
+	padding: .6rem 1.6rem !important;
+	height: auto !important;
+	min-height: 58px;
+}
+
+.ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset,
+html.dark-mode .ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset {
+	flex-wrap: wrap;
+	row-gap: .35rem;
+}
+
+.ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset button,
+.ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset a.btn-link,
+html.dark-mode .ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset button,
+html.dark-mode .ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset a.btn-link {
+	height: auto !important;
+	min-width: 4rem;
+}
+
+.ui-dialog, html.dark-mode .ui-dialog { min-width: 19rem; }
+
+.menu.listing li a:before,
+html.dark-mode .menu.listing li a:before { color: var(--gl-text-2); }
+
+.menu.listing li a.active:hover, .menu.listing li a.active:focus,
+html.dark-mode .menu.listing li a.active:hover, html.dark-mode .menu.listing li a.active:focus {
+	background-color: var(--gl-hover);
+	color: var(--gl-text);
+}
+
+.popupmenu .listing li.selected, .popover .listing li.selected,
+html.dark-mode .popupmenu .listing li.selected, html.dark-mode .popover .listing li.selected {
+	background-color: var(--gl-selected-bg);
+}
+
+.popupmenu .listing li.selected a, .popover .listing li.selected a,
+html.dark-mode .popupmenu .listing li.selected a, html.dark-mode .popover .listing li.selected a {
+	color: var(--gl-selected-text);
+}
+
+.ui-dialog,
+html.dark-mode .ui-dialog {
+	background-color: var(--gl-surface);
+	border: 1px solid var(--gl-border);
+	border-radius: 24px;
+	color: var(--gl-text);
+}
+
+.ui-dialog .ui-dialog-titlebar,
+html.dark-mode .ui-dialog .ui-dialog-titlebar {
+	background-color: transparent;
+	border-bottom: 1px solid var(--gl-border);
+	color: var(--gl-text);
+}
+
+.ui-dialog .ui-dialog-title,
+html.dark-mode .ui-dialog .ui-dialog-title { color: var(--gl-text); font-weight: 600; }
+
+.ui-dialog .ui-dialog-content,
+html.dark-mode .ui-dialog .ui-dialog-content {
+	background-color: transparent;
+	color: var(--gl-text);
+}
+
+.ui-dialog .ui-dialog-buttonpane,
+html.dark-mode .ui-dialog .ui-dialog-buttonpane {
+	background-color: transparent;
+	border-top: 1px solid var(--gl-border);
+}
+
+/* jQuery UI ships `.ui-widget { box-shadow: #f1f3f4 3px 3px 5px }` — a light
+   grey drop shadow that is invisible on a white page but glows white around
+   every dialog and dialog button in dark mode. Elastic never overrides it.
+   Scoped to .ui-widget so it also catches the buttons, which carry the class. */
+.ui-widget,
+html.dark-mode .ui-widget { box-shadow: none; }
+
+.ui-dialog, html.dark-mode .ui-dialog { box-shadow: var(--gl-dialog-shadow); }
+
+/* ------------------------------------------------------------------ *
+ *  Notifications
+ * ------------------------------------------------------------------ */
+
+#messagestack div,
+html.dark-mode #messagestack div {
+	border-radius: 12px;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, .2);
+	font-family: var(--gl-font);
+}
+
+#messagestack div.error, html.dark-mode #messagestack div.error { background-color: var(--gl-danger); color: var(--gl-on-danger); }
+#messagestack div.warning, html.dark-mode #messagestack div.warning { background-color: var(--gl-warning); color: var(--gl-on-warning); }
+#messagestack div.confirmation, html.dark-mode #messagestack div.confirmation { background-color: var(--gl-success); color: var(--gl-on-success); }
+#messagestack div.information, html.dark-mode #messagestack div.information { background-color: var(--gl-accent); color: var(--gl-accent-contrast); }
+
+/* in-page alert boxes */
+.boxwarning, html.dark-mode .boxwarning { border-radius: 12px; }
+.boxerror, html.dark-mode .boxerror { border-radius: 12px; }
+.boxinformation, html.dark-mode .boxinformation { border-radius: 12px; }
+.boxconfirmation, html.dark-mode .boxconfirmation { border-radius: 12px; }
+
+/* ------------------------------------------------------------------ *
+ *  Message view
+ * ------------------------------------------------------------------ */
+
+#message-header, html.dark-mode #message-header { color: var(--gl-text); }
+#message-header .subject, html.dark-mode #message-header .subject { color: var(--gl-text); font-weight: 600; }
+#message-header .header-summary, html.dark-mode #message-header .header-summary { color: var(--gl-text-2); }
+#message-header .header-links a, html.dark-mode #message-header .header-links a { color: var(--gl-accent); }
+
+/* Gmail-style letter avatar for the single-message header, injected by
+   ../avatars.js in place of the broken-photo placeholder icon. Elastic
+   sizes the photo it replaces via `img.contactphoto` — a *tag* selector,
+   so it never matches our <span class="contactphoto rc-avatar-header">.
+   Without an explicit box the span shrank to its text and got sliced by
+   the header row's overflow:hidden ("just shows letter F clipped").
+   Re-declare Elastic's own box (4rem circle, 1rem right margin) here. */
+.rc-avatar-header,
+html.dark-mode .rc-avatar-header {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 4rem;
+	height: 4rem;
+	flex-shrink: 0;
+	margin: 0 1rem 0 0;
+	border-radius: 50%;
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: #fff;
+	text-transform: uppercase;
+	user-select: none;
+	background-color: var(--gl-accent) !important;
+}
+
+#messagebody .message-part blockquote,
+html.dark-mode #messagebody .message-part blockquote {
+	border-left: 3px solid var(--gl-accent);
+	border-right: 0;
+	background-color: var(--gl-surface-2);
+	border-radius: 0 10px 10px 0;
+	color: var(--gl-text-2);
+}
+
+.attachmentslist li,
+html.dark-mode .attachmentslist li {
+	background-color: var(--gl-surface-2);
+	border: 1px solid var(--gl-border);
+	border-radius: 10px;
+	margin: 4px 0;
+	padding-top: .5em;
+	padding-bottom: .5em;
+}
+
+#message-content, html.dark-mode #message-content { padding: 12px 4px; }
+#message-header, html.dark-mode #message-header { padding-bottom: 8px; }
+
+/* ------------------------------------------------------------------ *
+ *  Settings / misc chrome
+ * ------------------------------------------------------------------ */
+
+.listing.iconized li a, html.dark-mode .listing.iconized li a { width: calc(100% - 20px); border-radius: 12px; margin: 2px 10px; }
+
+table.table, html.dark-mode table.table { color: var(--gl-text); }
+.table td, .table th, html.dark-mode .table td, html.dark-mode .table th { border-color: var(--gl-border); }
+
+.ui-datepicker, html.dark-mode .ui-datepicker {
+	background-color: var(--gl-menu-bg);
+	border: 1px solid var(--gl-border);
+	border-radius: 14px;
+	box-shadow: 0 8px 28px rgba(0, 0, 0, .16);
+	color: var(--gl-text);
+}
+
+/* loading/progress accents */
+#messagestack div.loading, html.dark-mode #messagestack div.loading { border-radius: 12px; }
+
+/* ------------------------------------------------------------------ *
+ *  Message-list left-edge rounding hardening (item 7 live-server report)
+ * ------------------------------------------------------------------ */
+
+/* Real Roundcube markup wraps the message table in `#messagelist-content
+   .scroller` (needed for vertical scrolling), which sits between the
+   rounded, overflow:hidden `#layout-list` pane and the table itself.
+   That scroller isn't present in this project's simplified preview
+   markup, so a horizontal scrollbar or sub-pixel overflow on the real
+   page can show a flat sliver at the pane's left edge instead of the
+   pane's own 20/12/10px rounded corner. The list never needs to scroll
+   sideways — only vertically — so removing the horizontal axis entirely
+   is a safe hardening, not a behavior change. */
+@media screen and (min-width: 1024px) {
+	#messagelist-content,
+	html.dark-mode #messagelist-content {
+		overflow-x: hidden;
+	}
+}
+
+/* ------------------------------------------------------------------ *
+ *  Narrow-viewport flag cell must stay transparent
+ * ------------------------------------------------------------------ */
+
+/* Below the desktop breakpoint Elastic pulls the flag cell out of the row
+   entirely — `html.touch .messagelist td.flags { position: absolute; top:
+   .25rem; right: 0; bottom: 0; background-color: transparent }` — so it
+   floats over the row's right edge as a tap target rather than occupying a
+   column. Painting the unread card fill onto it therefore doesn't tint a
+   cell, it drops an OPAQUE BLOCK on top of whatever the row is showing
+   there, which is the date: the last few characters of "2026-07-14 11:54"
+   simply disappear under it. Elastic keeps the cell transparent for exactly
+   this reason, and the skin's own `html.dark-mode .messagelist tbody
+   tr.unread td` (0,3,4) was outranking that (0,3,2) — which is why the date
+   was cut on unread rows in dark mode only, and looked fine in light mode
+   where no rule outranked Elastic's. The desktop card fills stay untouched;
+   they live inside the min-width:1024px block where the flag cell is a real
+   column again. */
+@media screen and (max-width: 1023px) {
+	.messagelist tbody tr.unread td.flags,
+	.messagelist tbody tr:hover td.flags,
+	.messagelist tbody tr.selected td.flags,
+	html.dark-mode .messagelist tbody tr.unread td.flags,
+	html.dark-mode .messagelist tbody tr:hover td.flags,
+	html.dark-mode .messagelist tbody tr.selected td.flags,
+	html.dark-mode.touch .messagelist tbody tr.unread td.flags,
+	html.dark-mode.touch .messagelist tbody tr:hover td.flags,
+	html.dark-mode.touch .messagelist tbody tr.selected td.flags {
+		background-color: transparent;
+	}
+}
+
+
+/* ------------------------------------------------------------------ *
+ *  Sign-in: liquid glass over drifting sky, fluted pillars on the left
+ * ------------------------------------------------------------------ */
+
+body.task-login {
+	background:
+		radial-gradient(42vmax 42vmax at 12% 18%, rgba(130, 201, 227, .55), transparent 70%),
+		radial-gradient(38vmax 38vmax at 85% 30%, rgba(68, 174, 212, .35), transparent 70%),
+		radial-gradient(30vmax 30vmax at 60% 85%, rgba(180, 223, 238, .7), transparent 70%),
+		radial-gradient(14vmax 14vmax at 70% 60%, rgba(254, 176, 165, .35), transparent 70%),
+		#eef7fb;
+	min-height: 100vh;
+}
+body.task-login::before {
+	content: "";
+	position: fixed;
+	inset: 0 auto 0 0;
+	width: 38vw;
+	pointer-events: none;
+	background: repeating-linear-gradient(90deg,
+		rgba(255, 255, 255, .34) 0, rgba(255, 255, 255, .06) 10px, rgba(255, 255, 255, 0) 28px,
+		rgba(10, 30, 43, .05) 48px, rgba(255, 255, 255, .4) 56px);
+	-webkit-backdrop-filter: blur(10px) saturate(140%);
+	backdrop-filter: blur(10px) saturate(140%);
+	border-right: 1px solid rgba(255, 255, 255, .7);
+}
+body.task-login #layout,
+body.task-login #layout-content { background: transparent !important; }
+body.task-login #layout-content > .content { background: transparent; }
+body.task-login #login-form {
+	position: relative;
+	max-width: 420px;
+	padding: 2.5rem 2rem 2rem;
+	border-radius: 20px;
+	background: rgba(254, 253, 254, .74);
+	-webkit-backdrop-filter: blur(22px) saturate(170%);
+	backdrop-filter: blur(22px) saturate(170%);
+	box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 24px 60px -20px rgba(10, 30, 43, .3);
+	border: 1px solid rgba(255, 255, 255, .75);
+}
+body.task-login #login-form #logo { max-width: 200px; margin: 0 auto 1.5rem; }
+body.task-login #login-form .formcontent label,
+body.task-login #login-form td.title { font-weight: 600; color: #0a1e2b; }
+body.task-login #login-form input.form-control {
+	height: 48px;
+	border-radius: 6px;
+	border: 1px solid #9aaab6;
+	background: #fff;
+	font-size: 1rem;
+}
+body.task-login #login-form input.form-control:focus { border-color: #0593c6; box-shadow: 0 0 0 2px #0593c6; }
+body.task-login #login-form button.mainaction,
+body.task-login #login-form .formbuttons button {
+	height: 48px;
+	border-radius: 999px;
+	border: 0;
+	background: #fd614b;
+	color: #0a1e2b;
+	font-weight: 700;
+	font-size: 1rem;
+	box-shadow: 0 10px 24px -8px rgba(253, 97, 75, .55);
+}
+body.task-login #login-form button.mainaction:hover { background: #fe8978; }
+body.task-login #login-footer { color: #4e5f6c; }
+html.dark-mode body.task-login {
+	background:
+		radial-gradient(40vmax 40vmax at 15% 20%, rgba(7, 105, 142, .55), transparent 70%),
+		radial-gradient(36vmax 36vmax at 80% 70%, rgba(9, 63, 86, .8), transparent 70%),
+		#0a1e2b;
+}
+html.dark-mode body.task-login #login-form { background: rgba(10, 30, 43, .62); border-color: rgba(255, 255, 255, .14); }
+html.dark-mode body.task-login #login-form .formcontent label,
+html.dark-mode body.task-login #login-form td.title { color: #fefdfe; }
+@media (prefers-reduced-transparency: reduce) {
+	body.task-login #login-form { background: #fefdfe; -webkit-backdrop-filter: none; backdrop-filter: none; }
+	body.task-login::before { display: none; }
+}
+@media (max-width: 640px) { body.task-login::before { display: none; } }

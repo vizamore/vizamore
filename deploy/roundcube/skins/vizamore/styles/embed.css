@@ -1,0 +1,11 @@
+/* Vizamore skin — styles for message body / HTML editor iframes.
+   Inherits Elastic's embed styles, adds the Vizamore accent. */
+@import url("../../elastic/styles/embed.min.css");
+
+a { color: #07698e; }
+a:hover { color: #174ea6; }
+
+blockquote {
+	border-left: 3px solid #07698e !important;
+	color: #5e5e5e;
+}

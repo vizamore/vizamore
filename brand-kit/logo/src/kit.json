@@ -1,0 +1,135 @@
+[
+ {
+  "file": "vizamore-mark.svg",
+  "kind": "mark",
+  "bg": null,
+  "w": 480,
+  "h": 480
+ },
+ {
+  "file": "vizamore-mark-reversed.svg",
+  "kind": "mark",
+  "bg": "#0A1E2B",
+  "w": 480,
+  "h": 480
+ },
+ {
+  "file": "vizamore-mark-reversed-sky.svg",
+  "kind": "mark",
+  "bg": "#0593C6",
+  "w": 480,
+  "h": 480
+ },
+ {
+  "file": "vizamore-mark-mono-deepsea.svg",
+  "kind": "mark",
+  "bg": null,
+  "w": 480,
+  "h": 480
+ },
+ {
+  "file": "vizamore-mark-mono-white.svg",
+  "kind": "mark",
+  "bg": "#0A1E2B",
+  "w": 480,
+  "h": 480
+ },
+ {
+  "file": "vizamore-logo-primary.svg",
+  "kind": "logo",
+  "bg": null,
+  "w": 783.89,
+  "h": 248
+ },
+ {
+  "file": "vizamore-logo-reversed.svg",
+  "kind": "logo",
+  "bg": "#0A1E2B",
+  "w": 783.89,
+  "h": 248
+ },
+ {
+  "file": "vizamore-logo-reversed-sky.svg",
+  "kind": "logo",
+  "bg": "#0593C6",
+  "w": 783.89,
+  "h": 248
+ },
+ {
+  "file": "vizamore-logo-mono-deepsea.svg",
+  "kind": "logo",
+  "bg": null,
+  "w": 783.89,
+  "h": 248
+ },
+ {
+  "file": "vizamore-logo-mono-white.svg",
+  "kind": "logo",
+  "bg": "#0A1E2B",
+  "w": 783.89,
+  "h": 248
+ },
+ {
+  "file": "vizamore-logo-stacked.svg",
+  "kind": "logo",
+  "bg": null,
+  "w": 485.88,
+  "h": 379.24
+ },
+ {
+  "file": "vizamore-logo-stacked-reversed.svg",
+  "kind": "logo",
+  "bg": "#0A1E2B",
+  "w": 485.88,
+  "h": 379.24
+ },
+ {
+  "file": "vizamore-logo-stacked-mono-deepsea.svg",
+  "kind": "logo",
+  "bg": null,
+  "w": 485.88,
+  "h": 379.24
+ },
+ {
+  "file": "vizamore-logo-stacked-mono-white.svg",
+  "kind": "logo",
+  "bg": "#0A1E2B",
+  "w": 485.88,
+  "h": 379.24
+ },
+ {
+  "file": "vizamore-wordmark.svg",
+  "kind": "logo",
+  "bg": null,
+  "w": 866,
+  "h": 188.2
+ },
+ {
+  "file": "vizamore-wordmark-white.svg",
+  "kind": "logo",
+  "bg": "#0A1E2B",
+  "w": 866,
+  "h": 188.2
+ },
+ {
+  "file": "vizamore-app-icon.svg",
+  "kind": "icon",
+  "bg": null,
+  "w": 512,
+  "h": 512
+ },
+ {
+  "file": "vizamore-app-icon-light.svg",
+  "kind": "icon",
+  "bg": null,
+  "w": 512,
+  "h": 512
+ },
+ {
+  "file": "favicon.svg",
+  "kind": "icon",
+  "bg": null,
+  "w": 512,
+  "h": 512
+ }
+]

@@ -1,0 +1,26 @@
+{
+  "name": "@vizamore/mail",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@vizamore/core": "*",
+    "@vizamore/db": "^0.1.0",
+    "dotenv": "^17.4.2",
+    "nodemailer": "^10.6.1",
+    "pg": "^8.23.1",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "^7",
+    "@types/pg": "^8",
+    "@types/web-push": "^3.6.4"
+  }
+}

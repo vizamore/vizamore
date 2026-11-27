@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "brand-kit/vizamore-brand-guidelines.html"
+        ],
+        "createdAt": "2026-11-25T13:45:30.935Z",
+        "reason": "Claude: guide intentionally shows failing pairings (white on coral, coral on sky) as 'avoid' specimens; real text contrast verified in-browser"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "brand-kit/vizamore-brand-guidelines.html"
+        ],
+        "createdAt": "2026-11-25T13:49:21.166Z",
+        "reason": "Claude: only shadow flagged is #0a1e2b, the brand's neutral Deep Sea elevation shadow on a light page; detector misreads page as dark"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "verdana",
+        "createdAt": "2026-11-27T05:26:33.384Z",
+        "reason": "Claude decided: Verdana is the mail-safe font in the email signature template (packages/core/src/webmail.ts) and a Roundcube compose-font option; recipients' mail clients cannot load Nunito"
+      }
+    ]
+  }
+}

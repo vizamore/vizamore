@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chibi 3D renderer</title>
+<style>body{margin:0;background:#EEF7FB;font:14px system-ui}#out{display:flex;flex-wrap:wrap;gap:8px;padding:8px}#out img{background:#FEFDFE;border-radius:8px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="log">loading…</div>
+<div id="out"></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { E, HERO, buildEntry, OPTS } from './chibi3d.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setClearColor(0x000000, 0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+scene.environmentIntensity = .55;
+scene.add(new THREE.HemisphereLight('#EAF6FF', '#F3E6DA', .9));
+const key = new THREE.DirectionalLight('#FFF6EC', 2.3);
+key.position.set(-2.2, 10, 3.2); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; key.shadow.normalBias = .02; key.shadow.radius = 5;
+const LDIR = key.position.clone().normalize();
+Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: .5, far: 30 });
+scene.add(key);
+const rim = new THREE.DirectionalLight('#CFEFFF', 1.4); rim.position.set(4, 4, -5); scene.add(rim);
+const fill = new THREE.DirectionalLight('#FFFFFF', .45); fill.position.set(5, 2, 4); scene.add(fill);
+const catcher = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: .16 }));
+catcher.rotation.x = -Math.PI / 2; catcher.position.y = .001; catcher.receiveShadow = true; catcher.userData.noFit = true; scene.add(catcher);
+
+// isometric-style camera: 45° around, ~32° down
+const AZ = Math.PI / 4, EL = .56;
+const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 100);
+const camDir = new THREE.Vector3(Math.sin(AZ) * Math.cos(EL), Math.sin(EL), Math.cos(AZ) * Math.cos(EL));
+cam.position.copy(camDir).multiplyScalar(30).add(new THREE.Vector3(0, 1.2, 0));
+cam.lookAt(0, 1.2, 0); cam.updateMatrixWorld();
+
+let current = null;
+function load(i, entry) {
+  if (current) { scene.remove(current.root); current.root.traverse(o => { if (o.isMesh) o.geometry.dispose(); }); }
+  current = buildEntry(entry || E[i], i);
+  scene.add(current.root);
+  return current;
+}
+function pose(t) {
+  current.update(t);
+  current.bills.forEach(b => b.quaternion.copy(cam.quaternion));
+  current.root.updateMatrixWorld(true);
+}
+function bounds() {
+  const inv = cam.matrixWorldInverse, v = new THREE.Vector3();
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const t of [0, .25, .5, .75]) {
+    pose(t);
+    current.root.traverse(o => {
+      if (!o.isMesh || o.userData.noFit || !o.visible) return;
+      let p = o.parent, skip = false; while (p) { if (p.userData.noFit) skip = true; p = p.parent; } if (skip) return;
+      const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox();
+      const b = g.boundingBox;
+      for (let k = 0; k < 8; k++) {
+        v.set(k & 1 ? b.max.x : b.min.x, k & 2 ? b.max.y : b.min.y, k & 4 ? b.max.z : b.min.z).applyMatrix4(o.matrixWorld);
+        // also include where this point's shadow lands on the ground
+        const s = v.clone().addScaledVector(LDIR, -Math.max(0, v.y) / LDIR.y).applyMatrix4(inv);
+        v.applyMatrix4(inv);
+        for (const q of [v, s]) { x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); }
+      }
+    });
+  }
+  const px = (x1 - x0) * .04, py = (y1 - y0) * .04;
+  return { x0: x0 - px, x1: x1 + px, y0: y0 - py * 1.5, y1: y1 + py };
+}
+function frameSize(b, ppu) {
+  let w = Math.ceil((b.x1 - b.x0) * ppu / 2) * 2, h = Math.ceil((b.y1 - b.y0) * ppu / 2) * 2;
+  return { w, h };
+}
+function setCam(b, w, h, ppu) {
+  const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
+  cam.left = cx - w / ppu / 2; cam.right = cx + w / ppu / 2; cam.top = cy + h / ppu / 2; cam.bottom = cy - h / ppu / 2;
+  cam.updateProjectionMatrix();
+  renderer.setSize(w, h, false);
+}
+function shot(t) { pose(t); renderer.render(scene, cam); return renderer.domElement; }
+
+async function save(path, blob) { const r = await fetch('/save/' + path, { method: 'POST', body: blob }); if (!r.ok) throw new Error('save failed ' + path); }
+const toBlob = (cv, type, q) => new Promise(r => cv.toBlob(r, type, q));
+
+// one entry -> still PNG (2x) + sprite strip (WebP, N frames)
+window.renderOne = async function (i, { ppu = 105, frames = 16, still = true, sprite = true, prefix = '', entry, name } = {}) {
+  load(i, entry);
+  const b = bounds();
+  const nn = name || String(i + 1).padStart(3, '0');
+  const meta = { n: nn };
+  if (still) {
+    OPTS.blink = false;
+    const { w, h } = frameSize(b, ppu * 2); setCam(b, w, h, ppu * 2);
+    const cv = shot(.12);
+    const blob = await toBlob(cv, 'image/png');
+    await save(prefix + 'png/' + nn + '.png', blob);
+    meta.still = [w, h];
+    OPTS.blink = true;
+  }
+  if (sprite) {
+    const { w, h } = frameSize(b, ppu); setCam(b, w, h, ppu);
+    const strip = document.createElement('canvas'); strip.width = w * frames; strip.height = h;
+    const g = strip.getContext('2d');
+    for (let f = 0; f < frames; f++) g.drawImage(shot(f / frames), f * w, 0);
+    const blob = await toBlob(strip, 'image/webp', .86);
+    await save(prefix + 'sprites/' + nn + '.webp', blob);
+    meta.frame = [w, h]; meta.frames = frames; meta.kb = Math.round(blob.size / 1024);
+  }
+  return meta;
+};
+// quick on-page preview (no saving)
+window.preview = function (list, ppu = 90, t = .12) {
+  const out = document.getElementById('out'); out.innerHTML = '';
+  for (const i of list) {
+    load(i); const b = bounds(); const { w, h } = frameSize(b, ppu); setCam(b, w, h, ppu);
+    const img = new Image(); img.src = shot(t).toDataURL(); img.title = (i + 1) + ' ' + E[i].label; out.appendChild(img);
+  }
+  return list.length;
+};
+window.E = E; window.HERO = HERO; window.load = load; window.THREE = THREE;
+document.getElementById('log').textContent = 'ready: ' + E.length + ' entries';
+</script>
+</body>
+</html>

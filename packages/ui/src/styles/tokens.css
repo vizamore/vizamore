@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Vizamore tokens for Tailwind v4.
+   Values come from brand-kit/tokens/vizamore-tokens.css (the source of truth).
+   Tailwind's default palette is cleared so only brand colours exist.
+   ========================================================================== */
+
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+
+  --color-snow: #fefdfe;
+  --color-deep: #0a1e2b;
+
+  --color-sky-50: #eef7fb;
+  --color-sky-100: #daeff6;
+  --color-sky-200: #b4dfee;
+  --color-sky-300: #82c9e3;
+  --color-sky-400: #44aed4;
+  --color-sky-500: #0593c6;
+  --color-sky-600: #067eaa;
+  --color-sky-700: #07698e;
+  --color-sky-800: #085472;
+  --color-sky-900: #093f56;
+
+  --color-coral-50: #fff4f2;
+  --color-coral-100: #ffe7e4;
+  --color-coral-200: #fed0c9;
+  --color-coral-300: #feb0a5;
+  --color-coral-400: #fe8978;
+  --color-coral-500: #fd614b;
+  --color-coral-600: #e0523d;
+  --color-coral-700: #c34230;
+  --color-coral-800: #a53322;
+  --color-coral-900: #882315;
+
+  /* cool neutrals, tinted toward sky */
+  --color-ink-50: #f7fafc;
+  --color-ink-100: #eff5f8;
+  --color-ink-200: #e3eaef;
+  --color-ink-300: #c9d4dc;
+  --color-ink-400: #9aaab6;
+  --color-ink-500: #5f717e;
+  --color-ink-600: #4e5f6c;
+  --color-ink-700: #36454f;
+  --color-ink-800: #1f2e39;
+  --color-ink-900: #0a1e2b;
+
+  --color-success: #1f7a4f;
+  --color-success-bg: #e8f5ee;
+  --color-warning: #9a5b00;
+  --color-warning-bg: #fff4e0;
+  --color-error: #b3261e;
+  --color-error-strong: #9a1f18; /* danger button hover */
+  --color-error-bg: #fdecea;
+
+  --font-sans: var(--font-nunito), "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-script: var(--font-charm), "Segoe Script", "Brush Script MT", cursive;
+  --font-data: var(--font-signika), var(--font-nunito), "Segoe UI", system-ui, sans-serif;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(10, 30, 43, 0.06), 0 1px 3px rgba(10, 30, 43, 0.08);
+  --shadow-md: 0 4px 12px rgba(10, 30, 43, 0.08), 0 2px 4px rgba(10, 30, 43, 0.05);
+  --shadow-lg: 0 16px 40px rgba(10, 30, 43, 0.12), 0 4px 10px rgba(10, 30, 43, 0.06);
+  --shadow-xl: 0 30px 80px rgba(10, 30, 43, 0.18), 0 8px 24px rgba(10, 30, 43, 0.08);
+  --shadow-brand: 0 10px 30px rgba(5, 147, 198, 0.25);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --breakpoint-xs: 26rem;
+
+  --animate-shimmer: vz-shimmer 1.6s var(--ease-in-out) infinite;
+  --animate-spin: spin 0.8s linear infinite;
+
+  @keyframes vz-shimmer {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+}
+
+:root {
+  /* Liquid glass material */
+  --glass-fill: rgba(254, 253, 254, 0.68);
+  --glass-fill-strong: rgba(254, 253, 254, 0.84);
+  --glass-fill-solid: #f7fafc;
+  --glass-fill-dark: rgba(10, 30, 43, 0.42);
+  --glass-edge: rgba(255, 255, 255, 0.72);
+  --glass-edge-soft: rgba(255, 255, 255, 0.38);
+  --glass-blur: 22px;
+  --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.75) inset, 0 -1px 0 rgba(10, 30, 43, 0.04) inset,
+    0 18px 44px -12px rgba(10, 30, 43, 0.22), 0 4px 12px rgba(10, 30, 43, 0.06);
+
+  --focus-ring: 0 0 0 3px var(--color-snow), 0 0 0 5px var(--color-sky-500);
+
+  --gutter: 16px;
+  --container: 1240px;
+  --header-h: 76px;
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 24px; }
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  :root {
+    --glass-blur: 12px;
+    --glass-fill: rgba(254, 253, 254, 0.78);
+  }
+}

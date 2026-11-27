@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: app icon, Deep Sea">
+  <title>Vizamore mark: app icon, Deep Sea</title>
+  <rect id="tile" width="512" height="512" rx="112" fill="#0A1E2B"/>
+  <g id="icon" fill="none" transform="translate(66.56 66.56) scale(0.74)">
+    <path id="arc" d="M348.33 116.38A120 120 0 0 0 139.14 233.97L168.62 287.85" stroke="#44AED4" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="v" d="M168.62 287.85L244.41 426.38L337.05 257.06" stroke="#FEFDFE" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="plus" d="M310.59 197.21H414.59M362.59 145.21V249.21" stroke="#FD614B" stroke-width="36"/>
+  </g>
+</svg>

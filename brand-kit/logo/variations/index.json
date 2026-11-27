@@ -1,0 +1,62 @@
+[
+  {
+    "file": "variations/01-primary.svg",
+    "label": "Primary (bold geometric)",
+    "bg": null
+  },
+  {
+    "file": "variations/02-rounded.svg",
+    "label": "Rounded",
+    "bg": null
+  },
+  {
+    "file": "variations/03-light.svg",
+    "label": "Light weight",
+    "bg": null
+  },
+  {
+    "file": "variations/04-heavy.svg",
+    "label": "Heavy weight",
+    "bg": null
+  },
+  {
+    "file": "variations/05-gradient.svg",
+    "label": "Gradient arc",
+    "bg": null
+  },
+  {
+    "file": "variations/06-flight-path.svg",
+    "label": "Flight-path arc",
+    "bg": null
+  },
+  {
+    "file": "variations/07-sky-single.svg",
+    "label": "Single tone Sky",
+    "bg": null
+  },
+  {
+    "file": "variations/08-mono-deepsea.svg",
+    "label": "One colour Deep Sea",
+    "bg": null
+  },
+  {
+    "file": "variations/09-reversed-deepsea.svg",
+    "label": "Reversed on Deep Sea",
+    "bg": "#0A1E2B"
+  },
+  {
+    "file": "variations/10-reversed-sky.svg",
+    "label": "Reversed on Sky Blue",
+    "bg": "#0593C6"
+  },
+  {
+    "file": "variations/11-app-icon-deepsea.svg",
+    "label": "App icon, Deep Sea",
+    "bg": null
+  },
+  {
+    "file": "variations/12-app-icon-white.svg",
+    "label": "App icon, Snowy White",
+    "bg": "#E3EAEF"
+  }
+]

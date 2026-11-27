@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vizamore Logo Preview</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Nunito", "Segoe UI", sans-serif; padding: 2rem; background: #F7FAFC; color: #0A1E2B; }
+  body.dark { background: #0A1E2B; color: #FEFDFE; }
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+  h1 { font-size: 1.5rem; font-weight: 800; }
+  h2 { font-size: 1.1rem; font-weight: 700; margin: 2.5rem 0 1rem; }
+  .toggle { padding: .5rem 1rem; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .card { border: 1px solid rgba(128,128,128,.3); border-radius: 12px; overflow: hidden; }
+  .card-img { display: flex; align-items: center; justify-content: center; padding: 2rem; min-height: 280px; background: #FEFDFE; }
+  body.dark .card-img { background: #1F2E39; }
+  .card-img img { width: 220px; height: 220px; }
+  .card-label { padding: .75rem 1rem; font-size: .875rem; font-weight: 600; border-top: 1px solid rgba(128,128,128,.3); }
+  .sizes { display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: end; }
+  .sizes .set { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+  .sizes .row { display: flex; gap: 1rem; align-items: end; padding: 1rem; background: #FEFDFE; border-radius: 12px; }
+  body.dark .sizes .row { background: #1F2E39; }
+  .sizes small { display: block; font-size: .7rem; opacity: .6; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>Vizamore mark: iterations</h1>
+    <button class="toggle" onclick="document.body.classList.toggle('dark')">Toggle dark</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <h2>Favicon size check</h2>
+  <div class="sizes" id="sizes"></div>
+<script>
+  // Cards come from variations/index.json: [{ file, label, bg }]; bg is set for reversed versions.
+  const v = Date.now();
+  fetch('variations/index.json?v=' + v).then(r => r.json()).then(items => {
+    document.querySelector('h1').textContent = 'Vizamore mark: variations';
+    const st = i => i.bg ? ` style="background:${i.bg}"` : '';
+    document.getElementById('grid').innerHTML = items.map(i =>
+      `<div class="card"><div class="card-img"${st(i)}><img src="${i.file}?v=${v}" alt="${i.label}"></div><div class="card-label">${i.label}</div></div>`).join('');
+    document.getElementById('sizes').innerHTML = items.map(i =>
+      `<div class="set"><div style="font-size:.8rem;font-weight:600">${i.label}</div><div class="row"${st(i)}>${[64, 32, 16].map(s =>
+        `<div><img src="${i.file}?v=${v}" width="${s}" height="${s}"><small>${s}px</small></div>`).join('')}</div></div>`).join('');
+  });
+</script>
+</body>
+</html>

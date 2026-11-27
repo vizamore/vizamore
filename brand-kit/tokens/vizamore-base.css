@@ -1,0 +1,112 @@
+/* ==========================================================================
+   VIZAMORE — Base styles & brand primitives
+   Requires vizamore-tokens.css to be loaded first.
+   ========================================================================== */
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--vz-color-bg);
+  color: var(--vz-color-text);
+  font-family: var(--vz-font-primary);
+  font-size: var(--vz-text-base);
+  font-weight: var(--vz-weight-regular);
+  line-height: var(--vz-leading-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Headings: always Nunito ---------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--vz-font-primary);
+  color: var(--vz-color-heading);
+  margin: 0 0 var(--vz-space-4);
+  text-wrap: balance;
+}
+h1 { font-size: var(--vz-text-4xl); font-weight: var(--vz-weight-extrabold); line-height: var(--vz-leading-tight); letter-spacing: var(--vz-tracking-tight); }
+h2 { font-size: var(--vz-text-3xl); font-weight: var(--vz-weight-extrabold); line-height: var(--vz-leading-tight); letter-spacing: var(--vz-tracking-tight); }
+h3 { font-size: var(--vz-text-2xl); font-weight: var(--vz-weight-bold);      line-height: var(--vz-leading-snug);  letter-spacing: var(--vz-tracking-tight); }
+h4 { font-size: var(--vz-text-xl);  font-weight: var(--vz-weight-bold);      line-height: var(--vz-leading-snug); }
+h5 { font-size: var(--vz-text-lg);  font-weight: var(--vz-weight-bold);      line-height: var(--vz-leading-snug); }
+h6 { font-size: var(--vz-text-md);  font-weight: var(--vz-weight-bold);      line-height: var(--vz-leading-snug); }
+
+p { margin: 0 0 var(--vz-space-4); max-width: var(--vz-measure); }
+.vz-lead { font-size: var(--vz-text-lg); color: var(--vz-color-text-muted); line-height: var(--vz-leading-relaxed); }
+
+a { color: var(--vz-color-link); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { color: var(--vz-color-link-hover); }
+
+:focus-visible { outline: none; box-shadow: var(--vz-focus-ring); border-radius: var(--vz-radius-sm); }
+
+/* ---------- Charm: accent font (short flourishes only, ≥ 24px) ---------- */
+.vz-accent {
+  font-family: var(--vz-font-accent);
+  font-weight: var(--vz-weight-bold);
+  font-size: max(1.5rem, 1.15em);   /* scales with the heading it sits in, never below 24px */
+  letter-spacing: 0;
+  text-transform: none;
+  /* line-height inherits: tight inside headings, roomy on its own. Charm's tall loops need it */
+}
+.vz-accent--sky   { color: var(--vz-sky-500); }   /* use only at ≥ 24px bold / display sizes */
+.vz-accent--coral { color: var(--vz-coral-600); } /* 3.8:1 on Snowy White (large text). Coral-500 is 2.96:1 there, so it fails */
+.vz-inverse .vz-accent--coral,
+[data-vz-theme="dark"] .vz-accent--coral { color: var(--vz-coral-500); } /* 5.7:1 on Deep Sea */
+
+/* ---------- Signika: tertiary font (labels, data, meta — cautiously) ---------- */
+/* No eyebrow/kicker labels above headings: headings stand on their own. */
+.vz-meta {
+  font-family: var(--vz-font-meta);
+  font-size: var(--vz-text-sm);
+  color: var(--vz-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.vz-figure {
+  font-family: var(--vz-font-meta);
+  font-weight: var(--vz-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Buttons ---------- */
+.vz-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--vz-space-2);
+  min-height: 48px; padding: 0 var(--vz-space-5);
+  border: 2px solid transparent; border-radius: var(--vz-radius-pill);
+  font-family: var(--vz-font-primary); font-size: var(--vz-text-base); font-weight: var(--vz-weight-bold);
+  line-height: 1; text-decoration: none; cursor: pointer;
+  transition: background-color var(--vz-duration-fast) var(--vz-ease-out),
+              transform var(--vz-duration-fast) var(--vz-ease-out),
+              box-shadow var(--vz-duration-base) var(--vz-ease-out);
+}
+.vz-btn:active { transform: translateY(1px); }
+
+/* Primary — Sky (default action) */
+.vz-btn--primary { background: var(--vz-color-primary); color: var(--vz-color-primary-on); }
+.vz-btn--primary:hover { background: var(--vz-color-primary-hover); color: var(--vz-color-primary-on); }
+
+/* Accent — Coral (ONE per screen: the conversion action, e.g. "Book a consultation") */
+.vz-btn--accent { background: var(--vz-color-accent); color: var(--vz-color-accent-on); box-shadow: var(--vz-shadow-md); }
+.vz-btn--accent:hover { background: var(--vz-color-accent-hover); color: var(--vz-color-accent-on); }
+
+/* Secondary — outline */
+.vz-btn--secondary { background: transparent; color: var(--vz-sky-700); border-color: var(--vz-sky-600); }
+.vz-btn--secondary:hover { background: var(--vz-sky-50); color: var(--vz-sky-800); }
+
+/* ---------- Cards ---------- */
+.vz-card {
+  background: var(--vz-color-surface);
+  border: var(--vz-border-width) solid var(--vz-color-border);
+  border-radius: var(--vz-radius-md);
+  box-shadow: var(--vz-shadow-sm);
+  padding: var(--vz-space-5);
+}
+
+/* ---------- Tags / chips ---------- */
+.vz-tag {
+  display: inline-flex; align-items: center; gap: var(--vz-space-1);
+  padding: var(--vz-space-1) var(--vz-space-3);
+  border-radius: var(--vz-radius-pill);
+  font-family: var(--vz-font-meta); font-size: var(--vz-text-xs); font-weight: var(--vz-weight-semibold);
+  letter-spacing: 0.04em; text-transform: uppercase;
+  background: var(--vz-sky-50); color: var(--vz-sky-800);
+}
+.vz-tag--coral { background: var(--vz-coral-50); color: var(--vz-coral-800); }

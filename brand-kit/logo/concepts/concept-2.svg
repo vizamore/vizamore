@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: rounded two-tone">
+  <title>Vizamore mark: rounded two-tone</title>
+  <g id="icon" fill="none">
+    <path id="arc" d="M356.32 127.11A124 124 0 1 0 148.33 261.5" stroke="#0593C6" stroke-width="44" stroke-linecap="round"/>
+    <path id="v" d="M148.33 261.5L256 450L322.76 333.13" stroke="#0A1E2B" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="plus"><path d="M339.29 225.78H415.29M377.29 187.78V263.78" stroke="#FD614B" stroke-width="36" stroke-linecap="round"/></g>
+  </g>
+</svg>

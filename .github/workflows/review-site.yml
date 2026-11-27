@@ -1,0 +1,61 @@
+# Publishes the static review build of the public site to GitHub Pages.
+# Nothing here touches a database or mail server: the review build swaps them
+# for in-browser stand-ins (see GITHUB-REVIEW.md).
+name: Review site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Install
+        run: npm ci
+
+      - name: Generate the Prisma client (types only; no database is used)
+        env:
+          DATABASE_URL: postgresql://unused:unused@localhost:5432/unused
+        run: npm run db:generate
+
+      - name: Build the review site
+        env:
+          # "/<repo>" for a project site, "" for <account>.github.io or a custom domain
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: npm run build:demo
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

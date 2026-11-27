@@ -1,0 +1,63 @@
+# Tasks
+
+## Done
+- [x] Phase 0: Python 3.12, no-slop-design skill installed, PRODUCT.md, direction seed `eb14a286`, surface briefs (`.impeccable/surfaces/`), CLAUDE.md
+- [x] Phase 1: npm workspaces monorepo, local PostgreSQL 18 (`npm run db:start`, UTC), Prisma schema + migration, seed (roles, departments, 30 sample tours, demo staff/leads/careers/mailboxes), countries/nationalities/airports/visa data
+- [x] Phase 2: `packages/ui`: brand tokens for Tailwind v4, liquid glass, WebGL fluted glass + CSS fallback, blob field, Lenis + GSAP (SplitText reveals), React Aria form controls, dialogs, toasts, OTP input, split-flap status
+- [x] Phase 3–4: public site (home, visas, tours, flights, hotels, insurance, about, careers + apply, contact, privacy, terms, cookies, 404, skeletons, sitemap, robots), enquiry action, OTP signup/sign-in, `/account`
+- [x] Phase 5: staff portal: login, RBAC shell, overview, leads (filters, bulk, CSV, detail, notes/updates), customers, tour packages CRUD + uploads, mailboxes + webmail settings, people + departments/teams, careers + applications + CV download, roles matrix, portal settings, audit log, own password
+- [x] Phase 6–7: iRedMail SQL driver, Roundcube `vizamore` plugin + skin, nginx, systemd, deploy/backup scripts, `deploy/GO-LIVE.md`
+- [x] Tests: Vitest 23/23, Playwright 9/9
+- [x] Rate limiter: raw SQL now in UTC (the database ran in Asia/Dubai, which inflated "try again in" times); databases pinned to UTC
+- [x] Docs: PRD, TECH_STACK, ARCHITECTURE, DATABASE_SCHEMA, API_DOCUMENTATION, USER_FLOWS, ACCEPTANCE_CRITERIA, README
+- [x] Visual pass (two rounds, desktop 1440 and mobile 390): enquiry bar inside the first viewport, cookie notice kept off the hero, How-it-works chips, destination tiles, portal sidebar spacing, seeded copy fix
+- [x] Design gates: `impeccable detect` clean; no-slop lint grade B (`outline-hidden` keeps outlines in forced-colours mode)
+
+## In progress
+- [x] Impeccable finish review round 1 (fix): tour copy restored, DXB circle, fluted final CTA, kickers removed, About numbering and Charm, mobile home tiles, lead rows
+- [x] Performance: fluted glass falls back to CSS on software GL, 30 fps cap, stills on touch; blobs still on touch; no Lenis on touch; reveals split once after fonts and restore
+- [x] Impeccable finish review round 2 (ship): final CTA contrast on both render paths (white text 5.9:1 or better), shader-path captures on a real GPU, crisp CSS fallback ribs, no coral spark on dark glass
+- [x] Provenance: 132 of 133 shipped rasters carry their origin (`impeccable embed-prompt --scan apps/web/public/images apps/web/public/illustrations apps/web/public/brand`)
+- [ ] Provenance for `apps/web/public/images/destinations/armenia-1.jpg`: Windows held the file memory-mapped (not the dev servers), so the tagged copy couldn't be written back. Re-run `embed-prompt` on it after a reboot
+- [x] e2e: sign-in and validation tests wait out dev-server hydration; the sign-in form reads the email field itself on submit
+- [x] Documenter → DESIGN.md + `.impeccable/design.json`
+- [x] Documenter drift fixed: no eyebrow on either 404 page, portal charts use token variables, danger hover uses the new `--color-error-strong` token
+- [x] Mistyped URLs get the branded 404 inside the site or portal layout (`[...missing]` catch-alls; e2e 8/8)
+- [x] Hero revision (user feedback, 2026-11-27): full-bleed photo under an inset white frame (Harmont layout), header inside the frame top that floats on scroll, tagline "Holidays, Visas and more", nothing on the traveller at short heights
+- [x] No fluted glass anywhere (component and CSS deleted); no sideways scrolling (visa, destination and filter rows are grids or wrap)
+- [x] Visa-first home: visas, how it works, statement, then holidays (3 cards) and the rest; visa cards with details below the photo and a coral "Start visa enquiry" button
+- [x] Sky page ground, coral accents (icon chips, dots, Charm words), one Charm word per heading; filled icons (Phosphor via `@vizamore/ui/icons`)
+- [x] Enquiry bar: one cell geometry (13px label, 28px value row), stepper on the value row, phone cell wider; phones get a Return checkbox beside the flight dates
+- [x] Phone tab bar waits until half a screen of scrolling (replaced in round 8: always visible)
+- [x] Round 5 (user feedback): themed rounded selects replace every native dropdown (site and portal); lighter sky across the page, bands and hero photo; 10+ card optically centred; "Track my enquiry" pill with icon; "Get info" wording and no arrows on CTAs; two-column relaxed enquiry modal with inner scrolling; social brand logos in the footer; visas page tiles with details below the photo
+- [ ] Portal still uses lucide outline icons; switch to `@vizamore/ui/icons` if the portal should match
+
+- [x] Round 6 (user feedback): dropdowns scroll on their own, open above dialogs and stay inside their edges; hero chips visible down to 640px-tall windows; new caring hero line; thicker continuous dotted route; Charm accent words capitalised; more space and soft edges around the services band
+- [x] Tracking without an account (reference + phone), private tracking links, staff-editable contact details, email of the tracking link
+- [x] Messages with files per enquiry and per profile, both sides, with email and push notifications (e2e 9/9)
+- [x] Live-updates card on phones: notifications (web push) and add to home screen (manifest + service worker)
+- [x] Static review build for GitHub Pages with an in-browser demo backend, Pages workflow, GITHUB-REVIEW.md guide
+- [x] Fixed on Windows: conversation, CV and upload file reads compared a forward-slash UPLOAD_DIR with backslash paths
+
+- [x] Round 7: hero badge "Visa documentation and appointments"; picker search and chosen chips pinned while scrolling; /track and /account/sign-in are one form with an Email / Reference and phone toggle (Email first, sliding pill, fields slide and the card eases to its new height; @ and ticket icons; one cell style on both tabs, checked at 390px); confirmation image downloads when the thank-you dialog is closed without sign-up; zip files in staff messages; demo seed adds contact details, tracking links, conversations with files, a profile thread and job applications
+
+- [x] Round 8: phone tab bar always visible on a solid strip, its height reserved (`--tabbar-h` body padding) so nothing sits behind it; cookie notice, toasts, the tour CTA and the review banner sit above it; scroll reveals wait until an element clears the bar; dev indicator hidden on the website
+
+- [x] Round 9: fixed a home-page reload loop in dev (manifest route recompiled on every load; now a static file); phone top and bottom bars are floating pills over soft fade zones (no hard edges; content dissolves into them, Deep Sea over the footer; taller zones with more solid margin around each pill; the footer runs down behind the bar so the page ends in Deep Sea) on a single sky-100 ground
+
+- [x] Round 10: picker chips get bottom spacing and a soft fade; every home section scaled to the usable viewport with svh (padding, headings, leads, card photo heights; secondary lines hide under ~820px tall); phone hero photo starts below the header so photo, headline and lead share the first screen
+
+- [x] Round 11: card photos back to natural shapes (no squeezed heights); visas a deliberate two-screen section (3 across, all-destinations card spans two columns with links to every other guide); holidays filters on their own row with See all beside the heading; places headings on one line; more breathing room between sections; phone landing header clear over the photo like desktop, pill and fades only after scrolling
+
+- [x] Footer credit: "Designed by Shine Labs Innovations" linking to www.shinelabsinnovations.com (new tab)
+
+## Open
+- [ ] Generate production VAPID keys and test push on real devices
+- [ ] Virus scanning for shared files (ClamAV on the server) before launch
+- [ ] Glass on reading content (documenter drift): careers cards and empty state, About address block, service-page link cards, visa fact panels, account enquiry cards, tour tag chips (home visa plates are gone). CLAUDE.md limits glass to navigation, controls, sheets and the enquiry bar
+- [ ] Smaller drift from DESIGN.md: uppercase label tracking varies (0.05 to 0.1em, brand kit says 0.08em); container 1240px vs 1200px in the brand kit; brand-kit durations (150/250/450ms) not in tokens.css; Charm word is sky-600 where the brand kit says sky-700 for heading-brand; header "Talk to us" ships as a dark pill, not glass
+- [ ] Unknown URLs and `notFound()` pages answer HTTP 200 with `noindex` because the loading skeleton starts streaming first; consider a real 404 status before launch
+- [ ] Lighthouse/PageSpeed on the live server (local run: a11y 100, best practices 100, SEO 92, CLS 0, performance 36–42 under software GPU; see ACCEPTANCE_CRITERIA)
+- [ ] Humanizer pass on long-form copy (legal pages, About)
+- [ ] On the server: GO-LIVE step 13 checks (deliverability, Roundcube locks and signatures)
+- [ ] Later: visa destination CMS, Arabic site

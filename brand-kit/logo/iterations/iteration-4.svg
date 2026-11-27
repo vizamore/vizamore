@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: two-tone, shallow V">
+  <title>Vizamore mark: two-tone, shallow V</title>
+  <g id="icon" fill="none">
+    <path id="arc" d="M313.89 95.22A120 120 0 1 0 142.03 256.59" stroke="#0593C6" stroke-width="54"/>
+    <path id="v" d="M142.03 256.59L243.36 416.3L355.4 239.7" stroke="#0A1E2B" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="plus" d="M311.64 148.52H415.64M363.64 96.52V200.52" stroke="#FD614B" stroke-width="36"/>
+  </g>
+</svg>

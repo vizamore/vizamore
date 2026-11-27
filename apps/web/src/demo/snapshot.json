@@ -1,0 +1,2670 @@
+{
+ "takenAt": "2026-11-27T10:56:10.159Z",
+ "packages": [
+  {
+   "id": "cmwyf5suv000j0s4uvucmk2ao",
+   "slug": "georgia-tbilisi-long-weekend",
+   "title": "Tbilisi Long Weekend",
+   "summary": "Four nights in the old town with a day in the Caucasus foothills. The easiest short break out of Dubai.",
+   "body": "Old Tbilisi stacks balconies over sulphur baths, the Caucasus start an hour from the city, and the wine is older than most countries. It is the shortest real escape from the UAE, close enough for a long weekend, far enough that nothing looks familiar.",
+   "destinations": [
+    "Georgia"
+   ],
+   "countryCodes": [
+    "GE"
+   ],
+   "category": "City breaks",
+   "nights": 4,
+   "days": 5,
+   "priceFrom": 2450,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/georgia-hero.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JZACdMoMguHWPwAfb+hOVpXXoKXYlwAD8jveZJ01gY8urTX/xr1hUG/gPntoxtp3QmabIMNKKIpCakAyv13/mcs6cmL0aL1X7hg2H9M+CN06eS14Vpq0Ai8UPGa8+hz6AAAAA",
+   "gallery": [
+    "/images/destinations/georgia-1.jpg",
+    "/images/destinations/georgia-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "4 nights in a central Tbilisi 4-star",
+    "Daily breakfast",
+    "Shared airport transfers",
+    "Full-day Mtskheta and Jvari tour"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Tbilisi",
+     "detail": "Evening arrival, transfer to the hotel and a walk through Old Tbilisi."
+    },
+    {
+     "day": 2,
+     "title": "Old town and sulphur baths",
+     "detail": "Narikala fortress by cable car, the Abanotubani bathhouses, and lunch on Shardeni."
+    },
+    {
+     "day": 3,
+     "title": "Mtskheta and Jvari",
+     "detail": "Full-day trip to the old capital and the hilltop monastery above the river confluence."
+    },
+    {
+     "day": 4,
+     "title": "Wine and free time",
+     "detail": "Morning at the Dry Bridge market, afternoon tasting in a Vake wine bar."
+    },
+    {
+     "day": 5,
+     "title": "Fly home",
+     "detail": "Transfer to Tbilisi airport for the return flight."
+    }
+   ],
+   "featured": true,
+   "sortOrder": 0,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.760Z",
+   "createdAt": "2026-11-26T23:25:59.767Z",
+   "updatedAt": "2026-11-27T00:42:36.278Z"
+  },
+  {
+   "id": "cmwyf5sv5000l0s4uldb2eiox",
+   "slug": "armenia-yerevan-escape",
+   "title": "Yerevan Escape",
+   "summary": "Four nights in the pink city, with Garni, Geghard and a day on Lake Sevan.",
+   "body": "Yerevan is pink tuff stone, long lunches and Mount Ararat filling the skyline. Drive an hour in any direction and you reach a monastery carved into a gorge. It stays quiet even in peak season.",
+   "destinations": [
+    "Armenia"
+   ],
+   "countryCodes": [
+    "AM"
+   ],
+   "category": "City breaks",
+   "nights": 4,
+   "days": 5,
+   "priceFrom": 2650,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/armenia-hero.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASoUAA0APu1iqk4ppaQiMAgBMB2JbACdICfxXb/4DzXdvHKEx8BcAN5jefEyKqTJQpQl04MQc0ir2K50+zQf/tjv7p5QG3VL7P7OTc5E9asYzWerFDT2B31NM0k5VmPfLoLb04DP/BaMAAAA",
+   "gallery": [
+    "/images/destinations/armenia-1.jpg",
+    "/images/destinations/armenia-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "4 nights central Yerevan 4-star",
+    "Daily breakfast",
+    "Garni temple and Geghard monastery tour",
+    "Lake Sevan day trip"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Yerevan",
+     "detail": "Transfer in, evening at the Cascade and Republic Square fountains."
+    },
+    {
+     "day": 2,
+     "title": "Garni and Geghard",
+     "detail": "The Hellenistic temple and the monastery cut into the rock face."
+    },
+    {
+     "day": 3,
+     "title": "Lake Sevan",
+     "detail": "Sevanavank peninsula, lunch by the water, back through Dilijan."
+    },
+    {
+     "day": 4,
+     "title": "City and brandy",
+     "detail": "Vernissage market, genocide memorial, and an Ararat brandy tasting."
+    },
+    {
+     "day": 5,
+     "title": "Fly home",
+     "detail": "Transfer to Zvartnots airport."
+    }
+   ],
+   "featured": true,
+   "sortOrder": 2,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.775Z",
+   "createdAt": "2026-11-26T23:25:59.777Z",
+   "updatedAt": "2026-11-27T00:42:36.338Z"
+  },
+  {
+   "id": "cmwyf5svj000n0s4ui0zq33pm",
+   "slug": "thailand-bangkok-and-phuket",
+   "title": "Bangkok and Phuket",
+   "summary": "Two nights of city, five of beach. The classic first trip to Thailand, and still the best value week we sell.",
+   "body": "Bangkok for the noise and the food, the islands for everything after. Thailand is the most reliable holiday out of the UAE, the flights are frequent, the value is unmatched, and it suits a first trip or a tenth.",
+   "destinations": [
+    "Thailand"
+   ],
+   "countryCodes": [
+    "TH"
+   ],
+   "category": "Beach",
+   "nights": 7,
+   "days": 8,
+   "priceFrom": 3250,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/thailand-hero.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoACsflLUnrMWTMoAPhiVvizyKJ69Y7cYk6N+qtjoJJMeTUnFf6qKBIkzVx2FI1V4FfyctbRqwMYUdHm+4zwup583FFVN2Vn6/fhlGbhsD+qX9cR4q4gXlN1Cg35dhAA",
+   "gallery": [
+    "/images/destinations/thailand-1.jpg",
+    "/images/destinations/thailand-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai and the internal Bangkok-Phuket sector",
+    "2 nights Bangkok, 5 nights Phuket",
+    "Daily breakfast",
+    "All airport and hotel transfers",
+    "Phi Phi islands speedboat day trip"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Bangkok",
+     "detail": "Transfer to Sukhumvit, evening at a rooftop bar."
+    },
+    {
+     "day": 2,
+     "title": "Temples and river",
+     "detail": "Grand Palace, Wat Pho, and a longtail through the Thonburi canals."
+    },
+    {
+     "day": 3,
+     "title": "Fly to Phuket",
+     "detail": "Short internal flight, transfer to the beach hotel."
+    },
+    {
+     "day": 4,
+     "title": "Phi Phi islands",
+     "detail": "Speedboat to Maya Bay, Pileh lagoon and Bamboo island."
+    },
+    {
+     "day": 5,
+     "title": "Free day",
+     "detail": "Beach, spa, or an optional Old Phuket Town walk."
+    },
+    {
+     "day": 6,
+     "title": "James Bond island",
+     "detail": "Optional Phang Nga bay sea-canoe trip through the limestone karsts."
+    },
+    {
+     "day": 7,
+     "title": "Last beach day",
+     "detail": "Late checkout and an unhurried final afternoon."
+    },
+    {
+     "day": 8,
+     "title": "Fly home",
+     "detail": "Transfer to Phuket airport."
+    }
+   ],
+   "featured": true,
+   "sortOrder": 4,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.788Z",
+   "createdAt": "2026-11-26T23:25:59.791Z",
+   "updatedAt": "2026-11-27T00:42:36.340Z"
+  },
+  {
+   "id": "cmwyf5svw000p0s4ucd9pvmiu",
+   "slug": "bali-ubud-and-seminyak",
+   "title": "Ubud and Seminyak",
+   "summary": "Six nights split between the rice terraces and the coast — the balance most first-timers actually want.",
+   "body": "Ubud sits in green terraces and temple smoke; the south coast is all cliffs and surf. Bali rewards a week more than a long weekend, the distances are short but nobody here is in a hurry.",
+   "destinations": [
+    "Bali"
+   ],
+   "countryCodes": [
+    "ID"
+   ],
+   "category": "Beach",
+   "nights": 6,
+   "days": 7,
+   "priceFrom": 4150,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/bali-hero.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbAC7ICdJ/gJWKiYoxv0dY6IgbOAA+RC8MvcprvYYGJJY46iDAi3a+pS8VbbTNS9YT/mwD9ple0OA1Ee/SVsEve10uJ1B+CHi+9k6dM1yDcyo6O+YP27W+tRA99fzMv6C4q2coMfOUFJDAAA=",
+   "gallery": [
+    "/images/destinations/bali-1.jpg",
+    "/images/destinations/bali-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "3 nights Ubud, 3 nights Seminyak",
+    "Daily breakfast",
+    "Private transfers throughout",
+    "Tegallalang terraces and Tirta Empul tour"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Denpasar",
+     "detail": "Private transfer up to Ubud, an hour inland."
+    },
+    {
+     "day": 2,
+     "title": "Terraces and temples",
+     "detail": "Tegallalang rice terraces, Tirta Empul spring temple, monkey forest."
+    },
+    {
+     "day": 3,
+     "title": "Mount Batur",
+     "detail": "Optional sunrise trek, or a slow morning and a Balinese massage."
+    },
+    {
+     "day": 4,
+     "title": "Down to the coast",
+     "detail": "Transfer to Seminyak with a stop at Tanah Lot."
+    },
+    {
+     "day": 5,
+     "title": "Beach day",
+     "detail": "Beach club, surf lesson or nothing at all."
+    },
+    {
+     "day": 6,
+     "title": "Uluwatu",
+     "detail": "Cliff temple, kecak fire dance at sunset, seafood at Jimbaran."
+    },
+    {
+     "day": 7,
+     "title": "Fly home",
+     "detail": "Transfer to the airport."
+    }
+   ],
+   "featured": true,
+   "sortOrder": 6,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.801Z",
+   "createdAt": "2026-11-26T23:25:59.804Z",
+   "updatedAt": "2026-11-27T00:42:36.343Z"
+  },
+  {
+   "id": "cmwyf5sw9000r0s4u6bu14zi1",
+   "slug": "russia-moscow-and-st-petersburg",
+   "title": "Moscow and St Petersburg",
+   "summary": "Six nights across both capitals, joined by the Sapsan high-speed train.",
+   "body": "Moscow is scale, metro stations built like ballrooms, a skyline that keeps growing. St Petersburg is the opposite: canals, palaces and white nights in June. Most trips take both, on the fast train between them.",
+   "destinations": [
+    "Russia"
+   ],
+   "countryCodes": [
+    "RU"
+   ],
+   "category": "City breaks",
+   "nights": 6,
+   "days": 7,
+   "priceFrom": 5400,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/russia-hero.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoR4T5XTAAJnZpAQfZqZPfW6AAD+b1D+NmVDLcq3EuitnrrKfbB7BXr7Yjr+vwYoFOlkH0zVNBqIm+L3hUOGX7MgmoEF0sx554vLtgBoUaeYfNkDCk3mDchnD1wwlm+wcJmrezcwgAA=",
+   "gallery": [
+    "/images/destinations/russia-1.jpg",
+    "/images/destinations/russia-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "3 nights Moscow, 3 nights St Petersburg",
+    "Sapsan high-speed train between cities",
+    "Daily breakfast",
+    "Kremlin and Hermitage entry with guide"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Moscow",
+     "detail": "Transfer in, evening on Red Square."
+    },
+    {
+     "day": 2,
+     "title": "Kremlin and metro",
+     "detail": "Armoury chamber, cathedrals, then the palace-like metro stations."
+    },
+    {
+     "day": 3,
+     "title": "Contemporary Moscow",
+     "detail": "Gorky Park, Tretyakov gallery and a river cruise."
+    },
+    {
+     "day": 4,
+     "title": "Train north",
+     "detail": "Morning Sapsan to St Petersburg, afternoon on Nevsky Prospekt."
+    },
+    {
+     "day": 5,
+     "title": "Hermitage",
+     "detail": "Guided morning in the Winter Palace, afternoon on the canals."
+    },
+    {
+     "day": 6,
+     "title": "Peterhof",
+     "detail": "Hydrofoil to the summer palace and its fountain cascade."
+    },
+    {
+     "day": 7,
+     "title": "Fly home",
+     "detail": "Transfer to Pulkovo airport."
+    }
+   ],
+   "featured": true,
+   "sortOrder": 8,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.814Z",
+   "createdAt": "2026-11-26T23:25:59.817Z",
+   "updatedAt": "2026-11-27T00:42:36.345Z"
+  },
+  {
+   "id": "cmwyf5swl000t0s4uamhjo02w",
+   "slug": "zanzibar-beach-week",
+   "title": "Zanzibar Beach Week",
+   "summary": "Five nights on the north-east coast with a day in Stone Town and a sandbank lunch.",
+   "body": "The east coast is a long ribbon of sandbars and shallow reef; Stone Town is carved doors, spice markets and Swahili-Omani history layered on top of each other. Pairs naturally with a mainland safari.",
+   "destinations": [
+    "Zanzibar"
+   ],
+   "countryCodes": [
+    "TZ"
+   ],
+   "category": "Beach",
+   "nights": 5,
+   "days": 6,
+   "priceFrom": 4300,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/zanzibar-hero.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoMrZEhIw1LDViSwdAvwrYAA/ruobxyd9I3RxkPLQTMx4q2VrD5F0iN2P3t6d6t0eP7Z+dlpmc3nbQBiQQ8b+uUcGdto22x6cCsPqkv6KM9iC760AAA=",
+   "gallery": [
+    "/images/destinations/zanzibar-1.jpg",
+    "/images/destinations/zanzibar-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "5 nights beachfront, half board",
+    "Airport transfers",
+    "Stone Town and spice farm tour",
+    "Nakupenda sandbank trip with lunch"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Zanzibar",
+     "detail": "Transfer across the island to the east coast."
+    },
+    {
+     "day": 2,
+     "title": "Beach and reef",
+     "detail": "Snorkelling off the house reef, afternoon at leisure."
+    },
+    {
+     "day": 3,
+     "title": "Stone Town",
+     "detail": "Carved doors, the old slave market memorial and a spice farm lunch."
+    },
+    {
+     "day": 4,
+     "title": "Nakupenda sandbank",
+     "detail": "Boat to the sandbar, seafood lunch on the sand."
+    },
+    {
+     "day": 5,
+     "title": "Free day",
+     "detail": "Kite surfing at Paje, or the Jozani forest and its red colobus."
+    },
+    {
+     "day": 6,
+     "title": "Fly home",
+     "detail": "Transfer to the airport."
+    }
+   ],
+   "featured": true,
+   "sortOrder": 10,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.825Z",
+   "createdAt": "2026-11-26T23:25:59.829Z",
+   "updatedAt": "2026-11-27T00:42:36.348Z"
+  },
+  {
+   "id": "cmwyf5swy000v0s4ujng0hpeu",
+   "slug": "japan-tokyo-kyoto-classic",
+   "title": "Tokyo and Kyoto Classic",
+   "summary": "Seven nights across both cities on the bullet train, with a day trip to Nara and Hakone.",
+   "body": "Tokyo at full volume, Kyoto at a whisper, and a rail network that makes covering both effortless. Cherry blossom and autumn colour are the headline seasons and both need booking months ahead.",
+   "destinations": [
+    "Japan"
+   ],
+   "countryCodes": [
+    "JP"
+   ],
+   "category": "City breaks",
+   "nights": 7,
+   "days": 8,
+   "priceFrom": 9800,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/japan-hero.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoUAA0APu1iqU2ppaQiMAgBMB2JbACdH8ACC2l+/tMxvkzPpmqAAM3BVCafv15kl/XX6NM5sLO0KE01MjeW+NZmSI9X8a7s/G7ZOA5R+5k77LYu3mwo0kUAflCR6Cm9sUr6RR2po7DIbNgUuQt6vGgRD+LBOaqG0uXXjAYKYauP39+mbPII0AgA",
+   "gallery": [
+    "/images/destinations/japan-1.jpg",
+    "/images/destinations/japan-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "4 nights Tokyo, 3 nights Kyoto",
+    "7-day Japan Rail Pass",
+    "Daily breakfast",
+    "Airport transfers and pocket wifi"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Tokyo",
+     "detail": "Narita express into the city, evening in Shinjuku."
+    },
+    {
+     "day": 2,
+     "title": "Old Tokyo",
+     "detail": "Senso-ji, Asakusa, the Sumida river and Akihabara after dark."
+    },
+    {
+     "day": 3,
+     "title": "Shibuya and Harajuku",
+     "detail": "The crossing, Meiji shrine and Omotesando."
+    },
+    {
+     "day": 4,
+     "title": "Hakone",
+     "detail": "Day trip for the ropeway, the lake and Fuji views on a clear day."
+    },
+    {
+     "day": 5,
+     "title": "Shinkansen to Kyoto",
+     "detail": "Morning bullet train, afternoon at Fushimi Inari."
+    },
+    {
+     "day": 6,
+     "title": "Kyoto temples",
+     "detail": "Kinkaku-ji, Arashiyama bamboo grove and Gion at dusk."
+    },
+    {
+     "day": 7,
+     "title": "Nara",
+     "detail": "Todai-ji, the great buddha and the deer park."
+    },
+    {
+     "day": 8,
+     "title": "Fly home",
+     "detail": "Haruka express to Kansai airport."
+    }
+   ],
+   "featured": true,
+   "sortOrder": 12,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.839Z",
+   "createdAt": "2026-11-26T23:25:59.842Z",
+   "updatedAt": "2026-11-27T00:42:36.349Z"
+  },
+  {
+   "id": "cmwyf5sx7000x0s4ur5g8iz6y",
+   "slug": "korea-seoul-city-break",
+   "title": "Seoul City Break",
+   "summary": "Six nights in the capital with a DMZ morning and a day in the mountains at Bukhansan.",
+   "body": "Seoul runs on layers, Joseon palaces one street, neon and skincare the next, hiking trails on the ridge above it all. Add Busan for the coast and the whole country is a three-hour train ride wide.",
+   "destinations": [
+    "South Korea"
+   ],
+   "countryCodes": [
+    "KR"
+   ],
+   "category": "City breaks",
+   "nights": 6,
+   "days": 7,
+   "priceFrom": 7200,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/south-korea-hero.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JagCdH8GJ/3cABjilDoedpOAG5jgA/tmcdSDpWzMJUGcXLgHCGF+QmtTmwnTLRAQXp9am2WOHx4KbcKql23bdACfFEiybHblMEsUwb4yM5G99NQPrmBKp3RmTFplAxb0FzX6UqzCOc4tBzuuok1jJslcAAA==",
+   "gallery": [
+    "/images/destinations/south-korea-1.jpg",
+    "/images/destinations/south-korea-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "6 nights in Myeongdong or Hongdae",
+    "Daily breakfast",
+    "DMZ half-day tour",
+    "Airport rail transfers and T-money card"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Seoul",
+     "detail": "Airport express in, evening street food in Myeongdong."
+    },
+    {
+     "day": 2,
+     "title": "Palaces",
+     "detail": "Gyeongbokgung, the changing of the guard and Bukchon hanok village."
+    },
+    {
+     "day": 3,
+     "title": "DMZ",
+     "detail": "Half-day tour north to the border, afternoon free."
+    },
+    {
+     "day": 4,
+     "title": "Hongdae and Yeouido",
+     "detail": "University district by day, Han river park at sunset."
+    },
+    {
+     "day": 5,
+     "title": "Bukhansan",
+     "detail": "Half-day hike on the granite ridges above the city."
+    },
+    {
+     "day": 6,
+     "title": "Markets",
+     "detail": "Gwangjang market, Dongdaemun and a late-night pojangmacha."
+    },
+    {
+     "day": 7,
+     "title": "Fly home",
+     "detail": "Airport express to Incheon."
+    }
+   ],
+   "featured": true,
+   "sortOrder": 14,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.848Z",
+   "createdAt": "2026-11-26T23:25:59.851Z",
+   "updatedAt": "2026-11-27T00:42:36.351Z"
+  },
+  {
+   "id": "cmwyf5sxf000z0s4un238m4wz",
+   "slug": "norway-fjords-in-a-nutshell",
+   "title": "Fjords in Summer",
+   "summary": "Six nights from Oslo to Bergen through the Flam railway and the Naeroyfjord.",
+   "body": "Two completely different holidays share one country. June to August is midnight sun, fjord ferries and hiking; November to March is Tromso, aurora and husky country above the Arctic Circle.",
+   "destinations": [
+    "Norway"
+   ],
+   "countryCodes": [
+    "NO"
+   ],
+   "category": "Adventure",
+   "nights": 6,
+   "days": 7,
+   "priceFrom": 10500,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/norway-hero.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoMYPYEGAwv8Brg2yVLaU+FbGIAA/ZTrpVmZeiXu7+694AIv3MMPVebVkanGvEvU8LVhtUQ8xAz3AG0uobwobGMvSTQrXssBo2Fe93jEWoQxdIAeRf9UQspR9S53mkWE9bpm/LnfsexrITrD/eAAAA==",
+   "gallery": [
+    "/images/destinations/norway-1.jpg",
+    "/images/destinations/norway-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "2 nights Oslo, 2 nights Flam, 2 nights Bergen",
+    "Bergen railway and Flam railway tickets",
+    "Naeroyfjord cruise",
+    "Daily breakfast"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Oslo",
+     "detail": "Transfer in, evening on the Aker Brygge waterfront."
+    },
+    {
+     "day": 2,
+     "title": "Oslo",
+     "detail": "Vigeland park, the opera house roof and the Fram museum."
+    },
+    {
+     "day": 3,
+     "title": "Bergen railway to Flam",
+     "detail": "Across the Hardangervidda plateau, down the Flam branch line."
+    },
+    {
+     "day": 4,
+     "title": "Naeroyfjord",
+     "detail": "Cruise the narrowest arm of the Sognefjord, then the Stegastein viewpoint."
+    },
+    {
+     "day": 5,
+     "title": "On to Bergen",
+     "detail": "Fjord crossing and road transfer to the coast."
+    },
+    {
+     "day": 6,
+     "title": "Bergen",
+     "detail": "Bryggen wharf, the fish market and the Floibanen funicular."
+    },
+    {
+     "day": 7,
+     "title": "Fly home",
+     "detail": "Transfer to Bergen airport."
+    }
+   ],
+   "featured": true,
+   "sortOrder": 16,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.856Z",
+   "createdAt": "2026-11-26T23:25:59.859Z",
+   "updatedAt": "2026-11-27T00:42:36.352Z"
+  },
+  {
+   "id": "cmwyf5sxo00110s4ujfbn1az7",
+   "slug": "usa-new-york-and-washington",
+   "title": "New York and Washington DC",
+   "summary": "Eight nights across two east coast cities, joined by the Acela train.",
+   "body": "New York for the version everyone pictures, the West for canyons and open road, Orlando when the trip belongs to the kids. Distances are large, so a good route matters more here than anywhere.",
+   "destinations": [
+    "USA"
+   ],
+   "countryCodes": [
+    "US"
+   ],
+   "category": "City breaks",
+   "nights": 8,
+   "days": 9,
+   "priceFrom": 12500,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/usa-hero.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdLwGT/3RgFl4ozUtgUgAA/iaRzGwQsy3HiDyrKrWk24qqCMGSSvyVrHo/fBcx4v539G1/mrFq6iK0YpCGzrSH01JFwjAaCZK1X3NBgLZBJDsfi330Nx/XbiTVWAAAAA==",
+   "gallery": [
+    "/images/destinations/usa-1.jpg",
+    "/images/destinations/usa-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "5 nights Manhattan, 3 nights Washington DC",
+    "Acela train between cities",
+    "Empire State and Statue of Liberty ferry tickets",
+    "Airport transfers"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive New York",
+     "detail": "Transfer to Midtown, evening in Times Square."
+    },
+    {
+     "day": 2,
+     "title": "Downtown",
+     "detail": "Statue of Liberty ferry, 9/11 memorial and the Brooklyn bridge walk."
+    },
+    {
+     "day": 3,
+     "title": "Midtown and museums",
+     "detail": "Empire State, MoMA and Fifth Avenue."
+    },
+    {
+     "day": 4,
+     "title": "Central Park and uptown",
+     "detail": "The park, the Met and Harlem in the evening."
+    },
+    {
+     "day": 5,
+     "title": "Free day",
+     "detail": "Shopping at Woodbury Common, or a Broadway matinee."
+    },
+    {
+     "day": 6,
+     "title": "Train to DC",
+     "detail": "Acela south, afternoon on the National Mall."
+    },
+    {
+     "day": 7,
+     "title": "Smithsonian",
+     "detail": "Air and Space, Natural History, and the Lincoln memorial at dusk."
+    },
+    {
+     "day": 8,
+     "title": "Capitol and Arlington",
+     "detail": "Capitol tour and Arlington cemetery."
+    },
+    {
+     "day": 9,
+     "title": "Fly home",
+     "detail": "Transfer to Dulles."
+    }
+   ],
+   "featured": true,
+   "sortOrder": 18,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.866Z",
+   "createdAt": "2026-11-26T23:25:59.868Z",
+   "updatedAt": "2026-11-27T00:42:36.354Z"
+  },
+  {
+   "id": "cmwyf5sxx00130s4u8xrh8w4v",
+   "slug": "schengen-four-capitals",
+   "title": "Four Capitals by Rail",
+   "summary": "Ten nights through Paris, Amsterdam, Berlin and Prague, all on one visa and one rail pass.",
+   "body": "One Schengen visa opens twenty-nine countries, which is why the classic multi-city run still sells better than any single destination. Paris, Amsterdam, Prague and the Swiss lakes in a fortnight is entirely doable by train.",
+   "destinations": [
+    "Schengen Europe"
+   ],
+   "countryCodes": [
+    "FR",
+    "IT",
+    "CH"
+   ],
+   "category": "City breaks",
+   "nights": 10,
+   "days": 11,
+   "priceFrom": 11200,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/schengen-hero.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAwBQCdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoR3IsChAbYDnswE3rg0x6lDuv9UAAD+0cWfp8Oe2O2n9kn7Oci15BA3h6Ff00Xfr7MwrZBLTKbyvjps6j0g3vIamOfHKfGwFdYEt0bAgMDmjDTjLhbPxauFJTf+rXYy5SxgA5HRIbRm1lFdtKKzmIR0Xgc9FZjEPmllzhqOfGAAAA==",
+   "gallery": [
+    "/images/destinations/schengen-1.jpg",
+    "/images/destinations/schengen-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai, multi-city",
+    "Nights split across four cities",
+    "Eurail pass covering all inter-city legs",
+    "Daily breakfast",
+    "Airport transfers at both ends"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Paris",
+     "detail": "Transfer in, evening on the Seine."
+    },
+    {
+     "day": 2,
+     "title": "Paris",
+     "detail": "Louvre, Tuileries and the Eiffel tower after dark."
+    },
+    {
+     "day": 3,
+     "title": "Paris to Amsterdam",
+     "detail": "Thalys north, evening canal walk."
+    },
+    {
+     "day": 4,
+     "title": "Amsterdam",
+     "detail": "Rijksmuseum, Jordaan and a canal cruise."
+    },
+    {
+     "day": 5,
+     "title": "To Berlin",
+     "detail": "Train east, evening around Hackescher Markt."
+    },
+    {
+     "day": 6,
+     "title": "Berlin",
+     "detail": "Brandenburg gate, the wall memorial and Museum Island."
+    },
+    {
+     "day": 7,
+     "title": "To Prague",
+     "detail": "Train south, first night in the old town."
+    },
+    {
+     "day": 8,
+     "title": "Prague castle",
+     "detail": "Castle complex, Charles bridge at sunrise if you can manage it."
+    },
+    {
+     "day": 9,
+     "title": "Prague",
+     "detail": "Jewish quarter, Vysehrad and a river walk."
+    },
+    {
+     "day": 10,
+     "title": "Free day",
+     "detail": "Kutna Hora day trip, or nothing at all."
+    },
+    {
+     "day": 11,
+     "title": "Fly home",
+     "detail": "Transfer to Prague airport."
+    }
+   ],
+   "featured": true,
+   "sortOrder": 20,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.874Z",
+   "createdAt": "2026-11-26T23:25:59.877Z",
+   "updatedAt": "2026-11-27T00:42:36.355Z"
+  },
+  {
+   "id": "cmwyf5sy600150s4uzhy2u4cz",
+   "slug": "switzerland-grand-train-tour",
+   "title": "Grand Train Tour",
+   "summary": "Seven nights on the Glacier Express and Bernina line, from Zermatt to St Moritz.",
+   "body": "Lauterbrunnen, Zermatt and the Bernina line genuinely look the way they do on screen. It is the most expensive week in Europe and the one people regret least, the rail pass does most of the work.",
+   "destinations": [
+    "Switzerland"
+   ],
+   "countryCodes": [
+    "CH"
+   ],
+   "category": "Adventure",
+   "nights": 7,
+   "days": 8,
+   "priceFrom": 11900,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/switzerland-hero.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoUAA0APu1iqU2ppaQiMAgBMB2JQBOiP/wE4/3avOP8CSrmYAD3yImuTlOu45Xa7Oaqnz83m5CaZyTDRLZgvVebxZEsbKLE2Q3XApCJvNyC8soA2bCS1DXSk3QCJIAQ/6OkAZ1lFkLNxKLRkAfgAA==",
+   "gallery": [
+    "/images/destinations/switzerland-1.jpg",
+    "/images/destinations/switzerland-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "Nights in Lucerne, Zermatt and St Moritz",
+    "Swiss Travel Pass, 8 days",
+    "Glacier Express and Bernina Express seat reservations",
+    "Daily breakfast"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Zurich",
+     "detail": "Train to Lucerne, evening on the Chapel bridge."
+    },
+    {
+     "day": 2,
+     "title": "Mount Pilatus",
+     "detail": "Cogwheel up, cable car and boat back."
+    },
+    {
+     "day": 3,
+     "title": "To Zermatt",
+     "detail": "Train south into the car-free village under the Matterhorn."
+    },
+    {
+     "day": 4,
+     "title": "Gornergrat",
+     "detail": "Cog railway to 3,089m for the glacier panorama."
+    },
+    {
+     "day": 5,
+     "title": "Glacier Express",
+     "detail": "Eight hours east through 291 bridges to St Moritz."
+    },
+    {
+     "day": 6,
+     "title": "Bernina Express",
+     "detail": "South over the pass to Tirano and back."
+    },
+    {
+     "day": 7,
+     "title": "Engadin",
+     "detail": "Lakes, Segantini museum or a last cable car."
+    },
+    {
+     "day": 8,
+     "title": "Fly home",
+     "detail": "Train back to Zurich airport."
+    }
+   ],
+   "featured": true,
+   "sortOrder": 22,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.884Z",
+   "createdAt": "2026-11-26T23:25:59.886Z",
+   "updatedAt": "2026-11-27T00:42:36.357Z"
+  },
+  {
+   "id": "cmwyf5syg00170s4umauggiqv",
+   "slug": "uk-london-week",
+   "title": "London Week",
+   "summary": "Seven nights in one city with day trips to Oxford, Bath and Stonehenge.",
+   "body": "London holds a fortnight on its own, but the trip gets better the moment you leave it, Edinburgh by train, the Cotswolds by car, Snowdonia if the weather cooperates. Summer is short and busy; book it early.",
+   "destinations": [
+    "United Kingdom"
+   ],
+   "countryCodes": [
+    "GB"
+   ],
+   "category": "Family",
+   "nights": 7,
+   "days": 8,
+   "priceFrom": 9300,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/uk-hero.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoLUDqjAE9FFT+DNFiyAAP678EZTYigUj1WvnzwoJYFmnSU8pDVKOKXMpB/Xkuc9nXdvNnfDV8D10EHo2p4LzqXdilEKIfP9C1lFz1sCIHBGP07oKWtILQepURpi4iePvpTf5npyOye1IbCuXi/QcmmoRYVTrxThHJ/PI0Pcu2I+JgAA",
+   "gallery": [
+    "/images/destinations/uk-1.jpg",
+    "/images/destinations/uk-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "7 nights central London",
+    "Oyster card preloaded",
+    "Tower of London and London Eye tickets",
+    "Bath and Stonehenge day trip"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive London",
+     "detail": "Transfer in, evening walk along the South Bank."
+    },
+    {
+     "day": 2,
+     "title": "Westminster",
+     "detail": "Abbey, Big Ben, Buckingham Palace and St James's Park."
+    },
+    {
+     "day": 3,
+     "title": "The Tower and the City",
+     "detail": "Tower of London, Tower Bridge and Borough Market."
+    },
+    {
+     "day": 4,
+     "title": "Museums",
+     "detail": "British Museum, Natural History or the V&A."
+    },
+    {
+     "day": 5,
+     "title": "Bath and Stonehenge",
+     "detail": "Full-day coach trip west."
+    },
+    {
+     "day": 6,
+     "title": "Oxford",
+     "detail": "Train up for the colleges and the Bodleian."
+    },
+    {
+     "day": 7,
+     "title": "Shopping and shows",
+     "detail": "Oxford Street, Covent Garden and a West End evening."
+    },
+    {
+     "day": 8,
+     "title": "Fly home",
+     "detail": "Heathrow transfer."
+    }
+   ],
+   "featured": true,
+   "sortOrder": 24,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.893Z",
+   "createdAt": "2026-11-26T23:25:59.896Z",
+   "updatedAt": "2026-11-27T00:42:36.359Z"
+  },
+  {
+   "id": "cmwyf5syp00190s4ukf3s9bo2",
+   "slug": "new-zealand-south-island-drive",
+   "title": "South Island Self-Drive",
+   "summary": "Ten nights from Christchurch through Aoraki, Queenstown and Milford Sound.",
+   "body": "The South Island does glaciers, fjords and alpine lakes within a day of driving. It is the furthest we send anyone from the UAE, so it deserves two weeks and a hire car rather than a rushed week.",
+   "destinations": [
+    "New Zealand"
+   ],
+   "countryCodes": [
+    "NZ"
+   ],
+   "category": "Adventure",
+   "nights": 10,
+   "days": 11,
+   "priceFrom": 18900,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/new-zealand-hero.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdL11s4AGUFSCPa8Cv+AD+ozRa3BQkVeNY+KBj+m66gwqIIrHup977qE/yvgTFVecqR//Lxpq/dcG/n2EqrdNFqhOU+AlgjIOIe74Jpq2QmheRpkJS5LBL9XRAdf6DN0VogWv1DkG0kDeG/huoaQ+jmsAA",
+   "gallery": [
+    "/images/destinations/new-zealand-1.jpg",
+    "/images/destinations/new-zealand-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "10 nights across six stops",
+    "Hire car with unlimited mileage and insurance",
+    "Milford Sound cruise",
+    "Daily breakfast"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Christchurch",
+     "detail": "Collect the car, night in the city."
+    },
+    {
+     "day": 2,
+     "title": "To Lake Tekapo",
+     "detail": "Church of the Good Shepherd and the dark sky reserve."
+    },
+    {
+     "day": 3,
+     "title": "Aoraki Mount Cook",
+     "detail": "Hooker valley track to the glacial lake."
+    },
+    {
+     "day": 4,
+     "title": "To Queenstown",
+     "detail": "Lindis pass and the Kawarau gorge."
+    },
+    {
+     "day": 5,
+     "title": "Queenstown",
+     "detail": "Skyline gondola, or jet boat and bungee if you must."
+    },
+    {
+     "day": 6,
+     "title": "Milford Sound",
+     "detail": "Long drive through the Homer tunnel, then the fiord cruise."
+    },
+    {
+     "day": 7,
+     "title": "To Wanaka",
+     "detail": "Crown range road, that tree, and Roys Peak if the legs allow."
+    },
+    {
+     "day": 8,
+     "title": "West coast",
+     "detail": "Haast pass to Franz Josef glacier."
+    },
+    {
+     "day": 9,
+     "title": "Arthurs Pass",
+     "detail": "Back east through the alpine pass."
+    },
+    {
+     "day": 10,
+     "title": "Christchurch",
+     "detail": "Banks peninsula and Akaroa."
+    },
+    {
+     "day": 11,
+     "title": "Fly home",
+     "detail": "Drop the car at the airport."
+    }
+   ],
+   "featured": true,
+   "sortOrder": 26,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.903Z",
+   "createdAt": "2026-11-26T23:25:59.905Z",
+   "updatedAt": "2026-11-27T00:42:36.361Z"
+  },
+  {
+   "id": "cmwyf5syz001b0s4u6fjifl9k",
+   "slug": "australia-sydney-and-reef",
+   "title": "Sydney and the Great Barrier Reef",
+   "summary": "Nine nights between the harbour city and Cairns, with a full day on the outer reef.",
+   "body": "Sydney for the harbour, Melbourne for the coffee and the Great Ocean Road, Queensland for the reef. It is a big country handled best in two or three bases rather than a lap of the whole thing.",
+   "destinations": [
+    "Australia"
+   ],
+   "countryCodes": [
+    "AU"
+   ],
+   "category": "Beach",
+   "nights": 9,
+   "days": 10,
+   "priceFrom": 14900,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/australia-hero.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBACdASoUAA0APu1iqk4ppaQiMAgBMB2JYgCdMoMYAEtpHy+RqU5TKNHAAP7q5xKIva5Ave7Mr48NQEg8JbsLWvFkhHlbDHPWmU+ecbiVb8Dyvh+D9S0yz3jLc7LCp4x2H6WnD9ZenteGmgSMYzDZMgAAAA==",
+   "gallery": [
+    "/images/destinations/australia-1.jpg",
+    "/images/destinations/australia-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai and the Sydney-Cairns sector",
+    "5 nights Sydney, 4 nights Cairns",
+    "Outer reef day cruise with snorkelling",
+    "Blue Mountains day trip",
+    "Daily breakfast"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Sydney",
+     "detail": "Transfer in, evening at Circular Quay."
+    },
+    {
+     "day": 2,
+     "title": "Harbour",
+     "detail": "Opera house tour, Botanic Gardens and the Manly ferry."
+    },
+    {
+     "day": 3,
+     "title": "Bondi",
+     "detail": "The Bondi to Coogee coastal walk."
+    },
+    {
+     "day": 4,
+     "title": "Blue Mountains",
+     "detail": "Three Sisters, Scenic World and the Jamison valley."
+    },
+    {
+     "day": 5,
+     "title": "Free day",
+     "detail": "Taronga zoo, or a harbour bridge climb."
+    },
+    {
+     "day": 6,
+     "title": "Fly to Cairns",
+     "detail": "Three hours north into the tropics."
+    },
+    {
+     "day": 7,
+     "title": "Outer reef",
+     "detail": "Full-day catamaran to the reef, snorkel or intro dive."
+    },
+    {
+     "day": 8,
+     "title": "Daintree",
+     "detail": "Rainforest, Mossman gorge and Cape Tribulation."
+    },
+    {
+     "day": 9,
+     "title": "Kuranda",
+     "detail": "Skyrail over the canopy, scenic railway back down."
+    },
+    {
+     "day": 10,
+     "title": "Fly home",
+     "detail": "Cairns airport transfer."
+    }
+   ],
+   "featured": true,
+   "sortOrder": 28,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.912Z",
+   "createdAt": "2026-11-26T23:25:59.915Z",
+   "updatedAt": "2026-11-27T00:42:36.364Z"
+  },
+  {
+   "id": "cmwyf5sv1000k0s4ug73nutfk",
+   "slug": "georgia-kazbegi-mountains",
+   "title": "Tbilisi and the Kazbegi Mountains",
+   "summary": "Six nights split between the capital and Stepantsminda, under the Gergeti church and Mount Kazbek.",
+   "body": "Old Tbilisi stacks balconies over sulphur baths, the Caucasus start an hour from the city, and the wine is older than most countries. It is the shortest real escape from the UAE, close enough for a long weekend, far enough that nothing looks familiar.",
+   "destinations": [
+    "Georgia"
+   ],
+   "countryCodes": [
+    "GE"
+   ],
+   "category": "Adventure",
+   "nights": 6,
+   "days": 7,
+   "priceFrom": 3650,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/georgia-1.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoGv/gOq+258JxIAQRAA/iKirjpgCUWbLGLCciesBngEZQl1KRIUxJiKhpiOjeuIG7Gm/d2H0STnkjoq8xyBKPGmR6opvtaoYW0iPJ2Y7y+t7Bby+U9yEiRsbMoqArWxrAA=",
+   "gallery": [
+    "/images/destinations/georgia-hero.jpg",
+    "/images/destinations/georgia-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "3 nights Tbilisi, 3 nights Kazbegi",
+    "Daily breakfast and two dinners",
+    "Private transfers along the Military Highway",
+    "4x4 up to Gergeti Trinity Church"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Tbilisi",
+     "detail": "Transfer in and an evening on the riverfront."
+    },
+    {
+     "day": 2,
+     "title": "Tbilisi old town",
+     "detail": "Fortress, bathhouses and the covered market."
+    },
+    {
+     "day": 3,
+     "title": "Drive to Kazbegi",
+     "detail": "Ananuri fortress and Gudauri viewpoint on the Georgian Military Highway."
+    },
+    {
+     "day": 4,
+     "title": "Gergeti Trinity",
+     "detail": "4x4 to the church at 2,170m, afternoon walk in the Sno valley."
+    },
+    {
+     "day": 5,
+     "title": "Truso valley",
+     "detail": "Guided hike past mineral springs and abandoned towers."
+    },
+    {
+     "day": 6,
+     "title": "Back to Tbilisi",
+     "detail": "Return drive with a stop for lunch in Pasanauri."
+    },
+    {
+     "day": 7,
+     "title": "Fly home",
+     "detail": "Morning transfer to the airport."
+    }
+   ],
+   "featured": false,
+   "sortOrder": 1,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.771Z",
+   "createdAt": "2026-11-26T23:25:59.773Z",
+   "updatedAt": "2026-11-27T00:42:36.336Z"
+  },
+  {
+   "id": "cmwyf5sve000m0s4u8orabvfg",
+   "slug": "armenia-monasteries-and-wine",
+   "title": "Monasteries and Wine Country",
+   "summary": "Five nights running south to Tatev and the Areni wine valleys, ending back in Yerevan.",
+   "body": "Yerevan is pink tuff stone, long lunches and Mount Ararat filling the skyline. Drive an hour in any direction and you reach a monastery carved into a gorge. It stays quiet even in peak season.",
+   "destinations": [
+    "Armenia"
+   ],
+   "countryCodes": [
+    "AM"
+   ],
+   "category": "Adventure",
+   "nights": 5,
+   "days": 6,
+   "priceFrom": 3450,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/armenia-1.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoMljEI0EiEwXS7aPQAA/I+YPybU9sz5U9AmA3QbfVl1aTeHZVVtK4xzOXHpLIkf73e0fQuIrjT8xNNSV0itHThFtMCNRZG3Ew0hXSlcAAA=",
+   "gallery": [
+    "/images/destinations/armenia-hero.jpg",
+    "/images/destinations/armenia-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "3 nights Yerevan, 2 nights Goris",
+    "Daily breakfast, three dinners",
+    "Wings of Tatev cable car",
+    "Areni winery tasting"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Yerevan",
+     "detail": "Transfer and an evening walk on Northern Avenue."
+    },
+    {
+     "day": 2,
+     "title": "Khor Virap and Noravank",
+     "detail": "Ararat views from the monastery, then the red cliffs of Noravank."
+    },
+    {
+     "day": 3,
+     "title": "South to Goris",
+     "detail": "Areni winery lunch and tasting, on to Goris for the night."
+    },
+    {
+     "day": 4,
+     "title": "Tatev",
+     "detail": "The longest reversible cable car in the world, then the monastery itself."
+    },
+    {
+     "day": 5,
+     "title": "Return north",
+     "detail": "Selim caravanserai and the Vardenyats pass back to Yerevan."
+    },
+    {
+     "day": 6,
+     "title": "Fly home",
+     "detail": "Morning transfer to the airport."
+    }
+   ],
+   "featured": false,
+   "sortOrder": 3,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.781Z",
+   "createdAt": "2026-11-26T23:25:59.786Z",
+   "updatedAt": "2026-11-27T00:42:36.339Z"
+  },
+  {
+   "id": "cmwyf5svr000o0s4u31c1zt1u",
+   "slug": "thailand-krabi-island-hopper",
+   "title": "Krabi Island Hopper",
+   "summary": "Seven nights across Krabi and Koh Lanta for people who want the sand and none of the city.",
+   "body": "Bangkok for the noise and the food, the islands for everything after. Thailand is the most reliable holiday out of the UAE, the flights are frequent, the value is unmatched, and it suits a first trip or a tenth.",
+   "destinations": [
+    "Thailand"
+   ],
+   "countryCodes": [
+    "TH"
+   ],
+   "category": "Beach",
+   "nights": 7,
+   "days": 8,
+   "priceFrom": 4850,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/thailand-1.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoR4OsBxf4DeVlxzQyCyKKOQAP7NdAxeCQSmk6HJJJnDhfKyiijJdv9nzAd0/tRfCUyE5PJO8zOivK8npfqcIcv/NKbAQeZigb42SEj6jCw2GeZRRgFR2dMICMJERnaICLEzKfNXYLQSN6IT+uh6Tm9VOAA=",
+   "gallery": [
+    "/images/destinations/thailand-hero.jpg",
+    "/images/destinations/thailand-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "4 nights Ao Nang, 3 nights Koh Lanta",
+    "Daily breakfast",
+    "Ferry transfers between islands",
+    "Four islands longtail tour"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Krabi",
+     "detail": "Transfer to Ao Nang and dinner on the beach road."
+    },
+    {
+     "day": 2,
+     "title": "Four islands",
+     "detail": "Longtail to Chicken Island, Tup and Poda, snorkelling stops throughout."
+    },
+    {
+     "day": 3,
+     "title": "Railay",
+     "detail": "Boat to Railay beach, optional climbing session on the limestone walls."
+    },
+    {
+     "day": 4,
+     "title": "Emerald pool",
+     "detail": "Hot springs and the Khlong Thom emerald pool inland."
+    },
+    {
+     "day": 5,
+     "title": "Ferry to Koh Lanta",
+     "detail": "Midday ferry, afternoon on Long Beach."
+    },
+    {
+     "day": 6,
+     "title": "Koh Rok snorkelling",
+     "detail": "Full-day boat to the Koh Rok twins."
+    },
+    {
+     "day": 7,
+     "title": "Slow day",
+     "detail": "Old Town, a beach bar and the sunset."
+    },
+    {
+     "day": 8,
+     "title": "Fly home",
+     "detail": "Ferry and road transfer back to Krabi airport."
+    }
+   ],
+   "featured": false,
+   "sortOrder": 5,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.795Z",
+   "createdAt": "2026-11-26T23:25:59.799Z",
+   "updatedAt": "2026-11-27T00:42:36.342Z"
+  },
+  {
+   "id": "cmwyf5sw2000q0s4u9nro9muo",
+   "slug": "bali-honeymoon-villa",
+   "title": "Bali Honeymoon, Private Pool",
+   "summary": "Eight nights in private-pool villas across Ubud, Nusa Dua and a night on Nusa Penida.",
+   "body": "Ubud sits in green terraces and temple smoke; the south coast is all cliffs and surf. Bali rewards a week more than a long weekend, the distances are short but nobody here is in a hurry.",
+   "destinations": [
+    "Bali"
+   ],
+   "countryCodes": [
+    "ID"
+   ],
+   "category": "Honeymoon",
+   "nights": 8,
+   "days": 9,
+   "priceFrom": 6200,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/bali-1.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoR3N6SAP5e3BDHETI1MaYAArFK6WiRd8WgkKTx2CU9xueTYlZUjqZOuNLa4atsu8BSoemKwNxb6LiL3h2wHPVU5QzKpL8QejkyuqoWk8pfMyJh5i5AAAA==",
+   "gallery": [
+    "/images/destinations/bali-hero.jpg",
+    "/images/destinations/bali-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "8 nights in private-pool villas",
+    "Daily breakfast and one candlelit dinner",
+    "Floating breakfast on arrival day",
+    "Private transfers and Nusa Penida fast boat"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive and settle",
+     "detail": "Private transfer to the Ubud villa, floating breakfast the next morning."
+    },
+    {
+     "day": 2,
+     "title": "Ubud slow day",
+     "detail": "Couples spa treatment and the Campuhan ridge walk at dusk."
+    },
+    {
+     "day": 3,
+     "title": "Terraces and waterfalls",
+     "detail": "Tegallalang and the Tibumana falls before the crowds."
+    },
+    {
+     "day": 4,
+     "title": "Nusa Penida",
+     "detail": "Fast boat across, Kelingking and Diamond beach viewpoints."
+    },
+    {
+     "day": 5,
+     "title": "Snorkel Manta Point",
+     "detail": "Morning boat, then back to the mainland and down to Nusa Dua."
+    },
+    {
+     "day": 6,
+     "title": "Beach and reef",
+     "detail": "Private beach day, optional catamaran sunset sail."
+    },
+    {
+     "day": 7,
+     "title": "Uluwatu dinner",
+     "detail": "Cliff temple, kecak dance and a candlelit dinner on the sand."
+    },
+    {
+     "day": 8,
+     "title": "Last full day",
+     "detail": "Nothing scheduled. That is the point."
+    },
+    {
+     "day": 9,
+     "title": "Fly home",
+     "detail": "Late checkout and airport transfer."
+    }
+   ],
+   "featured": false,
+   "sortOrder": 7,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.807Z",
+   "createdAt": "2026-11-26T23:25:59.810Z",
+   "updatedAt": "2026-11-27T00:42:36.344Z"
+  },
+  {
+   "id": "cmwyf5swe000s0s4u7hjj3jb1",
+   "slug": "russia-moscow-short-break",
+   "title": "Moscow Short Break",
+   "summary": "Four nights in one city, done properly, without the internal travel.",
+   "body": "Moscow is scale, metro stations built like ballrooms, a skyline that keeps growing. St Petersburg is the opposite: canals, palaces and white nights in June. Most trips take both, on the fast train between them.",
+   "destinations": [
+    "Russia"
+   ],
+   "countryCodes": [
+    "RU"
+   ],
+   "category": "City breaks",
+   "nights": 4,
+   "days": 5,
+   "priceFrom": 3900,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/russia-1.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYgCdABmNAjkN+4KAAOJRcK6qN64pV4EgUJz3cjOCMogOVsnghwntCwHFbiGQ79Vv6KSK5zD16q0tmy62a+wv5+9Flw9hQpnAYl4DrhL9h6lmsnMXO2xvK87jtpT/LzB96AKiuUx6ZoAA",
+   "gallery": [
+    "/images/destinations/russia-hero.jpg",
+    "/images/destinations/russia-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "4 nights central Moscow",
+    "Daily breakfast",
+    "Kremlin and Armoury guided entry",
+    "Airport transfers"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Moscow",
+     "detail": "Transfer in and an evening walk to Red Square."
+    },
+    {
+     "day": 2,
+     "title": "The Kremlin",
+     "detail": "Cathedral square, the Armoury and St Basil's."
+    },
+    {
+     "day": 3,
+     "title": "Metro and markets",
+     "detail": "Metro architecture tour and Izmailovo market."
+    },
+    {
+     "day": 4,
+     "title": "Museums",
+     "detail": "Tretyakov gallery, then Gorky Park and the river."
+    },
+    {
+     "day": 5,
+     "title": "Fly home",
+     "detail": "Airport transfer."
+    }
+   ],
+   "featured": false,
+   "sortOrder": 9,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.819Z",
+   "createdAt": "2026-11-26T23:25:59.822Z",
+   "updatedAt": "2026-11-27T00:42:36.347Z"
+  },
+  {
+   "id": "cmwyf5swu000u0s4ud50bpp1k",
+   "slug": "zanzibar-safari-and-sand",
+   "title": "Safari and Sand",
+   "summary": "Three nights on the Serengeti and Ngorongoro, then four on the Zanzibar coast to recover.",
+   "body": "The east coast is a long ribbon of sandbars and shallow reef; Stone Town is carved doors, spice markets and Swahili-Omani history layered on top of each other. Pairs naturally with a mainland safari.",
+   "destinations": [
+    "Zanzibar"
+   ],
+   "countryCodes": [
+    "TZ"
+   ],
+   "category": "Adventure",
+   "nights": 7,
+   "days": 8,
+   "priceFrom": 8900,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/zanzibar-1.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoHaAAKx76oOlkLrTZK8wAD+wQtfy7kF27rkGwaT/cPZM2FB+GBsOvScUbEA9tV0wfI7NWOHcXjPxTjyvd+8i/r5feE6LsiVpGiUK5xU1m+lfy5Y1JRhbfuCxdP61Np3HVPW7rIuNH+e/G08uY7gAA==",
+   "gallery": [
+    "/images/destinations/zanzibar-hero.jpg",
+    "/images/destinations/zanzibar-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai and the Arusha-Zanzibar hop",
+    "3 nights safari lodges, full board",
+    "4 nights Zanzibar beachfront, half board",
+    "Game drives in a private 4x4 with guide",
+    "Park fees for Serengeti and Ngorongoro"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Kilimanjaro",
+     "detail": "Transfer to Arusha for the night."
+    },
+    {
+     "day": 2,
+     "title": "Into the Serengeti",
+     "detail": "Drive in with an afternoon game drive."
+    },
+    {
+     "day": 3,
+     "title": "Serengeti full day",
+     "detail": "Dawn and dusk drives across the central plains."
+    },
+    {
+     "day": 4,
+     "title": "Ngorongoro crater",
+     "detail": "Descend into the caldera for a full day of game viewing."
+    },
+    {
+     "day": 5,
+     "title": "Fly to Zanzibar",
+     "detail": "Light aircraft to the coast, transfer to the beach hotel."
+    },
+    {
+     "day": 6,
+     "title": "Beach day",
+     "detail": "Nothing scheduled."
+    },
+    {
+     "day": 7,
+     "title": "Stone Town",
+     "detail": "Half-day tour, sunset dhow cruise."
+    },
+    {
+     "day": 8,
+     "title": "Fly home",
+     "detail": "Transfer to Zanzibar airport."
+    }
+   ],
+   "featured": false,
+   "sortOrder": 11,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.835Z",
+   "createdAt": "2026-11-26T23:25:59.838Z",
+   "updatedAt": "2026-11-27T00:42:36.348Z"
+  },
+  {
+   "id": "cmwyf5sx2000w0s4u0zlr8lfp",
+   "slug": "japan-golden-route-extended",
+   "title": "Golden Route Extended",
+   "summary": "Ten nights adding Osaka, Hiroshima and Miyajima to the Tokyo-Kyoto spine.",
+   "body": "Tokyo at full volume, Kyoto at a whisper, and a rail network that makes covering both effortless. Cherry blossom and autumn colour are the headline seasons and both need booking months ahead.",
+   "destinations": [
+    "Japan"
+   ],
+   "countryCodes": [
+    "JP"
+   ],
+   "category": "City breaks",
+   "nights": 10,
+   "days": 11,
+   "priceFrom": 13500,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/japan-1.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JagCdMoAC/GqS3t0t9IoseacAAP6rb0xUjSZadvfnJyRCODas9kUs0fNvyUOC3FtYoVLannBYEFhM0eBbMaosxvxCJ4+0jWsaQ5/NQzSEy2r2Cwx8CLB2Mi3vnAME4bTj33Nxo8gAAA==",
+   "gallery": [
+    "/images/destinations/japan-hero.jpg",
+    "/images/destinations/japan-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "4 nights Tokyo, 4 nights Kyoto, 2 nights Osaka",
+    "14-day Japan Rail Pass",
+    "Daily breakfast",
+    "Airport transfers and pocket wifi"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Tokyo",
+     "detail": "Transfer in and an early night."
+    },
+    {
+     "day": 2,
+     "title": "Old Tokyo",
+     "detail": "Asakusa, Ueno and the Yanaka backstreets."
+    },
+    {
+     "day": 3,
+     "title": "West Tokyo",
+     "detail": "Shibuya, Harajuku, Shinjuku and the observation decks."
+    },
+    {
+     "day": 4,
+     "title": "Hakone or Nikko",
+     "detail": "Your pick — lake and ropeway, or shrines in the cedar forest."
+    },
+    {
+     "day": 5,
+     "title": "To Kyoto",
+     "detail": "Shinkansen south, evening walk through Pontocho."
+    },
+    {
+     "day": 6,
+     "title": "East Kyoto",
+     "detail": "Kiyomizu-dera, Higashiyama lanes and Gion."
+    },
+    {
+     "day": 7,
+     "title": "West Kyoto",
+     "detail": "Arashiyama, the bamboo grove and Kinkaku-ji."
+    },
+    {
+     "day": 8,
+     "title": "Hiroshima and Miyajima",
+     "detail": "Peace park, then the floating torii at high tide."
+    },
+    {
+     "day": 9,
+     "title": "To Osaka",
+     "detail": "Short hop east, evening eating through Dotonbori."
+    },
+    {
+     "day": 10,
+     "title": "Osaka and Nara",
+     "detail": "Castle in the morning, deer park in the afternoon."
+    },
+    {
+     "day": 11,
+     "title": "Fly home",
+     "detail": "Kansai airport transfer."
+    }
+   ],
+   "featured": false,
+   "sortOrder": 13,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.844Z",
+   "createdAt": "2026-11-26T23:25:59.846Z",
+   "updatedAt": "2026-11-27T00:42:36.350Z"
+  },
+  {
+   "id": "cmwyf5sxb000y0s4upadqo8js",
+   "slug": "korea-seoul-and-busan",
+   "title": "Seoul and Busan by Rail",
+   "summary": "Eight nights top to bottom on the KTX, ending on the beach at Haeundae.",
+   "body": "Seoul runs on layers, Joseon palaces one street, neon and skincare the next, hiking trails on the ridge above it all. Add Busan for the coast and the whole country is a three-hour train ride wide.",
+   "destinations": [
+    "South Korea"
+   ],
+   "countryCodes": [
+    "KR"
+   ],
+   "category": "Adventure",
+   "nights": 8,
+   "days": 9,
+   "priceFrom": 9400,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/south-korea-1.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JagCsEf/gNoBlEhjcKxMAAP68nDdNL9wWNBrAbaAMKi6Cu9+wClle+EQVtP4NcHHPCHZmQiHVKBaIikIWor4cEa2v11Y6/37yO337LSw4HzcpzLoAAA==",
+   "gallery": [
+    "/images/destinations/south-korea-hero.jpg",
+    "/images/destinations/south-korea-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "5 nights Seoul, 3 nights Busan",
+    "KTX high-speed rail between cities",
+    "Daily breakfast",
+    "Gyeongju day trip"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Seoul",
+     "detail": "Transfer in and settle."
+    },
+    {
+     "day": 2,
+     "title": "Palaces and hanok",
+     "detail": "Gyeongbokgung and Bukchon."
+    },
+    {
+     "day": 3,
+     "title": "DMZ",
+     "detail": "Half-day border tour."
+    },
+    {
+     "day": 4,
+     "title": "Modern Seoul",
+     "detail": "Dongdaemun, Seoul Forest and the Han river."
+    },
+    {
+     "day": 5,
+     "title": "Nami and Petite France",
+     "detail": "Day trip north-east of the city."
+    },
+    {
+     "day": 6,
+     "title": "KTX to Busan",
+     "detail": "Fast train south, afternoon at Haeundae beach."
+    },
+    {
+     "day": 7,
+     "title": "Gamcheon and the coast",
+     "detail": "The painted hillside village and Taejongdae cliffs."
+    },
+    {
+     "day": 8,
+     "title": "Gyeongju",
+     "detail": "Day trip to the Silla tombs and Bulguksa temple."
+    },
+    {
+     "day": 9,
+     "title": "Fly home",
+     "detail": "Transfer to Gimhae or back to Incheon."
+    }
+   ],
+   "featured": false,
+   "sortOrder": 15,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.852Z",
+   "createdAt": "2026-11-26T23:25:59.855Z",
+   "updatedAt": "2026-11-27T00:42:36.352Z"
+  },
+  {
+   "id": "cmwyf5sxk00100s4ue74slsl1",
+   "slug": "norway-tromso-northern-lights",
+   "title": "Tromso Northern Lights",
+   "summary": "Five winter nights above the Arctic Circle, chasing aurora and running huskies.",
+   "body": "Two completely different holidays share one country. June to August is midnight sun, fjord ferries and hiking; November to March is Tromso, aurora and husky country above the Arctic Circle.",
+   "destinations": [
+    "Norway"
+   ],
+   "countryCodes": [
+    "NO"
+   ],
+   "category": "Adventure",
+   "nights": 5,
+   "days": 6,
+   "priceFrom": 9200,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/norway-1.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdIDZC7F/OjL4kzhpgAP7vYR70RYsjzoCIL8CSVfsyh3z8hE/Q07xrrbPil8tMnRRYgvWXXGz4kuEduHvk6dead/xEFXs10W/mNF0jpwuX61Sws662IrBEgOgUNVM9FvAA",
+   "gallery": [
+    "/images/destinations/norway-hero.jpg",
+    "/images/destinations/norway-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "5 nights central Tromso",
+    "Two guided aurora chases with thermal suits",
+    "Husky sledding half-day",
+    "Daily breakfast"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Tromso",
+     "detail": "Transfer in, first aurora chase if the sky is clear."
+    },
+    {
+     "day": 2,
+     "title": "City and cable car",
+     "detail": "Arctic cathedral, Fjellheisen viewpoint, evening at leisure."
+    },
+    {
+     "day": 3,
+     "title": "Husky sledding",
+     "detail": "Half-day at the kennels, driving your own team."
+    },
+    {
+     "day": 4,
+     "title": "Fjord and whales",
+     "detail": "Winter fjord cruise, orca and humpback in season."
+    },
+    {
+     "day": 5,
+     "title": "Second aurora chase",
+     "detail": "Guides pick the clearest sky within a few hours drive."
+    },
+    {
+     "day": 6,
+     "title": "Fly home",
+     "detail": "Airport transfer."
+    }
+   ],
+   "featured": false,
+   "sortOrder": 17,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.861Z",
+   "createdAt": "2026-11-26T23:25:59.864Z",
+   "updatedAt": "2026-11-27T00:42:36.353Z"
+  },
+  {
+   "id": "cmwyf5sxt00120s4uk4gp2p6w",
+   "slug": "usa-west-coast-road-trip",
+   "title": "West Coast Road Trip",
+   "summary": "Ten nights from Los Angeles to San Francisco via Las Vegas and the Grand Canyon, self-drive.",
+   "body": "New York for the version everyone pictures, the West for canyons and open road, Orlando when the trip belongs to the kids. Distances are large, so a good route matters more here than anywhere.",
+   "destinations": [
+    "USA"
+   ],
+   "countryCodes": [
+    "US"
+   ],
+   "category": "Adventure",
+   "nights": 10,
+   "days": 11,
+   "priceFrom": 15800,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/usa-1.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoGv/gPJQ/CfjCI/OTYoAAD+yNuaGVm0zgz3J9I5H9Q831dWFhCg/djK+8KZ9vNRG80VOAax66+zkLgsOENAsa7hI1p7pyInFFXuoB9HADXBBQDIISzZn7LNlHclbRkbG0EXoAAA",
+   "gallery": [
+    "/images/destinations/usa-hero.jpg",
+    "/images/destinations/usa-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai, multi-city",
+    "10 nights across five stops",
+    "Full-size hire car with unlimited mileage",
+    "Grand Canyon national park entry",
+    "Daily breakfast"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Los Angeles",
+     "detail": "Collect the car, transfer to Santa Monica."
+    },
+    {
+     "day": 2,
+     "title": "LA",
+     "detail": "Hollywood, Griffith observatory and Venice beach."
+    },
+    {
+     "day": 3,
+     "title": "Drive to Las Vegas",
+     "detail": "Four hours across the Mojave."
+    },
+    {
+     "day": 4,
+     "title": "Grand Canyon",
+     "detail": "Day trip to the south rim and back."
+    },
+    {
+     "day": 5,
+     "title": "Zion",
+     "detail": "North into Utah for the canyon floor and the Narrows."
+    },
+    {
+     "day": 6,
+     "title": "Death Valley",
+     "detail": "Badwater basin and Zabriskie point on the way west."
+    },
+    {
+     "day": 7,
+     "title": "Yosemite",
+     "detail": "Tunnel view, Yosemite valley and the sequoias."
+    },
+    {
+     "day": 8,
+     "title": "To the coast",
+     "detail": "Drive to Monterey, aquarium and the 17-mile drive."
+    },
+    {
+     "day": 9,
+     "title": "Big Sur and San Francisco",
+     "detail": "Highway One north to the city."
+    },
+    {
+     "day": 10,
+     "title": "San Francisco",
+     "detail": "Golden Gate, Alcatraz and the cable cars."
+    },
+    {
+     "day": 11,
+     "title": "Fly home",
+     "detail": "Drop the car at SFO."
+    }
+   ],
+   "featured": false,
+   "sortOrder": 19,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.870Z",
+   "createdAt": "2026-11-26T23:25:59.873Z",
+   "updatedAt": "2026-11-27T00:42:36.354Z"
+  },
+  {
+   "id": "cmwyf5sy200140s4u2fwnquo4",
+   "slug": "schengen-paris-and-swiss-alps",
+   "title": "Paris and the Swiss Alps",
+   "summary": "Seven nights pairing the city with Interlaken and the Jungfrau region.",
+   "body": "One Schengen visa opens twenty-nine countries, which is why the classic multi-city run still sells better than any single destination. Paris, Amsterdam, Prague and the Swiss lakes in a fortnight is entirely doable by train.",
+   "destinations": [
+    "Schengen Europe"
+   ],
+   "countryCodes": [
+    "FR",
+    "IT",
+    "CH"
+   ],
+   "category": "Honeymoon",
+   "nights": 7,
+   "days": 8,
+   "priceFrom": 9600,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/schengen-1.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoADTe8EMOd2miqa4YAA/suL0dU4Lsl2Eh80H5oRWLgezjSruOAnpVN3+tXkW+KtoiiAOqoF7CR+hmZ32bQoQrowDyDpEq+P5TSAobEcjkFo3X9bd9uZ7f1iaksxslVUAAA=",
+   "gallery": [
+    "/images/destinations/schengen-hero.jpg",
+    "/images/destinations/schengen-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai, multi-city",
+    "3 nights Paris, 4 nights Interlaken",
+    "TGV Lyria between Paris and Switzerland",
+    "Jungfraujoch excursion ticket",
+    "Daily breakfast"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Paris",
+     "detail": "Transfer in and an evening river cruise."
+    },
+    {
+     "day": 2,
+     "title": "Paris landmarks",
+     "detail": "Louvre, Notre-Dame exterior and Montmartre."
+    },
+    {
+     "day": 3,
+     "title": "Versailles",
+     "detail": "Day trip to the palace and gardens."
+    },
+    {
+     "day": 4,
+     "title": "Train to Interlaken",
+     "detail": "TGV Lyria via Basel, arriving mid-afternoon."
+    },
+    {
+     "day": 5,
+     "title": "Jungfraujoch",
+     "detail": "Cog railway to the Top of Europe at 3,454m."
+    },
+    {
+     "day": 6,
+     "title": "Lauterbrunnen",
+     "detail": "The valley of seventy waterfalls, and Murren by cable car."
+    },
+    {
+     "day": 7,
+     "title": "Lakes",
+     "detail": "Thun and Brienz by boat, or paragliding over Interlaken."
+    },
+    {
+     "day": 8,
+     "title": "Fly home",
+     "detail": "Transfer to Zurich airport."
+    }
+   ],
+   "featured": false,
+   "sortOrder": 21,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.880Z",
+   "createdAt": "2026-11-26T23:25:59.882Z",
+   "updatedAt": "2026-11-27T00:42:36.356Z"
+  },
+  {
+   "id": "cmwyf5syb00160s4uby23ez4s",
+   "slug": "switzerland-interlaken-short-break",
+   "title": "Interlaken Short Break",
+   "summary": "Five nights in one base, with the whole Jungfrau region on the doorstep.",
+   "body": "Lauterbrunnen, Zermatt and the Bernina line genuinely look the way they do on screen. It is the most expensive week in Europe and the one people regret least, the rail pass does most of the work.",
+   "destinations": [
+    "Switzerland"
+   ],
+   "countryCodes": [
+    "CH"
+   ],
+   "category": "Family",
+   "nights": 5,
+   "days": 6,
+   "priceFrom": 8700,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/switzerland-1.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdBagBoL9UJ/wvWbWJgAD+siYM2RoFxA9SDWcKCVRQXDqvIMNC173OLL8zoHu5WprO6TBCfa4ZUfsBpYzm4C2Aq5i71/koeNg6c+3JusUIo7AXsG5SNUYYo5MoWb117JGlSYRB1tcAAAA=",
+   "gallery": [
+    "/images/destinations/switzerland-hero.jpg",
+    "/images/destinations/switzerland-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "5 nights Interlaken",
+    "Swiss Travel Pass, 6 days",
+    "Jungfraujoch excursion",
+    "Daily breakfast"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Zurich",
+     "detail": "Train through to Interlaken."
+    },
+    {
+     "day": 2,
+     "title": "Jungfraujoch",
+     "detail": "Top of Europe by cog railway."
+    },
+    {
+     "day": 3,
+     "title": "Lauterbrunnen and Murren",
+     "detail": "Waterfalls, cable cars and cliff-edge villages."
+    },
+    {
+     "day": 4,
+     "title": "Grindelwald First",
+     "detail": "Cliff walk, mountain carts and zip line."
+    },
+    {
+     "day": 5,
+     "title": "Lakes",
+     "detail": "Boat across Lake Brienz to Iseltwald and Giessbach falls."
+    },
+    {
+     "day": 6,
+     "title": "Fly home",
+     "detail": "Train to Zurich airport."
+    }
+   ],
+   "featured": false,
+   "sortOrder": 23,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.888Z",
+   "createdAt": "2026-11-26T23:25:59.891Z",
+   "updatedAt": "2026-11-27T00:42:36.358Z"
+  },
+  {
+   "id": "cmwyf5syk00180s4u1jrmv5zp",
+   "slug": "uk-london-and-scotland",
+   "title": "London and the Highlands",
+   "summary": "Nine nights adding Edinburgh and a Highlands loop to the London week.",
+   "body": "London holds a fortnight on its own, but the trip gets better the moment you leave it, Edinburgh by train, the Cotswolds by car, Snowdonia if the weather cooperates. Summer is short and busy; book it early.",
+   "destinations": [
+    "United Kingdom"
+   ],
+   "countryCodes": [
+    "GB"
+   ],
+   "category": "Adventure",
+   "nights": 9,
+   "days": 10,
+   "priceFrom": 11800,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/uk-1.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoADa3xLmPXvDow1vR9AAP2Ymb/R9yStJ9F1m+QeGcRaRoTMHiB4Yp8kVa0uPH1BFo7ItU2KB8j9iyCnnVW++uN+bKDlOgfyFbL66ru0vaoZIVGVk9qj1KQVMjdVAuj8ZvSvUitOa5CHbWTaDllrxJ8AAAA=",
+   "gallery": [
+    "/images/destinations/uk-hero.jpg",
+    "/images/destinations/uk-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai",
+    "5 nights London, 4 nights Edinburgh",
+    "LNER rail between London and Edinburgh",
+    "Two-day Highlands and Loch Ness tour",
+    "Daily breakfast"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive London",
+     "detail": "Transfer and settle."
+    },
+    {
+     "day": 2,
+     "title": "Westminster",
+     "detail": "The classic royal London circuit."
+    },
+    {
+     "day": 3,
+     "title": "City and Tower",
+     "detail": "Tower of London, Borough Market and the Thames."
+    },
+    {
+     "day": 4,
+     "title": "Museums and parks",
+     "detail": "British Museum, Hyde Park, Notting Hill."
+    },
+    {
+     "day": 5,
+     "title": "Train to Edinburgh",
+     "detail": "Four and a half hours up the east coast."
+    },
+    {
+     "day": 6,
+     "title": "Edinburgh",
+     "detail": "Castle, Royal Mile and Arthur's Seat at sunset."
+    },
+    {
+     "day": 7,
+     "title": "Highlands day one",
+     "detail": "Glencoe, Fort William and Loch Ness."
+    },
+    {
+     "day": 8,
+     "title": "Highlands day two",
+     "detail": "Cairngorms and a distillery on the way back."
+    },
+    {
+     "day": 9,
+     "title": "Edinburgh free day",
+     "detail": "Dean village, Leith and the botanic garden."
+    },
+    {
+     "day": 10,
+     "title": "Fly home",
+     "detail": "Edinburgh airport transfer."
+    }
+   ],
+   "featured": false,
+   "sortOrder": 25,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.897Z",
+   "createdAt": "2026-11-26T23:25:59.900Z",
+   "updatedAt": "2026-11-27T00:42:36.360Z"
+  },
+  {
+   "id": "cmwyf5syu001a0s4uwxs63msm",
+   "slug": "new-zealand-both-islands",
+   "title": "Both Islands, Twelve Nights",
+   "summary": "Auckland, Rotorua and Wellington, then the ferry south for the alpine half.",
+   "body": "The South Island does glaciers, fjords and alpine lakes within a day of driving. It is the furthest we send anyone from the UAE, so it deserves two weeks and a hire car rather than a rushed week.",
+   "destinations": [
+    "New Zealand"
+   ],
+   "countryCodes": [
+    "NZ"
+   ],
+   "category": "Adventure",
+   "nights": 12,
+   "days": 13,
+   "priceFrom": 21500,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/new-zealand-1.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoSA2B0ej5J44ItenBQYAP7o8C9xZHXnn34z8TG4PZ5lxCjReXlXzfj1HqfwdwFEBvLtCf5lGJ8PZMhez+PvG1Sk897NwgYrATalMtMud+fgAAAA",
+   "gallery": [
+    "/images/destinations/new-zealand-hero.jpg",
+    "/images/destinations/new-zealand-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai, multi-city",
+    "12 nights across both islands",
+    "Hire car and the Interislander ferry crossing",
+    "Milford Sound cruise and a Rotorua geothermal park",
+    "Daily breakfast"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Auckland",
+     "detail": "Collect the car, night in the city."
+    },
+    {
+     "day": 2,
+     "title": "Hobbiton and Rotorua",
+     "detail": "The film set, then geothermal Rotorua."
+    },
+    {
+     "day": 3,
+     "title": "Rotorua",
+     "detail": "Wai-O-Tapu, Maori cultural evening."
+    },
+    {
+     "day": 4,
+     "title": "Taupo and Tongariro",
+     "detail": "Huka falls and the volcanic plateau."
+    },
+    {
+     "day": 5,
+     "title": "To Wellington",
+     "detail": "South through Napier, night in the capital."
+    },
+    {
+     "day": 6,
+     "title": "Ferry to Picton",
+     "detail": "Cook Strait crossing through the Marlborough Sounds."
+    },
+    {
+     "day": 7,
+     "title": "Kaikoura",
+     "detail": "Whale watching and the coast road south."
+    },
+    {
+     "day": 8,
+     "title": "Christchurch to Tekapo",
+     "detail": "Inland to the lakes."
+    },
+    {
+     "day": 9,
+     "title": "Aoraki",
+     "detail": "Hooker valley and the Tasman glacier."
+    },
+    {
+     "day": 10,
+     "title": "Queenstown",
+     "detail": "Over the Lindis pass."
+    },
+    {
+     "day": 11,
+     "title": "Milford Sound",
+     "detail": "Fiordland day trip and cruise."
+    },
+    {
+     "day": 12,
+     "title": "Wanaka",
+     "detail": "Crown range and the lake."
+    },
+    {
+     "day": 13,
+     "title": "Fly home",
+     "detail": "Queenstown or Christchurch departure."
+    }
+   ],
+   "featured": false,
+   "sortOrder": 27,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.908Z",
+   "createdAt": "2026-11-26T23:25:59.910Z",
+   "updatedAt": "2026-11-27T00:42:36.362Z"
+  },
+  {
+   "id": "cmwyf5sz4001c0s4uq50dluh6",
+   "slug": "australia-east-coast",
+   "title": "East Coast, Three Cities",
+   "summary": "Twelve nights across Melbourne, Sydney and Queensland, including the Great Ocean Road.",
+   "body": "Sydney for the harbour, Melbourne for the coffee and the Great Ocean Road, Queensland for the reef. It is a big country handled best in two or three bases rather than a lap of the whole thing.",
+   "destinations": [
+    "Australia"
+   ],
+   "countryCodes": [
+    "AU"
+   ],
+   "category": "City breaks",
+   "nights": 12,
+   "days": 13,
+   "priceFrom": 18400,
+   "currency": "AED",
+   "priceNote": "Per person, twin sharing, from Dubai. Sample price.",
+   "heroImage": "/images/destinations/australia-1.jpg",
+   "heroBlur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABwBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbACdMoRiul/0v+A8XGoj9aLxAADb/99UCjQcPkgl+EzuslH0umIQIYEYY8+3aDsJQ2loUw0E3WDSrDsfkercvf9C59gmu7x6mvbfkxIuJbXKpTGFs34SeqRgogxHFAweYzL30TNdudt/hoAjXEOJASw+67/GAAA=",
+   "gallery": [
+    "/images/destinations/australia-hero.jpg",
+    "/images/destinations/australia-2.jpg"
+   ],
+   "inclusions": [
+    "Return flights from Dubai, multi-city",
+    "4 nights Melbourne, 5 nights Sydney, 3 nights Cairns",
+    "Internal flights between all three",
+    "Great Ocean Road and outer reef day trips",
+    "Daily breakfast"
+   ],
+   "exclusions": [
+    "Visa fees payable to the consulate",
+    "Meals not listed in the itinerary",
+    "Personal expenses, tips and optional tours"
+   ],
+   "itinerary": [
+    {
+     "day": 1,
+     "title": "Arrive Melbourne",
+     "detail": "Transfer in, evening in the laneways."
+    },
+    {
+     "day": 2,
+     "title": "Melbourne",
+     "detail": "Queen Victoria market, NGV and the Yarra."
+    },
+    {
+     "day": 3,
+     "title": "Great Ocean Road",
+     "detail": "Twelve Apostles and the Otway rainforest."
+    },
+    {
+     "day": 4,
+     "title": "Phillip Island",
+     "detail": "Penguin parade at dusk."
+    },
+    {
+     "day": 5,
+     "title": "Fly to Sydney",
+     "detail": "Short hop north, evening at Darling Harbour."
+    },
+    {
+     "day": 6,
+     "title": "Harbour",
+     "detail": "Opera house, gardens and the Manly ferry."
+    },
+    {
+     "day": 7,
+     "title": "Bondi",
+     "detail": "Coastal walk and an afternoon on the sand."
+    },
+    {
+     "day": 8,
+     "title": "Blue Mountains",
+     "detail": "Day trip west."
+    },
+    {
+     "day": 9,
+     "title": "Free day",
+     "detail": "Hunter Valley wine, or the city at your own pace."
+    },
+    {
+     "day": 10,
+     "title": "Fly to Cairns",
+     "detail": "North to the tropics."
+    },
+    {
+     "day": 11,
+     "title": "Outer reef",
+     "detail": "Full-day reef cruise."
+    },
+    {
+     "day": 12,
+     "title": "Daintree",
+     "detail": "Oldest rainforest on earth, and Cape Tribulation."
+    },
+    {
+     "day": 13,
+     "title": "Fly home",
+     "detail": "Cairns airport transfer."
+    }
+   ],
+   "featured": false,
+   "sortOrder": 29,
+   "status": "PUBLISHED",
+   "isSample": true,
+   "publishedAt": "2026-11-26T23:25:59.918Z",
+   "createdAt": "2026-11-26T23:25:59.920Z",
+   "updatedAt": "2026-11-27T00:42:36.365Z"
+  }
+ ],
+ "postings": [
+  {
+   "id": "cmwyf5t4700340s4u0eyuklaz",
+   "slug": "holiday-sales-consultant",
+   "title": "Holiday Sales Consultant",
+   "departmentId": "cmwyf5sti00090s4ubigzg9qj",
+   "location": "Dubai, UAE",
+   "employmentType": "Full-time",
+   "workMode": "On-site",
+   "summary": "Turn holiday enquiries into trips: flights, hotels, transfers and tours, quoted and booked end to end.",
+   "body": "## What you'll do\n\n- Build itineraries and quotes for tours, flights and hotels\n- Work with suppliers on rates and availability\n- Follow every booking through to the customer's return\n\n## What you bring\n\n- Experience with a GDS or airline booking tools\n- A good sense of what a trip should feel like, not only what it costs",
+   "status": "OPEN",
+   "publishedAt": "2026-11-26T23:26:00.102Z",
+   "closesAt": null,
+   "createdAt": "2026-11-26T23:26:00.103Z",
+   "updatedAt": "2026-11-26T23:26:00.103Z",
+   "department": {
+    "id": "cmwyf5sti00090s4ubigzg9qj",
+    "name": "Sales",
+    "headId": "cmwyf5t0o001f0s4uz99r60d4",
+    "createdAt": "2026-11-27T03:25:59.718"
+   }
+  },
+  {
+   "id": "cmwyf5t4400330s4utmmvtmva",
+   "slug": "visa-consultant",
+   "title": "Visa Consultant",
+   "departmentId": "cmwyf5sti00090s4ubigzg9qj",
+   "location": "Dubai, UAE",
+   "employmentType": "Full-time",
+   "workMode": "On-site",
+   "summary": "Guide travellers through Schengen, UK, US and Asia visa applications, from first call to approval.",
+   "body": "## What you'll do\n\n- Call new enquiries back the same day and explain what each visa needs\n- Check documents line by line before anything goes to an embassy or visa centre\n- Book appointments and keep customers updated in the portal\n\n## What you bring\n\n- Two or more years in visa processing or travel sales in the UAE\n- Clear spoken and written English; Arabic, Hindi or Urdu is a plus\n- Patience with paperwork and with people",
+   "status": "OPEN",
+   "publishedAt": "2026-11-26T23:26:00.096Z",
+   "closesAt": null,
+   "createdAt": "2026-11-26T23:26:00.100Z",
+   "updatedAt": "2026-11-26T23:26:00.100Z",
+   "department": {
+    "id": "cmwyf5sti00090s4ubigzg9qj",
+    "name": "Sales",
+    "headId": "cmwyf5t0o001f0s4uz99r60d4",
+    "createdAt": "2026-11-27T03:25:59.718"
+   }
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: Light weight">
+  <title>Vizamore mark: Light weight</title>
+  <g id="icon" fill="none">
+    <path id="arc" d="M346.83 120.17A120 120 0 0 0 137.64 237.77L167.12 291.64" stroke="#0593C6" stroke-width="40" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="v" d="M167.12 291.64L242.91 430.17L337.66 257.01" stroke="#0A1E2B" stroke-width="40" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="plus" d="M313.09 201H409.09M361.09 153V249" stroke="#FD614B" stroke-width="28"/>
+  </g>
+</svg>

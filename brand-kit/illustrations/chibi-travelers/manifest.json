@@ -1,0 +1,802 @@
+[
+ {
+  "n": "001",
+  "file": "vz-chibi-001-booking-a-trip-on-her-laptop.svg",
+  "label": "Booking a trip on her laptop",
+  "group": "Blonde traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "002",
+  "file": "vz-chibi-002-booking-flights-on-her-phone.svg",
+  "label": "Booking flights on her phone",
+  "group": "Blonde traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "003",
+  "file": "vz-chibi-003-packing-her-suitcase.svg",
+  "label": "Packing her suitcase",
+  "group": "Blonde traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "004",
+  "file": "vz-chibi-004-heading-to-the-airport.svg",
+  "label": "Heading to the airport",
+  "group": "Blonde traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "005",
+  "file": "vz-chibi-005-proud-new-passport.svg",
+  "label": "Proud new passport",
+  "group": "Blonde traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "006",
+  "file": "vz-chibi-006-visa-approved.svg",
+  "label": "Visa approved",
+  "group": "Blonde traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "007",
+  "file": "vz-chibi-007-boarding-pass-in-hand.svg",
+  "label": "Boarding pass in hand",
+  "group": "Blonde traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "008",
+  "file": "vz-chibi-008-snapping-a-photo.svg",
+  "label": "Snapping a photo",
+  "group": "Blonde traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "009",
+  "file": "vz-chibi-009-selfie-with-a-view.svg",
+  "label": "Selfie with a view",
+  "group": "Blonde traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "010",
+  "file": "vz-chibi-010-exploring-with-a-map.svg",
+  "label": "Exploring with a map",
+  "group": "Blonde traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "011",
+  "file": "vz-chibi-011-at-a-music-festival.svg",
+  "label": "At a music festival",
+  "group": "Blonde traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "012",
+  "file": "vz-chibi-012-beach-day.svg",
+  "label": "Beach day",
+  "group": "Blonde traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "013",
+  "file": "vz-chibi-013-coffee-before-the-flight.svg",
+  "label": "Coffee before the flight",
+  "group": "Blonde traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "014",
+  "file": "vz-chibi-014-waving-hello-on-arrival.svg",
+  "label": "Waving hello on arrival",
+  "group": "Blonde traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "015",
+  "file": "vz-chibi-015-planning-a-getaway-on-her-laptop.svg",
+  "label": "Planning a getaway on her laptop",
+  "group": "Hijabi traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "016",
+  "file": "vz-chibi-016-booking-flights-on-her-phone.svg",
+  "label": "Booking flights on her phone",
+  "group": "Hijabi traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "017",
+  "file": "vz-chibi-017-passport-ready.svg",
+  "label": "Passport ready",
+  "group": "Hijabi traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "018",
+  "file": "vz-chibi-018-visa-approved.svg",
+  "label": "Visa approved",
+  "group": "Hijabi traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "019",
+  "file": "vz-chibi-019-packing-her-suitcase.svg",
+  "label": "Packing her suitcase",
+  "group": "Hijabi traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "020",
+  "file": "vz-chibi-020-off-to-the-airport.svg",
+  "label": "Off to the airport",
+  "group": "Hijabi traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "021",
+  "file": "vz-chibi-021-boarding-pass-in-hand.svg",
+  "label": "Boarding pass in hand",
+  "group": "Hijabi traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "022",
+  "file": "vz-chibi-022-capturing-the-view.svg",
+  "label": "Capturing the view",
+  "group": "Hijabi traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "023",
+  "file": "vz-chibi-023-sightseeing-with-a-map.svg",
+  "label": "Sightseeing with a map",
+  "group": "Hijabi traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "024",
+  "file": "vz-chibi-024-shopping-spree.svg",
+  "label": "Shopping spree",
+  "group": "Hijabi traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "025",
+  "file": "vz-chibi-025-at-a-conference.svg",
+  "label": "At a conference",
+  "group": "Hijabi traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "026",
+  "file": "vz-chibi-026-karak-at-the-airport.svg",
+  "label": "Karak at the airport",
+  "group": "Hijabi traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "027",
+  "file": "vz-chibi-027-planning-the-itinerary.svg",
+  "label": "Planning the itinerary",
+  "group": "Hijabi traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "028",
+  "file": "vz-chibi-028-hotel-check-in.svg",
+  "label": "Hotel check-in",
+  "group": "Hijabi traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "029",
+  "file": "vz-chibi-029-booking-a-trip-on-his-laptop.svg",
+  "label": "Booking a trip on his laptop",
+  "group": "Emirati traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "030",
+  "file": "vz-chibi-030-checking-flights-on-his-phone.svg",
+  "label": "Checking flights on his phone",
+  "group": "Emirati traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "031",
+  "file": "vz-chibi-031-passport-in-hand.svg",
+  "label": "Passport in hand",
+  "group": "Emirati traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "032",
+  "file": "vz-chibi-032-visa-approved.svg",
+  "label": "Visa approved",
+  "group": "Emirati traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "033",
+  "file": "vz-chibi-033-boarding-pass-ready.svg",
+  "label": "Boarding pass ready",
+  "group": "Emirati traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "034",
+  "file": "vz-chibi-034-rolling-to-the-gate.svg",
+  "label": "Rolling to the gate",
+  "group": "Emirati traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "035",
+  "file": "vz-chibi-035-taking-a-photo.svg",
+  "label": "Taking a photo",
+  "group": "Emirati traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "036",
+  "file": "vz-chibi-036-desert-lookout.svg",
+  "label": "Desert lookout",
+  "group": "Emirati traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "037",
+  "file": "vz-chibi-037-selfie-with-a-view.svg",
+  "label": "Selfie with a view",
+  "group": "Emirati traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "038",
+  "file": "vz-chibi-038-gahwa-break.svg",
+  "label": "Gahwa break",
+  "group": "Emirati traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "039",
+  "file": "vz-chibi-039-at-an-event.svg",
+  "label": "At an event",
+  "group": "Emirati traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "040",
+  "file": "vz-chibi-040-exploring-with-a-map.svg",
+  "label": "Exploring with a map",
+  "group": "Emirati traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "041",
+  "file": "vz-chibi-041-hotel-check-in.svg",
+  "label": "Hotel check-in",
+  "group": "Emirati traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "042",
+  "file": "vz-chibi-042-dreaming-of-the-next-trip.svg",
+  "label": "Dreaming of the next trip",
+  "group": "Emirati traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "043",
+  "file": "vz-chibi-043-booking-a-business-trip.svg",
+  "label": "Booking a business trip",
+  "group": "Business traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "044",
+  "file": "vz-chibi-044-confirming-the-itinerary.svg",
+  "label": "Confirming the itinerary",
+  "group": "Business traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "045",
+  "file": "vz-chibi-045-boarding-pass-and-briefcase.svg",
+  "label": "Boarding pass and briefcase",
+  "group": "Business traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "046",
+  "file": "vz-chibi-046-passport-check.svg",
+  "label": "Passport check",
+  "group": "Business traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "047",
+  "file": "vz-chibi-047-coffee-and-carry-on.svg",
+  "label": "Coffee and carry-on",
+  "group": "Business traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "048",
+  "file": "vz-chibi-048-conference-day.svg",
+  "label": "Conference day",
+  "group": "Business traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "049",
+  "file": "vz-chibi-049-scheduling-meetings.svg",
+  "label": "Scheduling meetings",
+  "group": "Business traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "050",
+  "file": "vz-chibi-050-visa-paperwork-done.svg",
+  "label": "Visa paperwork done",
+  "group": "Business traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "051",
+  "file": "vz-chibi-051-napping-on-the-flight.svg",
+  "label": "Napping on the flight",
+  "group": "Business traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "052",
+  "file": "vz-chibi-052-rushing-to-the-gate.svg",
+  "label": "Rushing to the gate",
+  "group": "Business traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "053",
+  "file": "vz-chibi-053-hotel-check-in.svg",
+  "label": "Hotel check-in",
+  "group": "Business traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "054",
+  "file": "vz-chibi-054-arrived-and-ready.svg",
+  "label": "Arrived and ready",
+  "group": "Business traveller",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "055",
+  "file": "vz-chibi-055-emirati-family-boarding-their-flight.svg",
+  "label": "Emirati family boarding their flight",
+  "group": "Families",
+  "w": 610,
+  "h": 312
+ },
+ {
+  "n": "056",
+  "file": "vz-chibi-056-family-packing-day.svg",
+  "label": "Family packing day",
+  "group": "Families",
+  "w": 610,
+  "h": 312
+ },
+ {
+  "n": "057",
+  "file": "vz-chibi-057-family-day-at-the-theme-park.svg",
+  "label": "Family day at the theme park",
+  "group": "Families",
+  "w": 610,
+  "h": 312
+ },
+ {
+  "n": "058",
+  "file": "vz-chibi-058-family-sightseeing.svg",
+  "label": "Family sightseeing",
+  "group": "Families",
+  "w": 610,
+  "h": 312
+ },
+ {
+  "n": "059",
+  "file": "vz-chibi-059-family-beach-holiday.svg",
+  "label": "Family beach holiday",
+  "group": "Families",
+  "w": 610,
+  "h": 312
+ },
+ {
+  "n": "060",
+  "file": "vz-chibi-060-family-at-the-airport.svg",
+  "label": "Family at the airport",
+  "group": "Families",
+  "w": 610,
+  "h": 312
+ },
+ {
+  "n": "061",
+  "file": "vz-chibi-061-family-passports-ready.svg",
+  "label": "Family passports ready",
+  "group": "Families",
+  "w": 610,
+  "h": 312
+ },
+ {
+  "n": "062",
+  "file": "vz-chibi-062-three-generations-on-holiday.svg",
+  "label": "Three generations on holiday",
+  "group": "Families",
+  "w": 530,
+  "h": 312
+ },
+ {
+  "n": "063",
+  "file": "vz-chibi-063-family-selfie.svg",
+  "label": "Family selfie",
+  "group": "Families",
+  "w": 610,
+  "h": 312
+ },
+ {
+  "n": "064",
+  "file": "vz-chibi-064-planning-the-family-trip.svg",
+  "label": "Planning the family trip",
+  "group": "Families",
+  "w": 530,
+  "h": 312
+ },
+ {
+  "n": "065",
+  "file": "vz-chibi-065-couple-selfie.svg",
+  "label": "Couple selfie",
+  "group": "Couples",
+  "w": 430,
+  "h": 312
+ },
+ {
+  "n": "066",
+  "file": "vz-chibi-066-passports-at-the-ready.svg",
+  "label": "Passports at the ready",
+  "group": "Couples",
+  "w": 430,
+  "h": 312
+ },
+ {
+  "n": "067",
+  "file": "vz-chibi-067-emirati-couple-sightseeing.svg",
+  "label": "Emirati couple sightseeing",
+  "group": "Couples",
+  "w": 430,
+  "h": 312
+ },
+ {
+  "n": "068",
+  "file": "vz-chibi-068-business-trip-together.svg",
+  "label": "Business trip together",
+  "group": "Couples",
+  "w": 430,
+  "h": 312
+ },
+ {
+  "n": "069",
+  "file": "vz-chibi-069-booking-their-honeymoon.svg",
+  "label": "Booking their honeymoon",
+  "group": "Couples",
+  "w": 430,
+  "h": 312
+ },
+ {
+  "n": "070",
+  "file": "vz-chibi-070-beach-getaway.svg",
+  "label": "Beach getaway",
+  "group": "Couples",
+  "w": 430,
+  "h": 312
+ },
+ {
+  "n": "071",
+  "file": "vz-chibi-071-photo-walk.svg",
+  "label": "Photo walk",
+  "group": "Couples",
+  "w": 430,
+  "h": 312
+ },
+ {
+  "n": "072",
+  "file": "vz-chibi-072-concert-night.svg",
+  "label": "Concert night",
+  "group": "Couples",
+  "w": 430,
+  "h": 312
+ },
+ {
+  "n": "073",
+  "file": "vz-chibi-073-retired-and-travelling.svg",
+  "label": "Retired and travelling",
+  "group": "Couples",
+  "w": 430,
+  "h": 312
+ },
+ {
+  "n": "074",
+  "file": "vz-chibi-074-friends-shopping-abroad.svg",
+  "label": "Friends shopping abroad",
+  "group": "Couples",
+  "w": 430,
+  "h": 312
+ },
+ {
+  "n": "075",
+  "file": "vz-chibi-075-coffee-at-the-gate.svg",
+  "label": "Coffee at the gate",
+  "group": "Couples",
+  "w": 430,
+  "h": 312
+ },
+ {
+  "n": "076",
+  "file": "vz-chibi-076-visa-approved-for-two.svg",
+  "label": "Visa approved for two",
+  "group": "Couples",
+  "w": 430,
+  "h": 312
+ },
+ {
+  "n": "077",
+  "file": "vz-chibi-077-hiking-adventure.svg",
+  "label": "Hiking adventure",
+  "group": "Couples",
+  "w": 430,
+  "h": 312
+ },
+ {
+  "n": "078",
+  "file": "vz-chibi-078-honeymooners-waving-hello.svg",
+  "label": "Honeymooners waving hello",
+  "group": "Couples",
+  "w": 430,
+  "h": 312
+ },
+ {
+  "n": "079",
+  "file": "vz-chibi-079-passport-in-hand.svg",
+  "label": "Passport in hand",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "080",
+  "file": "vz-chibi-080-booking-a-trip-online.svg",
+  "label": "Booking a trip online",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "081",
+  "file": "vz-chibi-081-selfie-at-the-fair.svg",
+  "label": "Selfie at the fair",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "082",
+  "file": "vz-chibi-082-dancing-at-a-festival.svg",
+  "label": "Dancing at a festival",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "083",
+  "file": "vz-chibi-083-mountain-photographer.svg",
+  "label": "Mountain photographer",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "084",
+  "file": "vz-chibi-084-trail-day.svg",
+  "label": "Trail day",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "085",
+  "file": "vz-chibi-085-finding-the-way.svg",
+  "label": "Finding the way",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "086",
+  "file": "vz-chibi-086-booking-on-the-go.svg",
+  "label": "Booking on the go",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "087",
+  "file": "vz-chibi-087-visa-approved.svg",
+  "label": "Visa approved",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "088",
+  "file": "vz-chibi-088-off-on-an-adventure.svg",
+  "label": "Off on an adventure",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "089",
+  "file": "vz-chibi-089-sun-sand-and-sunglasses.svg",
+  "label": "Sun, sand and sunglasses",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "090",
+  "file": "vz-chibi-090-morning-coffee-in-a-new-city.svg",
+  "label": "Morning coffee in a new city",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "091",
+  "file": "vz-chibi-091-leading-the-tour.svg",
+  "label": "Leading the tour",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "092",
+  "file": "vz-chibi-092-retirement-trip.svg",
+  "label": "Retirement trip",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "093",
+  "file": "vz-chibi-093-napping-on-a-long-flight.svg",
+  "label": "Napping on a long flight",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "094",
+  "file": "vz-chibi-094-strolling-the-old-town.svg",
+  "label": "Strolling the old town",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "095",
+  "file": "vz-chibi-095-souvenir-shopping.svg",
+  "label": "Souvenir shopping",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "096",
+  "file": "vz-chibi-096-where-to-next.svg",
+  "label": "Where to next?",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "097",
+  "file": "vz-chibi-097-boarding-pass-in-hand.svg",
+  "label": "Boarding pass in hand",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "098",
+  "file": "vz-chibi-098-reading-the-guidebook.svg",
+  "label": "Reading the guidebook",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "099",
+  "file": "vz-chibi-099-first-flight.svg",
+  "label": "First flight",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ },
+ {
+  "n": "100",
+  "file": "vz-chibi-100-little-explorer.svg",
+  "label": "Little explorer",
+  "group": "World travellers",
+  "w": 280,
+  "h": 312
+ }
+]

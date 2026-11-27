@@ -1,0 +1,33 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# local data
+.data/
+.dev-mail/
+uploads/
+!apps/web/public/uploads/.gitkeep
+
+# env
+.env
+.env.*
+!.env.example
+
+# generated
+packages/db/src/generated/
+
+# test output
+test-results/
+playwright-report/
+
+# impeccable local
+.impeccable/config.local.json
+.impeccable/review/
+.impeccable/mocks/
+
+# personal Claude Code settings
+.claude/settings.local.json

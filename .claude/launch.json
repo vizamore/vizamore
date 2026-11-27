@@ -1,0 +1,66 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "db",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/dev-db.mjs"
+      ],
+      "port": 54329
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "npm.cmd",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "-w",
+        "@vizamore/web"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "team",
+      "runtimeExecutable": "npm.cmd",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "-w",
+        "@vizamore/team"
+      ],
+      "port": 3001
+    },
+    {
+      "name": "chibi-3d-renderer",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "brand-kit/illustrations/chibi-travelers-3d/src/serve.js",
+        "brand-kit/illustrations/chibi-travelers-3d"
+      ],
+      "port": 5179
+    },
+    {
+      "name": "logo-studio",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "brand-kit/illustrations/chibi-travelers-3d/src/serve.js",
+        "brand-kit/logo"
+      ],
+      "port": 5179
+    },
+    {
+      "name": "review-build",
+      "runtimeExecutable": "py",
+      "runtimeArgs": [
+        "-3",
+        "-m",
+        "http.server",
+        "4000",
+        "-d",
+        "apps/web/out"
+      ],
+      "port": 4000
+    }
+  ]
+}

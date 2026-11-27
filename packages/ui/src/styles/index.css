@@ -1,0 +1,145 @@
+/* Vizamore UI base. Imported by both apps after `@import "tailwindcss"`. */
+@import "./tokens.css";
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: var(--color-sky-300) transparent;
+    color-scheme: light;
+  }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+
+  body {
+    margin: 0;
+    background: var(--color-snow);
+    color: var(--color-deep);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  ::selection { background: var(--color-sky-200); color: var(--color-deep); }
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--color-sky-200); border-radius: 999px; border: 3px solid var(--color-snow); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-sky-300); }
+
+  h1, h2, h3, h4 { text-wrap: balance; letter-spacing: -0.015em; font-weight: 800; line-height: 1.12; margin: 0; }
+  p { text-wrap: pretty; margin: 0; }
+  a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  img, video, canvas, svg { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; }
+  input, textarea, select { font: inherit; color: inherit; caret-color: var(--color-sky-600); }
+  input::placeholder, textarea::placeholder { color: var(--color-ink-500); opacity: 1; }
+
+  :focus-visible { outline: 2px solid var(--color-sky-500); outline-offset: 3px; border-radius: 6px; }
+
+  [hidden] { display: none !important; }
+
+  /* tabular numbers wherever Signika carries data */
+  .font-data { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .container-vz {
+    width: 100%;
+    max-width: calc(var(--container) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* ------------------------------------------------------------ liquid glass */
+  .glass {
+    position: relative;
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+    box-shadow: var(--glass-shadow);
+    isolation: isolate;
+  }
+  /* specular rim: bright on the top-left, fading round to the bottom-right */
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.25) 38%, rgba(255, 255, 255, 0.08) 62%, rgba(255, 255, 255, 0.55));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .glass-strong { --glass-fill: var(--glass-fill-strong); }
+  .glass-dark {
+    --glass-fill: var(--glass-fill-dark);
+    --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset, 0 18px 44px -12px rgba(3, 12, 18, 0.45);
+    color: var(--color-snow);
+  }
+  .glass-dark::before {
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08) 40%, rgba(255, 255, 255, 0.02) 65%, rgba(255, 255, 255, 0.28));
+  }
+
+  /* Thin rounded scrollbar for scrolling areas inside rounded surfaces. */
+  .vz-scroll { scrollbar-width: thin; scrollbar-color: var(--color-sky-300) transparent; scrollbar-gutter: stable; }
+  .vz-scroll::-webkit-scrollbar { width: 10px; }
+  .vz-scroll::-webkit-scrollbar-track { background: transparent; margin-block: 18px; }
+  .vz-scroll::-webkit-scrollbar-thumb { background: var(--color-sky-200); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+  .vz-scroll::-webkit-scrollbar-thumb:hover { background: var(--color-sky-300); background-clip: padding-box; }
+
+  /* ------------------------------------------------------------ skeletons */
+  .skeleton {
+    background: linear-gradient(100deg, var(--color-ink-100) 30%, var(--color-sky-50) 50%, var(--color-ink-100) 70%);
+    background-size: 300% 100%;
+    animation: var(--animate-shimmer);
+    border-radius: var(--radius-md);
+  }
+
+  /* ------------------------------------------------------------ RAC overlays */
+  .vz-popover[data-entering] { animation: vz-pop-in 180ms var(--ease-out); }
+  .vz-popover[data-exiting] { animation: vz-pop-out 120ms ease-in forwards; }
+  .vz-modal-overlay[data-entering] { animation: vz-fade-in 220ms var(--ease-out); }
+  .vz-modal-overlay[data-exiting] { animation: vz-fade-out 160ms ease-in forwards; }
+  .vz-modal[data-entering] { animation: vz-rise-in 320ms var(--ease-out); }
+  .vz-modal[data-exiting] { animation: vz-rise-out 160ms ease-in forwards; }
+
+  /* ------------------------------------------------------------ split flap */
+  .flap-char {
+    display: inline-block;
+    min-width: 0.62em;
+    text-align: center;
+    transform-origin: 50% 50%;
+    backface-visibility: hidden;
+  }
+}
+
+@keyframes vz-pop-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+@keyframes vz-pop-out { to { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+@keyframes vz-fade-in { from { opacity: 0; } }
+@keyframes vz-fade-out { to { opacity: 0; } }
+@keyframes vz-rise-in { from { opacity: 0; transform: translateY(24px) scale(0.98); } }
+@keyframes vz-rise-out { to { opacity: 0; transform: translateY(12px); } }
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-strong { background: var(--glass-fill-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .glass-dark { background: var(--color-ink-800); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass-strong { background: var(--glass-fill-solid); }
+  .glass-dark { background: var(--color-ink-800); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

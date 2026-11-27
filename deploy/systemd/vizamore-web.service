@@ -1,0 +1,28 @@
+[Unit]
+Description=Vizamore web (Next.js, port 3000)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vizamore
+Group=vizamore
+WorkingDirectory=/opt/vizamore/current/apps/web
+EnvironmentFile=/etc/vizamore/vizamore.env
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=127.0.0.1
+ExecStart=/usr/bin/node /opt/vizamore/current/apps/web/.next/standalone/apps/web/server.js
+Restart=on-failure
+RestartSec=3
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/vizamore
+CapabilityBoundingSet=
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,1517 @@
+{
+ "characters": [
+  {
+   "n": "001",
+   "still": [
+    444,
+    632
+   ],
+   "frame": [
+    222,
+    316
+   ],
+   "frames": 16,
+   "kb": 117,
+   "label": "Booking a trip on her laptop",
+   "group": "Blonde traveller"
+  },
+  {
+   "n": "002",
+   "still": [
+    578,
+    678
+   ],
+   "frame": [
+    290,
+    340
+   ],
+   "frames": 16,
+   "kb": 126,
+   "label": "Booking flights on her phone",
+   "group": "Blonde traveller"
+  },
+  {
+   "n": "003",
+   "still": [
+    498,
+    664
+   ],
+   "frame": [
+    250,
+    332
+   ],
+   "frames": 16,
+   "kb": 118,
+   "label": "Packing her suitcase",
+   "group": "Blonde traveller"
+  },
+  {
+   "n": "004",
+   "still": [
+    702,
+    696
+   ],
+   "frame": [
+    352,
+    348
+   ],
+   "frames": 16,
+   "kb": 145,
+   "label": "Heading to the airport",
+   "group": "Blonde traveller"
+  },
+  {
+   "n": "005",
+   "still": [
+    480,
+    654
+   ],
+   "frame": [
+    240,
+    328
+   ],
+   "frames": 16,
+   "kb": 122,
+   "label": "Proud new passport",
+   "group": "Blonde traveller"
+  },
+  {
+   "n": "006",
+   "still": [
+    418,
+    624
+   ],
+   "frame": [
+    210,
+    312
+   ],
+   "frames": 16,
+   "kb": 107,
+   "label": "Visa approved",
+   "group": "Blonde traveller"
+  },
+  {
+   "n": "007",
+   "still": [
+    610,
+    682
+   ],
+   "frame": [
+    306,
+    342
+   ],
+   "frames": 16,
+   "kb": 149,
+   "label": "Boarding pass in hand",
+   "group": "Blonde traveller"
+  },
+  {
+   "n": "008",
+   "still": [
+    546,
+    930
+   ],
+   "frame": [
+    274,
+    466
+   ],
+   "frames": 16,
+   "kb": 116,
+   "label": "Snapping a photo",
+   "group": "Blonde traveller"
+  },
+  {
+   "n": "009",
+   "still": [
+    782,
+    610
+   ],
+   "frame": [
+    392,
+    306
+   ],
+   "frames": 16,
+   "kb": 132,
+   "label": "Selfie with a view",
+   "group": "Blonde traveller"
+  },
+  {
+   "n": "010",
+   "still": [
+    496,
+    664
+   ],
+   "frame": [
+    248,
+    332
+   ],
+   "frames": 16,
+   "kb": 117,
+   "label": "Exploring with a map",
+   "group": "Blonde traveller"
+  },
+  {
+   "n": "011",
+   "still": [
+    704,
+    808
+   ],
+   "frame": [
+    352,
+    404
+   ],
+   "frames": 16,
+   "kb": 145,
+   "label": "At a music festival",
+   "group": "Blonde traveller"
+  },
+  {
+   "n": "012",
+   "still": [
+    986,
+    796
+   ],
+   "frame": [
+    494,
+    398
+   ],
+   "frames": 16,
+   "kb": 158,
+   "label": "Beach day",
+   "group": "Blonde traveller"
+  },
+  {
+   "n": "013",
+   "still": [
+    454,
+    592
+   ],
+   "frame": [
+    228,
+    296
+   ],
+   "frames": 16,
+   "kb": 118,
+   "label": "Coffee before the flight",
+   "group": "Blonde traveller"
+  },
+  {
+   "n": "014",
+   "still": [
+    502,
+    642
+   ],
+   "frame": [
+    252,
+    322
+   ],
+   "frames": 16,
+   "kb": 133,
+   "label": "Waving hello on arrival",
+   "group": "Blonde traveller"
+  },
+  {
+   "n": "015",
+   "still": [
+    580,
+    682
+   ],
+   "frame": [
+    290,
+    342
+   ],
+   "frames": 16,
+   "kb": 108,
+   "label": "Planning a getaway on her laptop",
+   "group": "Hijabi traveller"
+  },
+  {
+   "n": "016",
+   "still": [
+    582,
+    706
+   ],
+   "frame": [
+    292,
+    354
+   ],
+   "frames": 16,
+   "kb": 103,
+   "label": "Booking flights on her phone",
+   "group": "Hijabi traveller"
+  },
+  {
+   "n": "017",
+   "still": [
+    484,
+    672
+   ],
+   "frame": [
+    242,
+    336
+   ],
+   "frames": 16,
+   "kb": 103,
+   "label": "Passport ready",
+   "group": "Hijabi traveller"
+  },
+  {
+   "n": "018",
+   "still": [
+    434,
+    646
+   ],
+   "frame": [
+    218,
+    324
+   ],
+   "frames": 16,
+   "kb": 91,
+   "label": "Visa approved",
+   "group": "Hijabi traveller"
+  },
+  {
+   "n": "019",
+   "still": [
+    518,
+    684
+   ],
+   "frame": [
+    260,
+    342
+   ],
+   "frames": 16,
+   "kb": 90,
+   "label": "Packing her suitcase",
+   "group": "Hijabi traveller"
+  },
+  {
+   "n": "020",
+   "still": [
+    736,
+    714
+   ],
+   "frame": [
+    368,
+    358
+   ],
+   "frames": 16,
+   "kb": 127,
+   "label": "Off to the airport",
+   "group": "Hijabi traveller"
+  },
+  {
+   "n": "021",
+   "still": [
+    522,
+    604
+   ],
+   "frame": [
+    262,
+    302
+   ],
+   "frames": 16,
+   "kb": 111,
+   "label": "Boarding pass in hand",
+   "group": "Hijabi traveller"
+  },
+  {
+   "n": "022",
+   "still": [
+    492,
+    622
+   ],
+   "frame": [
+    246,
+    312
+   ],
+   "frames": 16,
+   "kb": 96,
+   "label": "Capturing the view",
+   "group": "Hijabi traveller"
+  },
+  {
+   "n": "023",
+   "still": [
+    912,
+    748
+   ],
+   "frame": [
+    456,
+    374
+   ],
+   "frames": 16,
+   "kb": 113,
+   "label": "Sightseeing with a map",
+   "group": "Hijabi traveller"
+  },
+  {
+   "n": "024",
+   "still": [
+    436,
+    658
+   ],
+   "frame": [
+    218,
+    330
+   ],
+   "frames": 16,
+   "kb": 104,
+   "label": "Shopping spree",
+   "group": "Hijabi traveller"
+  },
+  {
+   "n": "025",
+   "still": [
+    448,
+    608
+   ],
+   "frame": [
+    224,
+    304
+   ],
+   "frames": 16,
+   "kb": 95,
+   "label": "At a conference",
+   "group": "Hijabi traveller"
+  },
+  {
+   "n": "026",
+   "still": [
+    472,
+    612
+   ],
+   "frame": [
+    236,
+    306
+   ],
+   "frames": 16,
+   "kb": 97,
+   "label": "Karak at the airport",
+   "group": "Hijabi traveller"
+  },
+  {
+   "n": "027",
+   "still": [
+    436,
+    658
+   ],
+   "frame": [
+    218,
+    330
+   ],
+   "frames": 16,
+   "kb": 87,
+   "label": "Planning the itinerary",
+   "group": "Hijabi traveller"
+  },
+  {
+   "n": "028",
+   "still": [
+    512,
+    606
+   ],
+   "frame": [
+    256,
+    304
+   ],
+   "frames": 16,
+   "kb": 106,
+   "label": "Hotel check-in",
+   "group": "Hijabi traveller"
+  },
+  {
+   "n": "029",
+   "still": [
+    458,
+    648
+   ],
+   "frame": [
+    230,
+    324
+   ],
+   "frames": 16,
+   "kb": 97,
+   "label": "Booking a trip on his laptop",
+   "group": "Emirati traveller"
+  },
+  {
+   "n": "030",
+   "still": [
+    584,
+    700
+   ],
+   "frame": [
+    292,
+    350
+   ],
+   "frames": 16,
+   "kb": 107,
+   "label": "Checking flights on his phone",
+   "group": "Emirati traveller"
+  },
+  {
+   "n": "031",
+   "still": [
+    496,
+    668
+   ],
+   "frame": [
+    248,
+    334
+   ],
+   "frames": 16,
+   "kb": 99,
+   "label": "Passport in hand",
+   "group": "Emirati traveller"
+  },
+  {
+   "n": "032",
+   "still": [
+    436,
+    642
+   ],
+   "frame": [
+    218,
+    322
+   ],
+   "frames": 16,
+   "kb": 89,
+   "label": "Visa approved",
+   "group": "Emirati traveller"
+  },
+  {
+   "n": "033",
+   "still": [
+    774,
+    706
+   ],
+   "frame": [
+    388,
+    354
+   ],
+   "frames": 16,
+   "kb": 133,
+   "label": "Boarding pass ready",
+   "group": "Emirati traveller"
+  },
+  {
+   "n": "034",
+   "still": [
+    490,
+    608
+   ],
+   "frame": [
+    246,
+    304
+   ],
+   "frames": 16,
+   "kb": 99,
+   "label": "Rolling to the gate",
+   "group": "Emirati traveller"
+  },
+  {
+   "n": "035",
+   "still": [
+    476,
+    920
+   ],
+   "frame": [
+    238,
+    460
+   ],
+   "frames": 16,
+   "kb": 90,
+   "label": "Taking a photo",
+   "group": "Emirati traveller"
+  },
+  {
+   "n": "036",
+   "still": [
+    1058,
+    810
+   ],
+   "frame": [
+    530,
+    406
+   ],
+   "frames": 16,
+   "kb": 98,
+   "label": "Desert lookout",
+   "group": "Emirati traveller"
+  },
+  {
+   "n": "037",
+   "still": [
+    484,
+    658
+   ],
+   "frame": [
+    242,
+    330
+   ],
+   "frames": 16,
+   "kb": 108,
+   "label": "Selfie with a view",
+   "group": "Emirati traveller"
+  },
+  {
+   "n": "038",
+   "still": [
+    454,
+    650
+   ],
+   "frame": [
+    228,
+    326
+   ],
+   "frames": 16,
+   "kb": 87,
+   "label": "Gahwa break",
+   "group": "Emirati traveller"
+  },
+  {
+   "n": "039",
+   "still": [
+    704,
+    808
+   ],
+   "frame": [
+    352,
+    404
+   ],
+   "frames": 16,
+   "kb": 121,
+   "label": "At an event",
+   "group": "Emirati traveller"
+  },
+  {
+   "n": "040",
+   "still": [
+    492,
+    664
+   ],
+   "frame": [
+    246,
+    332
+   ],
+   "frames": 16,
+   "kb": 89,
+   "label": "Exploring with a map",
+   "group": "Emirati traveller"
+  },
+  {
+   "n": "041",
+   "still": [
+    526,
+    604
+   ],
+   "frame": [
+    264,
+    302
+   ],
+   "frames": 16,
+   "kb": 109,
+   "label": "Hotel check-in",
+   "group": "Emirati traveller"
+  },
+  {
+   "n": "042",
+   "still": [
+    578,
+    680
+   ],
+   "frame": [
+    290,
+    340
+   ],
+   "frames": 16,
+   "kb": 98,
+   "label": "Dreaming of the next trip",
+   "group": "Emirati traveller"
+  },
+  {
+   "n": "043",
+   "still": [
+    442,
+    632
+   ],
+   "frame": [
+    222,
+    316
+   ],
+   "frames": 16,
+   "kb": 115,
+   "label": "Booking a business trip",
+   "group": "Business traveller"
+  },
+  {
+   "n": "044",
+   "still": [
+    434,
+    632
+   ],
+   "frame": [
+    218,
+    316
+   ],
+   "frames": 16,
+   "kb": 110,
+   "label": "Confirming the itinerary",
+   "group": "Business traveller"
+  },
+  {
+   "n": "045",
+   "still": [
+    758,
+    690
+   ],
+   "frame": [
+    380,
+    346
+   ],
+   "frames": 16,
+   "kb": 151,
+   "label": "Boarding pass and briefcase",
+   "group": "Business traveller"
+  },
+  {
+   "n": "046",
+   "still": [
+    494,
+    580
+   ],
+   "frame": [
+    248,
+    290
+   ],
+   "frames": 16,
+   "kb": 114,
+   "label": "Passport check",
+   "group": "Business traveller"
+  },
+  {
+   "n": "047",
+   "still": [
+    460,
+    594
+   ],
+   "frame": [
+    230,
+    298
+   ],
+   "frames": 16,
+   "kb": 118,
+   "label": "Coffee and carry-on",
+   "group": "Business traveller"
+  },
+  {
+   "n": "048",
+   "still": [
+    572,
+    578
+   ],
+   "frame": [
+    286,
+    290
+   ],
+   "frames": 16,
+   "kb": 122,
+   "label": "Conference day",
+   "group": "Business traveller"
+  },
+  {
+   "n": "049",
+   "still": [
+    416,
+    614
+   ],
+   "frame": [
+    208,
+    308
+   ],
+   "frames": 16,
+   "kb": 108,
+   "label": "Scheduling meetings",
+   "group": "Business traveller"
+  },
+  {
+   "n": "050",
+   "still": [
+    414,
+    624
+   ],
+   "frame": [
+    208,
+    312
+   ],
+   "frames": 16,
+   "kb": 105,
+   "label": "Visa paperwork done",
+   "group": "Business traveller"
+  },
+  {
+   "n": "051",
+   "still": [
+    468,
+    628
+   ],
+   "frame": [
+    234,
+    314
+   ],
+   "frames": 16,
+   "kb": 104,
+   "label": "Napping on the flight",
+   "group": "Business traveller"
+  },
+  {
+   "n": "052",
+   "still": [
+    408,
+    592
+   ],
+   "frame": [
+    204,
+    296
+   ],
+   "frames": 16,
+   "kb": 117,
+   "label": "Rushing to the gate",
+   "group": "Business traveller"
+  },
+  {
+   "n": "053",
+   "still": [
+    488,
+    580
+   ],
+   "frame": [
+    244,
+    290
+   ],
+   "frames": 16,
+   "kb": 123,
+   "label": "Hotel check-in",
+   "group": "Business traveller"
+  },
+  {
+   "n": "054",
+   "still": [
+    470,
+    624
+   ],
+   "frame": [
+    236,
+    312
+   ],
+   "frames": 16,
+   "kb": 128,
+   "label": "Arrived and ready",
+   "group": "Business traveller"
+  },
+  {
+   "n": "055",
+   "still": [
+    1040,
+    908
+   ],
+   "frame": [
+    520,
+    454
+   ],
+   "frames": 16,
+   "kb": 322,
+   "label": "Emirati family boarding their flight",
+   "group": "Families"
+  },
+  {
+   "n": "056",
+   "still": [
+    976,
+    970
+   ],
+   "frame": [
+    488,
+    486
+   ],
+   "frames": 16,
+   "kb": 346,
+   "label": "Family packing day",
+   "group": "Families"
+  },
+  {
+   "n": "057",
+   "still": [
+    1030,
+    930
+   ],
+   "frame": [
+    516,
+    466
+   ],
+   "frames": 16,
+   "kb": 489,
+   "label": "Family day at the theme park",
+   "group": "Families"
+  },
+  {
+   "n": "058",
+   "still": [
+    974,
+    978
+   ],
+   "frame": [
+    488,
+    490
+   ],
+   "frames": 16,
+   "kb": 355,
+   "label": "Family sightseeing",
+   "group": "Families"
+  },
+  {
+   "n": "059",
+   "still": [
+    1420,
+    1024
+   ],
+   "frame": [
+    710,
+    512
+   ],
+   "frames": 16,
+   "kb": 378,
+   "label": "Family beach holiday",
+   "group": "Families"
+  },
+  {
+   "n": "060",
+   "still": [
+    1036,
+    894
+   ],
+   "frame": [
+    518,
+    448
+   ],
+   "frames": 16,
+   "kb": 390,
+   "label": "Family at the airport",
+   "group": "Families"
+  },
+  {
+   "n": "061",
+   "still": [
+    992,
+    892
+   ],
+   "frame": [
+    496,
+    446
+   ],
+   "frames": 16,
+   "kb": 348,
+   "label": "Family passports ready",
+   "group": "Families"
+  },
+  {
+   "n": "062",
+   "still": [
+    888,
+    828
+   ],
+   "frame": [
+    444,
+    414
+   ],
+   "frames": 16,
+   "kb": 274,
+   "label": "Three generations on holiday",
+   "group": "Families"
+  },
+  {
+   "n": "063",
+   "still": [
+    1026,
+    902
+   ],
+   "frame": [
+    514,
+    452
+   ],
+   "frames": 16,
+   "kb": 372,
+   "label": "Family selfie",
+   "group": "Families"
+  },
+  {
+   "n": "064",
+   "still": [
+    890,
+    844
+   ],
+   "frame": [
+    446,
+    422
+   ],
+   "frames": 16,
+   "kb": 289,
+   "label": "Planning the family trip",
+   "group": "Families"
+  },
+  {
+   "n": "065",
+   "still": [
+    784,
+    750
+   ],
+   "frame": [
+    392,
+    376
+   ],
+   "frames": 16,
+   "kb": 339,
+   "label": "Couple selfie",
+   "group": "Couples"
+  },
+  {
+   "n": "066",
+   "still": [
+    742,
+    740
+   ],
+   "frame": [
+    372,
+    370
+   ],
+   "frames": 16,
+   "kb": 226,
+   "label": "Passports at the ready",
+   "group": "Couples"
+  },
+  {
+   "n": "067",
+   "still": [
+    760,
+    940
+   ],
+   "frame": [
+    380,
+    470
+   ],
+   "frames": 16,
+   "kb": 187,
+   "label": "Emirati couple sightseeing",
+   "group": "Couples"
+  },
+  {
+   "n": "068",
+   "still": [
+    752,
+    744
+   ],
+   "frame": [
+    376,
+    372
+   ],
+   "frames": 16,
+   "kb": 262,
+   "label": "Business trip together",
+   "group": "Couples"
+  },
+  {
+   "n": "069",
+   "still": [
+    700,
+    728
+   ],
+   "frame": [
+    350,
+    364
+   ],
+   "frames": 16,
+   "kb": 220,
+   "label": "Booking their honeymoon",
+   "group": "Couples"
+  },
+  {
+   "n": "070",
+   "still": [
+    1166,
+    1084
+   ],
+   "frame": [
+    584,
+    542
+   ],
+   "frames": 16,
+   "kb": 286,
+   "label": "Beach getaway",
+   "group": "Couples"
+  },
+  {
+   "n": "071",
+   "still": [
+    968,
+    778
+   ],
+   "frame": [
+    484,
+    390
+   ],
+   "frames": 16,
+   "kb": 203,
+   "label": "Photo walk",
+   "group": "Couples"
+  },
+  {
+   "n": "072",
+   "still": [
+    816,
+    814
+   ],
+   "frame": [
+    408,
+    408
+   ],
+   "frames": 16,
+   "kb": 265,
+   "label": "Concert night",
+   "group": "Couples"
+  },
+  {
+   "n": "073",
+   "still": [
+    684,
+    732
+   ],
+   "frame": [
+    342,
+    366
+   ],
+   "frames": 16,
+   "kb": 241,
+   "label": "Retired and travelling",
+   "group": "Couples"
+  },
+  {
+   "n": "074",
+   "still": [
+    722,
+    726
+   ],
+   "frame": [
+    362,
+    364
+   ],
+   "frames": 16,
+   "kb": 242,
+   "label": "Friends shopping abroad",
+   "group": "Couples"
+  },
+  {
+   "n": "075",
+   "still": [
+    666,
+    730
+   ],
+   "frame": [
+    334,
+    366
+   ],
+   "frames": 16,
+   "kb": 222,
+   "label": "Coffee at the gate",
+   "group": "Couples"
+  },
+  {
+   "n": "076",
+   "still": [
+    738,
+    748
+   ],
+   "frame": [
+    370,
+    374
+   ],
+   "frames": 16,
+   "kb": 181,
+   "label": "Visa approved for two",
+   "group": "Couples"
+  },
+  {
+   "n": "077",
+   "still": [
+    1038,
+    726
+   ],
+   "frame": [
+    520,
+    364
+   ],
+   "frames": 16,
+   "kb": 220,
+   "label": "Hiking adventure",
+   "group": "Couples"
+  },
+  {
+   "n": "078",
+   "still": [
+    668,
+    730
+   ],
+   "frame": [
+    334,
+    366
+   ],
+   "frames": 16,
+   "kb": 226,
+   "label": "Honeymooners waving hello",
+   "group": "Couples"
+  },
+  {
+   "n": "079",
+   "still": [
+    490,
+    708
+   ],
+   "frame": [
+    246,
+    354
+   ],
+   "frames": 16,
+   "kb": 139,
+   "label": "Passport in hand",
+   "group": "World travellers"
+  },
+  {
+   "n": "080",
+   "still": [
+    580,
+    716
+   ],
+   "frame": [
+    290,
+    358
+   ],
+   "frames": 16,
+   "kb": 121,
+   "label": "Booking a trip online",
+   "group": "World travellers"
+  },
+  {
+   "n": "081",
+   "still": [
+    542,
+    726
+   ],
+   "frame": [
+    272,
+    364
+   ],
+   "frames": 16,
+   "kb": 246,
+   "label": "Selfie at the fair",
+   "group": "World travellers"
+  },
+  {
+   "n": "082",
+   "still": [
+    704,
+    808
+   ],
+   "frame": [
+    352,
+    404
+   ],
+   "frames": 16,
+   "kb": 154,
+   "label": "Dancing at a festival",
+   "group": "World travellers"
+  },
+  {
+   "n": "083",
+   "still": [
+    908,
+    726
+   ],
+   "frame": [
+    454,
+    364
+   ],
+   "frames": 16,
+   "kb": 114,
+   "label": "Mountain photographer",
+   "group": "World travellers"
+  },
+  {
+   "n": "084",
+   "still": [
+    798,
+    726
+   ],
+   "frame": [
+    400,
+    364
+   ],
+   "frames": 16,
+   "kb": 116,
+   "label": "Trail day",
+   "group": "World travellers"
+  },
+  {
+   "n": "085",
+   "still": [
+    492,
+    648
+   ],
+   "frame": [
+    246,
+    324
+   ],
+   "frames": 16,
+   "kb": 110,
+   "label": "Finding the way",
+   "group": "World travellers"
+  },
+  {
+   "n": "086",
+   "still": [
+    582,
+    684
+   ],
+   "frame": [
+    292,
+    342
+   ],
+   "frames": 16,
+   "kb": 124,
+   "label": "Booking on the go",
+   "group": "World travellers"
+  },
+  {
+   "n": "087",
+   "still": [
+    414,
+    626
+   ],
+   "frame": [
+    208,
+    314
+   ],
+   "frames": 16,
+   "kb": 108,
+   "label": "Visa approved",
+   "group": "World travellers"
+  },
+  {
+   "n": "088",
+   "still": [
+    466,
+    588
+   ],
+   "frame": [
+    234,
+    294
+   ],
+   "frames": 16,
+   "kb": 119,
+   "label": "Off on an adventure",
+   "group": "World travellers"
+  },
+  {
+   "n": "089",
+   "still": [
+    912,
+    974
+   ],
+   "frame": [
+    456,
+    488
+   ],
+   "frames": 16,
+   "kb": 169,
+   "label": "Sun, sand and sunglasses",
+   "group": "World travellers"
+  },
+  {
+   "n": "090",
+   "still": [
+    444,
+    638
+   ],
+   "frame": [
+    222,
+    320
+   ],
+   "frames": 16,
+   "kb": 118,
+   "label": "Morning coffee in a new city",
+   "group": "World travellers"
+  },
+  {
+   "n": "091",
+   "still": [
+    672,
+    588
+   ],
+   "frame": [
+    336,
+    294
+   ],
+   "frames": 16,
+   "kb": 136,
+   "label": "Leading the tour",
+   "group": "World travellers"
+  },
+  {
+   "n": "092",
+   "still": [
+    470,
+    594
+   ],
+   "frame": [
+    236,
+    298
+   ],
+   "frames": 16,
+   "kb": 112,
+   "label": "Retirement trip",
+   "group": "World travellers"
+  },
+  {
+   "n": "093",
+   "still": [
+    470,
+    630
+   ],
+   "frame": [
+    236,
+    316
+   ],
+   "frames": 16,
+   "kb": 96,
+   "label": "Napping on a long flight",
+   "group": "World travellers"
+  },
+  {
+   "n": "094",
+   "still": [
+    656,
+    764
+   ],
+   "frame": [
+    328,
+    382
+   ],
+   "frames": 16,
+   "kb": 153,
+   "label": "Strolling the old town",
+   "group": "World travellers"
+  },
+  {
+   "n": "095",
+   "still": [
+    408,
+    638
+   ],
+   "frame": [
+    204,
+    320
+   ],
+   "frames": 16,
+   "kb": 106,
+   "label": "Souvenir shopping",
+   "group": "World travellers"
+  },
+  {
+   "n": "096",
+   "still": [
+    574,
+    662
+   ],
+   "frame": [
+    288,
+    332
+   ],
+   "frames": 16,
+   "kb": 115,
+   "label": "Where to next?",
+   "group": "World travellers"
+  },
+  {
+   "n": "097",
+   "still": [
+    774,
+    698
+   ],
+   "frame": [
+    388,
+    350
+   ],
+   "frames": 16,
+   "kb": 157,
+   "label": "Boarding pass in hand",
+   "group": "World travellers"
+  },
+  {
+   "n": "098",
+   "still": [
+    420,
+    614
+   ],
+   "frame": [
+    210,
+    308
+   ],
+   "frames": 16,
+   "kb": 102,
+   "label": "Reading the guidebook",
+   "group": "World travellers"
+  },
+  {
+   "n": "099",
+   "still": [
+    642,
+    630
+   ],
+   "frame": [
+    322,
+    316
+   ],
+   "frames": 16,
+   "kb": 145,
+   "label": "First flight",
+   "group": "World travellers"
+  },
+  {
+   "n": "100",
+   "still": [
+    516,
+    704
+   ],
+   "frame": [
+    258,
+    352
+   ],
+   "frames": 16,
+   "kb": 119,
+   "label": "Little explorer",
+   "group": "World travellers"
+  }
+ ],
+ "hero": {
+  "n": "hero-scene",
+  "still": [
+   2018,
+   1508
+  ],
+  "frame": [
+   1010,
+   754
+  ],
+  "frames": 16,
+  "kb": 550
+ }
+}

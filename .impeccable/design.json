@@ -1,0 +1,748 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T15:48:14.802Z",
+  "title": "Design System: Vizamore",
+  "extensions": {
+    "colorMeta": {
+      "sky-brand": {
+        "role": "primary",
+        "displayName": "Brand Sky",
+        "tonalRamp": [
+          "#093f56",
+          "#085472",
+          "#07698e",
+          "#067eaa",
+          "#0593c6",
+          "#44aed4",
+          "#82c9e3",
+          "#daeff6"
+        ]
+      },
+      "sky-action": {
+        "role": "primary",
+        "displayName": "Action Sky",
+        "tonalRamp": [
+          "#093f56",
+          "#085472",
+          "#07698e",
+          "#067eaa",
+          "#0593c6",
+          "#44aed4",
+          "#82c9e3",
+          "#daeff6"
+        ]
+      },
+      "sky-ink": {
+        "role": "primary",
+        "displayName": "Ink Sky",
+        "tonalRamp": [
+          "#093f56",
+          "#085472",
+          "#07698e",
+          "#067eaa",
+          "#0593c6",
+          "#44aed4",
+          "#82c9e3",
+          "#daeff6"
+        ]
+      },
+      "sky-deep": {
+        "role": "primary",
+        "displayName": "Deep Sky",
+        "tonalRamp": [
+          "#093f56",
+          "#085472",
+          "#07698e",
+          "#067eaa",
+          "#0593c6",
+          "#44aed4",
+          "#82c9e3",
+          "#daeff6"
+        ]
+      },
+      "sky-haze": {
+        "role": "primary",
+        "displayName": "Sky Haze",
+        "tonalRamp": [
+          "#093f56",
+          "#085472",
+          "#07698e",
+          "#067eaa",
+          "#0593c6",
+          "#44aed4",
+          "#82c9e3",
+          "#daeff6"
+        ]
+      },
+      "sky-mist": {
+        "role": "primary",
+        "displayName": "Sky Mist",
+        "tonalRamp": [
+          "#093f56",
+          "#085472",
+          "#07698e",
+          "#067eaa",
+          "#0593c6",
+          "#44aed4",
+          "#82c9e3",
+          "#daeff6"
+        ]
+      },
+      "sky-wash": {
+        "role": "primary",
+        "displayName": "Sky Wash",
+        "tonalRamp": [
+          "#093f56",
+          "#085472",
+          "#07698e",
+          "#067eaa",
+          "#0593c6",
+          "#44aed4",
+          "#82c9e3",
+          "#daeff6"
+        ]
+      },
+      "sky-tint": {
+        "role": "primary",
+        "displayName": "Sky Tint",
+        "tonalRamp": [
+          "#093f56",
+          "#085472",
+          "#07698e",
+          "#067eaa",
+          "#0593c6",
+          "#44aed4",
+          "#82c9e3",
+          "#daeff6"
+        ]
+      },
+      "coral": {
+        "role": "secondary",
+        "displayName": "Coral",
+        "tonalRamp": [
+          "#882315",
+          "#a53322",
+          "#c34230",
+          "#e0523d",
+          "#fd614b",
+          "#fe8978",
+          "#feb0a5",
+          "#ffe7e4"
+        ]
+      },
+      "coral-lit": {
+        "role": "secondary",
+        "displayName": "Lit Coral",
+        "tonalRamp": [
+          "#882315",
+          "#a53322",
+          "#c34230",
+          "#e0523d",
+          "#fd614b",
+          "#fe8978",
+          "#feb0a5",
+          "#ffe7e4"
+        ]
+      },
+      "coral-soft": {
+        "role": "secondary",
+        "displayName": "Coral Soft",
+        "tonalRamp": [
+          "#882315",
+          "#a53322",
+          "#c34230",
+          "#e0523d",
+          "#fd614b",
+          "#fe8978",
+          "#feb0a5",
+          "#ffe7e4"
+        ]
+      },
+      "snow": {
+        "role": "neutral",
+        "displayName": "Snowy White",
+        "tonalRamp": [
+          "#0a1e2b",
+          "#1f2e39",
+          "#36454f",
+          "#4e5f6c",
+          "#5f717e",
+          "#9aaab6",
+          "#c9d4dc",
+          "#eff5f8"
+        ]
+      },
+      "deep-sea": {
+        "role": "neutral",
+        "displayName": "Deep Sea",
+        "tonalRamp": [
+          "#0a1e2b",
+          "#1f2e39",
+          "#36454f",
+          "#4e5f6c",
+          "#5f717e",
+          "#9aaab6",
+          "#c9d4dc",
+          "#eff5f8"
+        ]
+      },
+      "ink-800": {
+        "role": "neutral",
+        "displayName": "Ink 800",
+        "tonalRamp": [
+          "#0a1e2b",
+          "#1f2e39",
+          "#36454f",
+          "#4e5f6c",
+          "#5f717e",
+          "#9aaab6",
+          "#c9d4dc",
+          "#eff5f8"
+        ]
+      },
+      "ink-700": {
+        "role": "neutral",
+        "displayName": "Ink 700",
+        "tonalRamp": [
+          "#0a1e2b",
+          "#1f2e39",
+          "#36454f",
+          "#4e5f6c",
+          "#5f717e",
+          "#9aaab6",
+          "#c9d4dc",
+          "#eff5f8"
+        ]
+      },
+      "ink-600": {
+        "role": "neutral",
+        "displayName": "Ink 600",
+        "tonalRamp": [
+          "#0a1e2b",
+          "#1f2e39",
+          "#36454f",
+          "#4e5f6c",
+          "#5f717e",
+          "#9aaab6",
+          "#c9d4dc",
+          "#eff5f8"
+        ]
+      },
+      "ink-500": {
+        "role": "neutral",
+        "displayName": "Ink 500",
+        "tonalRamp": [
+          "#0a1e2b",
+          "#1f2e39",
+          "#36454f",
+          "#4e5f6c",
+          "#5f717e",
+          "#9aaab6",
+          "#c9d4dc",
+          "#eff5f8"
+        ]
+      },
+      "ink-400": {
+        "role": "neutral",
+        "displayName": "Ink 400",
+        "tonalRamp": [
+          "#0a1e2b",
+          "#1f2e39",
+          "#36454f",
+          "#4e5f6c",
+          "#5f717e",
+          "#9aaab6",
+          "#c9d4dc",
+          "#eff5f8"
+        ]
+      },
+      "ink-300": {
+        "role": "neutral",
+        "displayName": "Ink 300",
+        "tonalRamp": [
+          "#0a1e2b",
+          "#1f2e39",
+          "#36454f",
+          "#4e5f6c",
+          "#5f717e",
+          "#9aaab6",
+          "#c9d4dc",
+          "#eff5f8"
+        ]
+      },
+      "ink-200": {
+        "role": "neutral",
+        "displayName": "Ink 200",
+        "tonalRamp": [
+          "#0a1e2b",
+          "#1f2e39",
+          "#36454f",
+          "#4e5f6c",
+          "#5f717e",
+          "#9aaab6",
+          "#c9d4dc",
+          "#eff5f8"
+        ]
+      },
+      "ink-100": {
+        "role": "neutral",
+        "displayName": "Ink 100",
+        "tonalRamp": [
+          "#0a1e2b",
+          "#1f2e39",
+          "#36454f",
+          "#4e5f6c",
+          "#5f717e",
+          "#9aaab6",
+          "#c9d4dc",
+          "#eff5f8"
+        ]
+      },
+      "ink-50": {
+        "role": "neutral",
+        "displayName": "Ink 50",
+        "tonalRamp": [
+          "#0a1e2b",
+          "#1f2e39",
+          "#36454f",
+          "#4e5f6c",
+          "#5f717e",
+          "#9aaab6",
+          "#c9d4dc",
+          "#eff5f8"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Success",
+        "tonalRamp": [
+          "#0f3d27",
+          "#175c3b",
+          "#1f7a4f",
+          "#2f9a68",
+          "#5fb88c",
+          "#94d2b3",
+          "#c4e6d5",
+          "#e8f5ee"
+        ]
+      },
+      "success-bg": {
+        "role": "status",
+        "displayName": "Success Tint",
+        "tonalRamp": [
+          "#0f3d27",
+          "#175c3b",
+          "#1f7a4f",
+          "#2f9a68",
+          "#5fb88c",
+          "#94d2b3",
+          "#c4e6d5",
+          "#e8f5ee"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Warning",
+        "tonalRamp": [
+          "#4d2e00",
+          "#734400",
+          "#9a5b00",
+          "#c27a12",
+          "#dc9c3f",
+          "#ebbd78",
+          "#f6dcb0",
+          "#fff4e0"
+        ]
+      },
+      "warning-bg": {
+        "role": "status",
+        "displayName": "Warning Tint",
+        "tonalRamp": [
+          "#4d2e00",
+          "#734400",
+          "#9a5b00",
+          "#c27a12",
+          "#dc9c3f",
+          "#ebbd78",
+          "#f6dcb0",
+          "#fff4e0"
+        ]
+      },
+      "error": {
+        "role": "status",
+        "displayName": "Error",
+        "tonalRamp": [
+          "#5a130f",
+          "#861c16",
+          "#b3261e",
+          "#d0463d",
+          "#e0726b",
+          "#ec9f9a",
+          "#f6cbc8",
+          "#fdecea"
+        ]
+      },
+      "error-bg": {
+        "role": "status",
+        "displayName": "Error Tint",
+        "tonalRamp": [
+          "#5a130f",
+          "#861c16",
+          "#b3261e",
+          "#d0463d",
+          "#e0726b",
+          "#ec9f9a",
+          "#f6cbc8",
+          "#fdecea"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page heroes, Nunito 800."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and sub-section headings."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "One paragraph under a heading, ink-600, 60ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "UI text at 16px minimum; prose 17px at 1.75 on a 68ch measure."
+      },
+      "script": {
+        "displayName": "Charm Word",
+        "purpose": "One word per view inside a Nunito heading, 24px or larger, Action Sky."
+      },
+      "label": {
+        "displayName": "Board Label",
+        "purpose": "Signika data: refs, dates, prices, counts, statuses, tags, with tabular figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "rest",
+        "value": "0 1px 2px rgba(10, 30, 43, 0.06), 0 1px 3px rgba(10, 30, 43, 0.08)",
+        "purpose": "Opaque cards and inputs at rest."
+      },
+      {
+        "name": "lift",
+        "value": "0 4px 12px rgba(10, 30, 43, 0.08), 0 2px 4px rgba(10, 30, 43, 0.05)",
+        "purpose": "Hovered cards, popovers."
+      },
+      {
+        "name": "float",
+        "value": "0 16px 40px rgba(10, 30, 43, 0.12), 0 4px 10px rgba(10, 30, 43, 0.06)",
+        "purpose": "Sheets and floating panels."
+      },
+      {
+        "name": "frame",
+        "value": "0 30px 80px rgba(10, 30, 43, 0.18), 0 8px 24px rgba(10, 30, 43, 0.08)",
+        "purpose": "Hero frame and modals."
+      },
+      {
+        "name": "brand",
+        "value": "0 10px 30px rgba(5, 147, 198, 0.25)",
+        "purpose": "Sky-filled feature elements."
+      },
+      {
+        "name": "coral-glow",
+        "value": "0 10px 24px -8px rgba(253, 97, 75, 0.55)",
+        "purpose": "The one coral CTA."
+      },
+      {
+        "name": "glass",
+        "value": "0 1px 0 rgba(255, 255, 255, 0.75) inset, 0 -1px 0 rgba(10, 30, 43, 0.04) inset, 0 18px 44px -12px rgba(10, 30, 43, 0.22), 0 4px 12px rgba(10, 30, 43, 0.06)",
+        "purpose": "Every light glass panel."
+      },
+      {
+        "name": "glass-dark",
+        "value": "0 1px 0 rgba(255, 255, 255, 0.22) inset, 0 18px 44px -12px rgba(3, 12, 18, 0.45)",
+        "purpose": "Dark visa plates."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 3px #fefdfe, 0 0 0 5px #0593c6",
+        "purpose": "Keyboard focus on controls."
+      }
+    ],
+    "glass": [
+      {
+        "name": "glass-fill",
+        "value": "rgba(254, 253, 254, 0.68)",
+        "purpose": "Default glass; 0.78 below 768px and on coarse pointers."
+      },
+      {
+        "name": "glass-fill-strong",
+        "value": "rgba(254, 253, 254, 0.84)",
+        "purpose": "Glass carrying denser text."
+      },
+      {
+        "name": "glass-fill-dark",
+        "value": "rgba(10, 30, 43, 0.42)",
+        "purpose": "Dark visa plates with snow text."
+      },
+      {
+        "name": "glass-backdrop",
+        "value": "blur(22px) saturate(170%)",
+        "purpose": "Blur drops to 12px below 768px and on coarse pointers."
+      },
+      {
+        "name": "glass-rim",
+        "value": "linear-gradient(150deg, rgba(255,255,255,.95), rgba(255,255,255,.25) 38%, rgba(255,255,255,.08) 62%, rgba(255,255,255,.55))",
+        "purpose": "1px specular rim on light glass."
+      },
+      {
+        "name": "reduced-transparency",
+        "value": "#f7fafc light glass, #1f2e39 dark glass",
+        "purpose": "Opaque fallbacks under prefers-reduced-transparency or without backdrop-filter."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Arrivals, buttons, popovers, modals."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Loops such as the skeleton shimmer (1.6s)."
+      },
+      {
+        "name": "heading-reveal",
+        "value": "1.05s expo.out, 0.09s line stagger, lines rise 110% out of a mask",
+        "purpose": "SplitText heading reveal; split once after fonts load, then reverted."
+      },
+      {
+        "name": "block-reveal",
+        "value": "0.9s expo.out rise 28px + fade; clip 1.2s expo.inOut, rounded 20px",
+        "purpose": "Section blocks entering on scroll."
+      },
+      {
+        "name": "split-flap",
+        "value": "0.9s power1.out",
+        "purpose": "Status label flip when a status changes."
+      },
+      {
+        "name": "button",
+        "value": "200ms ease-out; active scale 0.98",
+        "purpose": "Button state changes."
+      },
+      {
+        "name": "popover",
+        "value": "180ms in, 120ms out",
+        "purpose": "Popovers and menus."
+      },
+      {
+        "name": "modal",
+        "value": "320ms in, 160ms out",
+        "purpose": "Modals and sheets."
+      },
+      {
+        "name": "lenis",
+        "value": "fine pointers only",
+        "purpose": "Smooth scrolling; off on touch and under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "26rem"
+      },
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      },
+      {
+        "name": "xl",
+        "value": "80rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Coral CTA",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "The one coral action per screen, Deep Sea label, warm glow.",
+      "html": "<button class=\"ds-btn-accent\">Send enquiry <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-accent{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;font-family:var(--font-sans, Nunito, 'Segoe UI', system-ui, sans-serif);font-weight:700;font-size:16px;border:0;cursor:pointer;transition:background-color .2s cubic-bezier(.22,1,.36,1),transform .2s cubic-bezier(.22,1,.36,1);background:#fd614b;color:#0a1e2b;box-shadow:0 10px 24px -8px rgba(253,97,75,.55);}.ds-btn-accent:hover{background:#fe8978;}.ds-btn-accent:focus-visible{box-shadow:0 0 0 3px #fefdfe,0 0 0 5px #0593c6;outline:none;}.ds-btn-accent:active{transform:scale(.98);}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Default action wherever coral is not.",
+      "html": "<button class=\"ds-btn-primary\">All leads <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;font-family:var(--font-sans, Nunito, 'Segoe UI', system-ui, sans-serif);font-weight:700;font-size:16px;border:0;cursor:pointer;transition:background-color .2s cubic-bezier(.22,1,.36,1),transform .2s cubic-bezier(.22,1,.36,1);background:#067eaa;color:#fefdfe;}.ds-btn-primary:hover{background:#07698e;}.ds-btn-primary:focus-visible{box-shadow:0 0 0 3px #fefdfe,0 0 0 5px #0593c6;outline:none;}.ds-btn-primary:active{transform:scale(.98);}"
+    },
+    {
+      "name": "Dark Button",
+      "kind": "button",
+      "refersTo": "button-dark",
+      "description": "The nav's Talk to us and segmented selections.",
+      "html": "<button class=\"ds-btn-dark\">Talk to us</button>",
+      "css": ".ds-btn-dark{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;font-family:var(--font-sans, Nunito, 'Segoe UI', system-ui, sans-serif);font-weight:700;font-size:16px;border:0;cursor:pointer;transition:background-color .2s cubic-bezier(.22,1,.36,1),transform .2s cubic-bezier(.22,1,.36,1);background:#0a1e2b;color:#fefdfe;}.ds-btn-dark:hover{background:#1f2e39;}.ds-btn-dark:focus-visible{box-shadow:0 0 0 3px #fefdfe,0 0 0 5px #0593c6;outline:none;}.ds-btn-dark:active{transform:scale(.98);}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined sky action.",
+      "html": "<button class=\"ds-btn-secondary\">Back to home</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;font-family:var(--font-sans, Nunito, 'Segoe UI', system-ui, sans-serif);font-weight:700;font-size:16px;border:0;cursor:pointer;transition:background-color .2s cubic-bezier(.22,1,.36,1),transform .2s cubic-bezier(.22,1,.36,1);background:transparent;color:#07698e;border:2px solid #067eaa;}.ds-btn-secondary:hover{background:#eef7fb;}.ds-btn-secondary:focus-visible{box-shadow:0 0 0 3px #fefdfe,0 0 0 5px #0593c6;outline:none;}.ds-btn-secondary:active{transform:scale(.98);}"
+    },
+    {
+      "name": "Glass Chip",
+      "kind": "chip",
+      "refersTo": "glass",
+      "description": "Frosted control surface with Deep Sea shadow; used on nav, controls, sheets and the enquiry bar.",
+      "html": "<div class=\"ds-glass-wrap\"><span class=\"ds-glass\"><i></i>Visa paperwork</span></div>",
+      "css": ".ds-glass-wrap{padding:32px;border-radius:20px;background:radial-gradient(50% 70% at 22% 35%,rgba(130,201,227,.75),rgba(130,201,227,0) 70%),radial-gradient(55% 75% at 70% 62%,rgba(68,174,212,.4),rgba(68,174,212,0) 72%),#eef7fb;}.ds-glass{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:999px;background:rgba(254,253,254,.68);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:0 1px 0 rgba(255,255,255,.75) inset,0 -1px 0 rgba(10,30,43,.04) inset,0 18px 44px -12px rgba(10,30,43,.22),0 4px 12px rgba(10,30,43,.06);font-family:var(--font-sans, Nunito, 'Segoe UI', system-ui, sans-serif);font-weight:700;font-size:15px;color:#0a1e2b;}.ds-glass i{width:9px;height:9px;background:#0593c6;transform:rotate(45deg);border-radius:1px;}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Boxed field, 6px corners, Brand Sky focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Full name</span><input class=\"ds-input\" placeholder=\"Your name\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;max-width:320px;}.ds-label{font-family:var(--font-sans, Nunito, 'Segoe UI', system-ui, sans-serif);font-size:14px;font-weight:600;color:#0a1e2b;}.ds-input{height:48px;padding:0 16px;border:1px solid #9aaab6;border-radius:6px;background:#fff;color:#0a1e2b;font-family:var(--font-sans, Nunito, 'Segoe UI', system-ui, sans-serif);font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s;}.ds-input::placeholder{color:#5f717e;}.ds-input:hover{border-color:#5f717e;}.ds-input:focus{border-color:#0593c6;box-shadow:0 0 0 2px #0593c6;}"
+    },
+    {
+      "name": "Board Status",
+      "kind": "chip",
+      "refersTo": "board-status",
+      "description": "Departures-board status cell in Signika; flips through glyphs on change.",
+      "html": "<span class=\"ds-board ds-board-info\"><i></i>New</span> <span class=\"ds-board ds-board-progress\"><i></i>In progress</span> <span class=\"ds-board ds-board-success\"><i></i>Completed</span>",
+      "css": ".ds-board{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:6px;font-family:var(--font-data, Signika, Nunito, 'Segoe UI', system-ui, sans-serif);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-variant-numeric:tabular-nums;white-space:nowrap;}.ds-board i{width:6px;height:6px;border-radius:50%;background:currentColor;}.ds-board-info{background:#daeff6;color:#085472;}.ds-board-progress{background:#067eaa;color:#fefdfe;}.ds-board-success{background:#e8f5ee;color:#1f7a4f;}"
+    },
+    {
+      "name": "Portal Sidebar",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Glass sidebar; the active item is a Deep Sea pill.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item is-active\" href=\"#\">Overview</a><a class=\"ds-nav-item\" href=\"#\">Leads</a><a class=\"ds-nav-item\" href=\"#\">Customers</a></nav>",
+      "css": ".ds-nav{display:flex;flex-direction:column;gap:4px;width:240px;padding:12px;border-radius:20px;background:rgba(254,253,254,.84);box-shadow:0 1px 0 rgba(255,255,255,.75) inset,0 18px 44px -12px rgba(10,30,43,.22),0 4px 12px rgba(10,30,43,.06);}.ds-nav-item{display:flex;align-items:center;height:44px;padding:0 14px;border-radius:12px;font-family:var(--font-sans, Nunito, 'Segoe UI', system-ui, sans-serif);font-weight:600;font-size:16px;color:#0a1e2b;text-decoration:none;transition:background-color .15s;}.ds-nav-item:hover{background:#eef7fb;}.ds-nav-item:focus-visible{box-shadow:0 0 0 3px #fefdfe,0 0 0 5px #0593c6;outline:none;}.ds-nav-item.is-active{background:#0a1e2b;color:#fefdfe;font-weight:700;}"
+    },
+    {
+      "name": "Display with Charm Word",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Nunito 800 heading carrying the view's one Charm word.",
+      "html": "<h1 class=\"ds-display\">Holidays, Visas and <span class=\"ds-charm\">more</span></h1>",
+      "css": ".ds-display{margin:0;font-family:var(--font-sans, Nunito, 'Segoe UI', system-ui, sans-serif);font-weight:800;font-size:56px;line-height:1.02;letter-spacing:-.025em;color:#0a1e2b;}.ds-charm{font-family:var(--font-script, Charm, 'Segoe Script', cursive);font-weight:700;font-size:1.16em;line-height:.9;letter-spacing:0;color:#067eaa;}"
+    },
+    {
+      "name": "Hero Frame",
+      "kind": "custom",
+      "refersTo": "hero-frame",
+      "description": "Inset white rounded frame over full-bleed photography; the photo carries on outside it.",
+      "html": "<div class=\"ds-frame\"><div class=\"ds-frame-border\"></div></div>",
+      "css": ".ds-frame{position:relative;height:220px;border-radius:0;background:linear-gradient(160deg,#82c9e3,#0593c6);}.ds-frame-border{position:absolute;inset:12px 16px 40px;border:6px solid rgba(254,253,254,.95);border-radius:40px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Concourse Glass Wall",
+    "overview": "Vizamore is an airport terminal seen through its curtain wall. The public site sits on sky (a Sky Tint ground with slow sky-family light), the photography is framed by a white rounded border like a window in that wall, and the things you act on are frosted panels and white cards floating in front. Coral is the colour of the suitcase: the enquiry buttons and small accents (icon chips, dots, the Charm word in a heading) carry it. Everything else is cool and legible.\n\nThe same world runs at two volumes. The public site (a Persuade surface) is lit and visa-first: the hero photo runs edge to edge under an inset white frame whose top edge holds the navigation, every collection is a grid you read by scrolling down (never sideways), a dotted flight path is the continuous thread, and headings rise line by line. The staff portal (an Operate surface) is the operations desk behind the same wall: glass only on the sidebar, top bar, sheets and dialogs, content on opaque white cards, and the faint blob field visible only around the navigation. The webmail skin carries the palette and Nunito into Roundcube and stops there.\n\nData is set like a departures board. References, dates, prices, counts and statuses are Signika with tabular figures; status chips are departures-board cells that flip through glyphs (split-flap) when a status changes. Customers and staff read the same status vocabulary.",
+    "keyCharacteristics": [
+      "Snowy White ground, Deep Sea text, sky-family light; Tailwind's default palette is cleared so only brand colours exist.",
+      "Liquid glass on the navigation, controls, sheets and the enquiry bar, never on plain reading content.",
+      "A white rounded frame over full-bleed photography in the hero; no fluted or refracting glass anywhere.",
+      "Nunito everywhere at 800 for headings, one Charm word per heading, Signika only for data. Filled icons (Phosphor fill; bold for small glyphs).",
+      "Pills for actions and chips; a 12 / 20 / 32 radius ladder for cards, sheets and frames.",
+      "Shadows always tinted with Deep Sea, never black."
+    ],
+    "rules": [
+      {
+        "name": "The Suitcase Rule",
+        "body": "Coral marks the way to enquire: filled coral buttons are for enquiry actions only, always with Deep Sea text. Coral as an accent (icon chips, dots, an edge, a Charm word) is welcome; coral text in body copy is not.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cleared Palette Rule",
+        "body": "Tailwind's default colours do not exist in this build (`--color-*: initial`). Every colour is a brand token generated from `brand-kit/tokens/vizamore-tokens.css`; a colour that is not in the frontmatter is not available.",
+        "section": "colors"
+      },
+      {
+        "name": "The Deep Sea Shadow Rule",
+        "body": "Shadows and dark scrims are tinted with Deep Sea (rgba(10, 30, 43, ...)), never pure black; light scrims over photography are Sky Tint.",
+        "section": "colors"
+      },
+      {
+        "name": "The Charm Word Rule",
+        "body": "One Charm word per heading, at 24px or larger, set inside a Nunito heading at about 115% of its size, first letter capitalised (`.charm` applies `text-transform: capitalize`) (\"more\", \"visa\", \"Dubai\", \"headed\"), in coral-700 or sky-700 on light grounds and coral-300 or snow on dark. Never a whole phrase, never body copy.",
+        "section": "typography"
+      },
+      {
+        "name": "The Departures Board Rule",
+        "body": "Signika is only for data: references, dates, prices, counts, statuses and tags, always with tabular figures. If it is not something you would read off a departures board, it is Nunito.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "Nothing sits above a heading as a small uppercase label. The heading leads; context goes after it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glass Is For Touching Rule",
+        "body": "Glass (blur 22px, saturate 170%, snow at .68, .84 when strong) is used only on navigation, controls, sheets, the enquiry bar and the dark visa plates. Content you only read sits on opaque surfaces. Text on glass reaches 4.5:1. On mobile and coarse pointers the blur drops to 12px and the fill thickens to .78.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Screen Rule",
+        "body": "Every home section is sized to the usable viewport (after browser chrome): section padding, `.h2` and `.lead` are capped with `svh`. Photos keep natural shapes (16:10, 16:11, 4:3), never squeezed to fit. A section whose content cannot fit one screen without squeezing is laid out as a deliberate two-screen section instead (the visas grid: larger cards three across, the all-destinations card spanning two columns with links to every other guide). Measured at 1536x774 and 1440x900: every section's content fits one screen, visas two. Sections are separated by generous breathing room (`.section` padding up to 8rem on desktop).",
+        "section": "elevation"
+      },
+      {
+        "name": "The Photo Stays Clear Rule",
+        "body": "Nothing sits on the traveller in the hero. Text goes on the bright side behind a scrim, chips hide on short windows, and card details go below photos rather than on them.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Honest Fallback Rule",
+        "body": "Under reduced transparency every glass surface turns opaque (ink-50 light, ink-800 or Deep Sea dark); under reduced motion nothing moves.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do pull every colour, radius, shadow and easing from `packages/ui/src/styles/tokens.css`, generated from the brand kit.",
+      "Do keep filled coral for enquiry actions, with Deep Sea text on it (5.7:1).",
+      "Do word enquiry buttons as \"Get info\" (or \"Get visa info\" and the like) and leave arrows off buttons.",
+      "Do use the themed select (`NativeSelect` / `Select` in `@vizamore/ui`): a rounded pill trigger and a rounded snow list with a check on the chosen row. No browser-default dropdowns.",
+      "Do show social links as their brand logos (Phosphor fill) in round buttons.",
+      "Do set refs, dates, prices, counts and statuses in Signika with tabular figures, and statuses as board cells.",
+      "Do put one Charm word in each section heading, 24px or larger.",
+      "Do keep glass to navigation, controls, sheets, the enquiry bar and the dark visa plates, with text at 4.5:1 or better.",
+      "Do ship the opaque reduced-transparency fallback with every glass surface.",
+      "Do honour `prefers-reduced-motion` and `prefers-reduced-transparency` everywhere.",
+      "Do tint shadows with Deep Sea."
+    ],
+    "donts": [
+      "Don't put a small uppercase label (eyebrow) above any heading.",
+      "Don't use em dashes in UI copy.",
+      "Don't use coral for errors, or put white text on coral.",
+      "Don't scroll anything sideways; collections are grids you read by scrolling down.",
+      "Don't put card details on top of a photo; they go below it.",
+      "Don't use Charm for more than one word, or below 24px.",
+      "Don't use Tailwind default colours or off-token hex values.",
+      "Don't lay plain reading content (articles, address blocks, long lists) on glass."
+    ]
+  }
+}

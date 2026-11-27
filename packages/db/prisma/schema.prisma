@@ -1,0 +1,508 @@
+// Vizamore application database (PostgreSQL).
+//
+// One database, "vizamore", shared by vizamore.com and team.vizamore.com.
+// iRedMail's own databases (vmail, roundcubemail) live on the same server but
+// are never touched by Prisma; the mail driver in packages/mail talks to vmail
+// directly with its own restricted role.
+//
+// Docs: DATABASE_SCHEMA.md at the repo root. Keep it in step with this file.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------- enums
+
+enum Service {
+  visa
+  tour
+  flight
+  hotel
+  insurance
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUOTED
+  IN_PROGRESS
+  COMPLETED
+  CLOSED
+}
+
+enum LeadEventType {
+  CREATED
+  STATUS_CHANGED
+  ASSIGNED
+  NOTE
+  CUSTOMER_UPDATE
+  CUSTOMER_LINKED
+  EMAIL_SENT
+  DETAILS_UPDATED
+  TRACKING_LINK_SENT
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum PostingStatus {
+  DRAFT
+  OPEN
+  CLOSED
+}
+
+enum ApplicationStatus {
+  NEW
+  REVIEWING
+  SHORTLISTED
+  REJECTED
+  HIRED
+}
+
+enum OtpPurpose {
+  SIGNUP
+  SIGNIN
+}
+
+enum EmployeeStatus {
+  ACTIVE
+  LEFT
+}
+
+// ---------------------------------------------------------------- leads
+
+/// One enquiry from the website. `details` holds the service-specific form
+/// fields (see packages/core/src/enquiry.ts); the flat columns beside it are
+/// copies used for search, sorting and the departures-board rows.
+model Lead {
+  id           String     @id @default(cuid())
+  ref          String     @unique
+  service      Service
+  status       LeadStatus @default(NEW)
+  details      Json
+  summary      String
+  destination  String
+  travelFrom   String?
+  travelTo     String?
+  phoneE164    String
+  phoneCountry String
+  source       String     @default("site")
+
+  /// Contact details staff can fill in or correct (customers without an account have none of their own)
+  contactName        String?
+  contactEmail       String?
+  /// ISO 3166-1 alpha-2
+  contactNationality String?
+  /// Secret for the public tracking link /track/<token>; created on first use
+  trackToken         String? @unique
+
+  packageId String?
+  package   TourPackage? @relation(fields: [packageId], references: [id], onDelete: SetNull)
+
+  customerId String?
+  customer   Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
+  assignedToId String?
+  assignedTo   Employee? @relation("LeadAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  teamId String?
+  team   Team?   @relation(fields: [teamId], references: [id], onDelete: SetNull)
+
+  firstContactAt DateTime?
+  closedAt       DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  events   LeadEvent[]
+  messages Message[]
+
+  @@index([status, createdAt])
+  @@index([assignedToId, status])
+  @@index([teamId, status])
+  @@index([customerId])
+  @@index([phoneE164])
+  @@index([createdAt])
+}
+
+/// History of a lead. `visibleToCustomer` rows appear on the customer's
+/// /account timeline; everything else is staff-only.
+model LeadEvent {
+  id                String        @id @default(cuid())
+  leadId            String
+  lead              Lead          @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  type              LeadEventType
+  actorId           String?
+  actor             Employee?     @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  body              String?
+  data              Json?
+  visibleToCustomer Boolean       @default(false)
+  createdAt         DateTime      @default(now())
+
+  @@index([leadId, createdAt])
+}
+
+// ---------------------------------------------------------------- customers
+
+model Customer {
+  id              String    @id @default(cuid())
+  email           String    @unique
+  name            String
+  /// ISO 3166-1 alpha-2
+  nationality     String
+  phoneE164       String?
+  emailVerifiedAt DateTime?
+  lastLoginAt     DateTime?
+  notes           String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  leads             Lead[]
+  sessions          CustomerSession[]
+  messages          Message[]
+  pushSubscriptions PushSubscription[]
+}
+
+model CustomerSession {
+  id         String   @id @default(cuid())
+  /// SHA-256 of the cookie token; the token itself is never stored.
+  tokenHash  String   @unique
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  expiresAt  DateTime
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([customerId])
+}
+
+/// Email one-time codes for customer signup and sign-in.
+model OtpChallenge {
+  id          String     @id @default(cuid())
+  email       String
+  purpose     OtpPurpose
+  /// scrypt hash of the 6-digit code
+  codeHash    String
+  attempts    Int        @default(0)
+  expiresAt   DateTime
+  consumedAt  DateTime?
+  /// Signup details held until the code is confirmed
+  name        String?
+  nationality String?
+  leadId      String?
+  createdAt   DateTime   @default(now())
+
+  @@index([email, createdAt])
+}
+
+// ---------------------------------------------------------------- staff
+
+model Employee {
+  id                 String         @id @default(cuid())
+  name               String
+  /// Work email, also the portal sign-in.
+  email              String         @unique
+  personalEmail      String?
+  phone              String?
+  title              String?
+  status             EmployeeStatus @default(ACTIVE)
+  joinedAt           DateTime?
+  leftAt             DateTime?
+
+  departmentId String?
+  department   Department? @relation("DepartmentMembers", fields: [departmentId], references: [id], onDelete: SetNull)
+  teamId       String?
+  team         Team?       @relation("TeamMembers", fields: [teamId], references: [id], onDelete: SetNull)
+  managerId    String?
+  manager      Employee?   @relation("Reports", fields: [managerId], references: [id], onDelete: SetNull)
+  reports      Employee[]  @relation("Reports")
+
+  portalAccess       Boolean   @default(false)
+  roleId             String?
+  role               Role?     @relation(fields: [roleId], references: [id], onDelete: SetNull)
+  extraPermissions   String[]  @default([])
+  passwordHash       String?
+  mustChangePassword Boolean   @default(true)
+  passwordChangedAt  DateTime?
+  lastLoginAt        DateTime?
+
+  /// The iRedMail mailbox this person uses, if any.
+  mailboxAddress String? @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sessions      StaffSession[]
+  assignedLeads Lead[]         @relation("LeadAssignee")
+  leadEvents    LeadEvent[]
+  messages      Message[]
+  ledTeams      Team[]         @relation("TeamLead")
+  headOf        Department[]   @relation("DepartmentHead")
+  auditLogs     AuditLog[]
+
+  @@index([departmentId])
+  @@index([teamId])
+}
+
+model Department {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  headId    String?
+  head      Employee? @relation("DepartmentHead", fields: [headId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+
+  teams     Team[]
+  employees Employee[]      @relation("DepartmentMembers")
+  postings  CareerPosting[]
+}
+
+/// A team inside a department (sales teams mostly). Team leads see their
+/// team's leads.
+model Team {
+  id           String     @id @default(cuid())
+  name         String
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  leadId       String?
+  lead         Employee?  @relation("TeamLead", fields: [leadId], references: [id], onDelete: SetNull)
+  createdAt    DateTime   @default(now())
+
+  members Employee[] @relation("TeamMembers")
+  leads   Lead[]
+
+  @@unique([departmentId, name])
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  name        String
+  description String?
+  /// Permission keys from packages/core/src/permissions.ts
+  permissions String[]
+  /// System roles can't be deleted (superadmin can't be edited either).
+  system      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  employees Employee[]
+}
+
+model StaffSession {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique
+  employeeId String
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  expiresAt  DateTime
+  ip         String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([employeeId])
+}
+
+// ---------------------------------------------------------------- website content
+
+model TourPackage {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  title        String
+  summary      String
+  /// Markdown
+  body         String        @default("")
+  /// Display names, e.g. ["Tbilisi", "Kazbegi"]
+  destinations String[]
+  /// ISO2 codes the trip covers, for filtering and enquiry prefill
+  countryCodes String[]
+  category     String
+  nights       Int
+  days         Int
+  /// Per person, in `currency`. Null shows "Ask for a quote".
+  priceFrom    Int?
+  currency     String        @default("AED")
+  priceNote    String?
+  heroImage    String
+  heroBlur     String?
+  gallery      String[]      @default([])
+  inclusions   String[]      @default([])
+  exclusions   String[]      @default([])
+  /// [{ day, title, detail }]
+  itinerary    Json          @default("[]")
+  featured     Boolean       @default(false)
+  sortOrder    Int           @default(0)
+  status       PublishStatus @default(DRAFT)
+  /// Seeded demonstration content; the portal flags these for replacement.
+  isSample     Boolean       @default(false)
+  publishedAt  DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  leads Lead[]
+
+  @@index([status, featured, sortOrder])
+}
+
+model CareerPosting {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  departmentId   String?
+  department     Department?   @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  location       String        @default("Dubai, UAE")
+  employmentType String        @default("Full-time")
+  workMode       String        @default("On-site")
+  summary        String
+  /// Markdown
+  body           String
+  status         PostingStatus @default(DRAFT)
+  publishedAt    DateTime?
+  closesAt       DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  applications JobApplication[]
+
+  @@index([status, publishedAt])
+}
+
+model JobApplication {
+  id        String            @id @default(cuid())
+  postingId String
+  posting   CareerPosting     @relation(fields: [postingId], references: [id], onDelete: Cascade)
+  name      String
+  email     String
+  phoneE164 String?
+  /// Path under UPLOAD_DIR
+  cvPath    String
+  coverNote String?
+  status    ApplicationStatus @default(NEW)
+  notes     String?
+  createdAt DateTime          @default(now())
+
+  @@index([postingId, status])
+}
+
+// ---------------------------------------------------------------- mail
+
+/// Roundcube settings managed from the portal. One row with username "*"
+/// holds the organisation defaults; other rows are per-mailbox overrides.
+/// Read by deploy/roundcube/plugins/vizamore (plain SQL, hence snake_case).
+model WebmailSetting {
+  id                String   @id @default(cuid())
+  username          String   @unique
+  settings          Json     @default("{}")
+  /// Keys users can't change in Roundcube (org row only).
+  lockedKeys        String[] @default([]) @map("locked_keys")
+  /// HTML template with {name} {title} {phone} (org row only).
+  signatureTemplate String?  @map("signature_template")
+  /// Rendered identity for this mailbox (user rows).
+  identityName      String?  @map("identity_name")
+  identitySignature String?  @map("identity_signature")
+  updatedById       String?  @map("updated_by_id")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  @@map("webmail_settings")
+}
+
+// ---------------------------------------------------------------- system
+
+model AuditLog {
+  id        String    @id @default(cuid())
+  actorId   String?
+  actor     Employee? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String
+  entityId  String?
+  summary   String
+  data      Json?
+  ip        String?
+  createdAt DateTime  @default(now())
+
+  @@index([createdAt])
+  @@index([entity, entityId])
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+}
+
+/// Portal-wide settings: lead alert address, round-robin assignment, etc.
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+/// Atomic counters (lead reference sequence per year).
+model Counter {
+  name  String @id
+  value Int
+}
+
+// ------------------------------------------------------------------ messages
+
+enum MessageAuthor {
+  CUSTOMER
+  STAFF
+}
+
+/// A message between a customer and Vizamore staff. With leadId it belongs to
+/// that enquiry's thread; with only customerId it is on the customer's profile
+/// thread (general questions, shared documents).
+model Message {
+  id         String        @id @default(cuid())
+  leadId     String?
+  lead       Lead?         @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  customerId String?
+  customer   Customer?     @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  author     MessageAuthor
+  staffId    String?
+  staff      Employee?     @relation(fields: [staffId], references: [id], onDelete: SetNull)
+  body       String        @default("")
+  readByStaffAt    DateTime?
+  readByCustomerAt DateTime?
+  createdAt  DateTime      @default(now())
+
+  attachments MessageAttachment[]
+
+  @@index([leadId, createdAt])
+  @@index([customerId, createdAt])
+}
+
+model MessageAttachment {
+  id          String   @id @default(cuid())
+  messageId   String
+  message     Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  fileName    String
+  mime        String
+  size        Int
+  /// Path under UPLOAD_DIR
+  storagePath String
+  createdAt   DateTime @default(now())
+
+  @@index([messageId])
+}
+
+// ------------------------------------------------------------------ web push
+
+model PushSubscription {
+  id         String   @id @default(cuid())
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  endpoint   String   @unique
+  p256dh     String
+  auth       String
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([customerId])
+}

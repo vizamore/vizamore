@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vizamore Logo Kit</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Nunito", "Segoe UI", sans-serif; padding: 2rem; background: #F7FAFC; color: #0A1E2B; }
+  h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: .25rem; }
+  p.sub { color: #4E5F6C; margin-bottom: 2rem; }
+  h2 { font-size: 1.1rem; font-weight: 700; margin: 2.5rem 0 1rem; }
+  .grid { display: grid; gap: 1.5rem; }
+  .grid.logo { grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); }
+  .grid.mark, .grid.icon { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .card { border: 1px solid #E3EAEF; border-radius: 12px; overflow: hidden; background: #FEFDFE; }
+  .card-img { display: flex; align-items: center; justify-content: center; padding: 2rem; min-height: 200px; }
+  .card-img.checker { background: repeating-conic-gradient(#EFF5F8 0 25%, #FEFDFE 0 50%) 0 0 / 16px 16px; }
+  .card-img img { max-width: 100%; max-height: 180px; }
+  .card-label { padding: .6rem 1rem; font-size: .8rem; font-weight: 600; border-top: 1px solid #E3EAEF; font-family: Consolas, monospace; }
+  .sizes { display: flex; gap: 1.5rem; align-items: end; flex-wrap: wrap; background: #FEFDFE; border: 1px solid #E3EAEF; border-radius: 12px; padding: 1.5rem; }
+  .sizes small { display: block; font-size: .7rem; color: #5F717E; text-align: center; margin-top: .25rem; }
+  .inuse { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .inuse > div { border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; align-items: center; }
+</style>
+</head>
+<body>
+  <h1>Vizamore logo kit</h1>
+  <p class="sub">Every file in brand-kit/logo. Transparent files sit on a checkerboard; reversed files on their intended background.</p>
+  <h2>Lockups and wordmark</h2><div class="grid logo" id="logo"></div>
+  <h2>Mark</h2><div class="grid mark" id="mark"></div>
+  <h2>App icons and favicon</h2><div class="grid icon" id="icon"></div>
+  <h2>Small sizes</h2><div class="sizes" id="sizes"></div>
+  <h2>In context</h2>
+  <div class="inuse">
+    <div style="background:#FEFDFE;border:1px solid #E3EAEF"><img src="vizamore-logo-primary.svg" height="40" alt="Header on white"></div>
+    <div style="background:#0593C6"><img src="vizamore-logo-reversed-sky.svg" height="40" alt="Header on Sky Blue"></div>
+    <div style="background:#0A1E2B"><img src="vizamore-logo-reversed.svg" height="40" alt="Footer on Deep Sea"></div>
+  </div>
+<script>
+  const v = Date.now();
+  fetch('src/kit.json?v=' + v).then(r => r.json()).then(items => {
+    for (const kind of ['logo', 'mark', 'icon']) {
+      document.getElementById(kind).innerHTML = items.filter(i => i.kind === kind).map(i =>
+        `<div class="card"><div class="card-img${i.bg ? '' : ' checker'}"${i.bg ? ` style="background:${i.bg}"` : ''}><img src="${i.file}?v=${v}" alt="${i.file}"></div><div class="card-label">${i.file}</div></div>`).join('');
+    }
+    document.getElementById('sizes').innerHTML =
+      ['favicon.svg', 'vizamore-app-icon.svg'].map(fl => [64, 48, 32, 16].map(s => `<div><img src="${fl}?v=${v}" width="${s}" height="${s}"><small>${s}px</small></div>`).join('')).join('<div style="width:1px;align-self:stretch;background:#E3EAEF"></div>') +
+      `<div style="width:1px;align-self:stretch;background:#E3EAEF"></div><div><img src="vizamore-logo-primary.svg?v=${v}" height="24"><small>logo at 24px tall (minimum)</small></div>`;
+  });
+</script>
+</body>
+</html>

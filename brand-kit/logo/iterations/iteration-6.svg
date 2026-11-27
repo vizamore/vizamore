@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: two-tone, closed pin">
+  <title>Vizamore mark: two-tone, closed pin</title>
+  <defs>
+    <mask id="halo" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <path d="M308.46 172.19H416.46M362.46 118.19V226.19" stroke="#000" stroke-width="62" stroke-linecap="square"/>
+    </mask>
+  </defs>
+  <g id="icon" fill="none">
+    <g id="pin" mask="url(#halo)">
+      <path id="arc" d="M347.81 233.97A120 120 0 1 0 137.26 233.97" stroke="#0593C6" stroke-width="54"/>
+      <path id="v" d="M137.26 233.97L242.54 426.38L347.81 233.97" stroke="#0A1E2B" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    </g>
+    <path id="plus" d="M308.46 172.19H416.46M362.46 118.19V226.19" stroke="#FD614B" stroke-width="38"/>
+  </g>
+</svg>

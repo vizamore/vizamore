@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Logo PNG export</title>
+<!-- Renders every SVG listed in src/kit.json to PNG via canvas and saves into png/ (needs the logo-studio server). -->
+<body style="font-family:sans-serif">
+<pre id="out">exporting…</pre>
+<script>
+const SIZES = {
+  mark: { by: 'side', list: [512, 1024, 2048] },
+  icon: { by: 'side', list: [180, 192, 512, 1024] },
+  favicon: { by: 'side', list: [16, 32, 48, 180, 192, 512] },
+  logo: { by: 'width', list: [512, 1024, 2048] },
+};
+const out = document.getElementById('out');
+(async () => {
+  const items = await (await fetch('kit.json?v=' + Date.now())).json();
+  let n = 0;
+  for (const it of items) {
+    const spec = it.file === 'favicon.svg' ? SIZES.favicon : SIZES[it.kind];
+    const text = await (await fetch('../' + it.file + '?v=' + Date.now())).text();
+    for (const s of spec.list) {
+      const w = s, h = Math.round(s * it.h / it.w);
+      const sized = text.replace('<svg ', `<svg width="${w}" height="${h}" `);
+      const url = URL.createObjectURL(new Blob([sized], { type: 'image/svg+xml' }));
+      const img = new Image(); img.src = url; await img.decode();
+      const c = Object.assign(document.createElement('canvas'), { width: w, height: h });
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+      const name = it.file.replace('.svg', '') + '-' + s + '.png';
+      await fetch('/save/png/' + name, { method: 'POST', body: blob });
+      URL.revokeObjectURL(url); n++;
+    }
+  }
+  out.textContent = 'done ' + n;
+})().catch(e => out.textContent = 'ERR ' + e);
+</script>

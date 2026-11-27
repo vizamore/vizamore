@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: solid">
+  <title>Vizamore mark: solid</title>
+  <defs><mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <circle cx="256" cy="196" r="66" fill="#000"/>
+      <path d="M256 196L602.41 -4L562.42 453.12Z" fill="#000"/>
+      <path d="M194 314L256 400L318 314" stroke="#000" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </mask></defs>
+  <g id="icon" fill="none">
+    <path id="pin" d="M381.53 278.12A150 150 0 1 0 130.47 278.12L256 470Z" fill="#0593C6" mask="url(#cut)"/>
+    <g id="plus"><path d="M324.41 207.29H402.41M363.41 168.29V246.29" stroke="#FD614B" stroke-width="38" stroke-linecap="round"/></g>
+  </g>
+</svg>

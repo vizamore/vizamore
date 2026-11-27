@@ -1,0 +1,8 @@
+<?php
+// Copy to config.inc.php in this folder and fill in the password.
+// The role only needs SELECT on public.webmail_settings in the vizamore database
+// (deploy/GO-LIVE.md, step 10).
+
+$config['vizamore_dsn'] = 'pgsql:host=127.0.0.1;port=5432;dbname=vizamore';
+$config['vizamore_db_user'] = 'roundcube_vz';
+$config['vizamore_db_pass'] = 'CHANGE_ME';

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: Flight-path arc">
+  <title>Vizamore mark: Flight-path arc</title>
+  <defs><mask id="06-flight-path-m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <path d="M349.33 115.29A120 120 0 0 0 140.14 232.89L169.62 286.76" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.1 20" fill="none"/>
+    </mask></defs>
+  <g id="icon" fill="none">
+    <path id="arc" d="M349.33 115.29A120 120 0 0 0 140.14 232.89L169.62 286.76" stroke="#0593C6" stroke-width="58" stroke-linejoin="miter" stroke-miterlimit="10" mask="url(#06-flight-path-m)"/>
+    <path id="v" d="M169.62 286.76L245.41 425.29L338.05 255.98" stroke="#0A1E2B" stroke-width="58" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="plus" d="M311.59 196.13H415.59M363.59 144.13V248.13" stroke="#FD614B" stroke-width="36"/>
+  </g>
+</svg>

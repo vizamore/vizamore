@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "@vizamore/ui/styles.css";
+
+@source "../../../../packages/ui/src";
+
+/* The public site sits on sky, not white: Snowy White is for cards and controls. */
+@layer base {
+  /* Phone tab bar: 60px pill + 8px top gap + 10px (or the home-indicator inset) below. */
+  :root { --tabbar-h: calc(78px + env(safe-area-inset-bottom)); }
+  @media (max-width: 1023px) {
+    /* One flat sky ground on phones so the top and bottom bars read as part of the page. */
+    body { background: var(--color-sky-100) !important; }
+  }
+  @media (min-width: 1024px) {
+    :root { --tabbar-h: 0px; }
+  }
+  /* Phone fade zones: solid page colour where the bar floats, easing to clear
+     toward the content, so scrolling content dissolves rather than being cut. */
+  .vz-fade-top {
+    background: linear-gradient(180deg, var(--color-sky-100) 0%, var(--color-sky-100) 55%, rgba(218, 239, 246, 0.9) 68%, rgba(218, 239, 246, 0.5) 84%, rgba(218, 239, 246, 0) 100%);
+  }
+  .vz-fade-bottom {
+    background: linear-gradient(0deg, var(--color-sky-100) 0%, var(--color-sky-100) 58%, rgba(218, 239, 246, 0.9) 70%, rgba(218, 239, 246, 0.5) 85%, rgba(218, 239, 246, 0) 100%);
+  }
+  /* Over the Deep Sea footer the zones fade to Deep Sea instead. */
+  .vz-fade-top.vz-fade-dark {
+    background: linear-gradient(180deg, var(--color-deep) 0%, var(--color-deep) 55%, rgba(10, 30, 43, 0.9) 68%, rgba(10, 30, 43, 0.5) 84%, rgba(10, 30, 43, 0) 100%);
+  }
+  .vz-fade-bottom.vz-fade-dark {
+    background: linear-gradient(0deg, var(--color-deep) 0%, var(--color-deep) 58%, rgba(10, 30, 43, 0.9) 70%, rgba(10, 30, 43, 0.5) 85%, rgba(10, 30, 43, 0) 100%);
+  }
+  body { background: linear-gradient(180deg, var(--color-sky-100) 0, var(--color-sky-50) 900px, var(--color-sky-100) 100%); }
+}
+
+@layer components {
+  /* Section rhythm: 96px desktop, 64px mobile (brand style rules) */
+  /* Section rhythm scales with the usable viewport height (after browser chrome), capped at the brand's 64/96px. */
+  .section { padding-block: clamp(3rem, 8svh, 5rem); }
+  @media (min-width: 768px) { .section { padding-block: clamp(4rem, 11svh, 8rem); } }
+
+  .display {
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    font-size: clamp(2.6rem, 1.2rem + 5.2vw, 5.6rem);
+  }
+  /* Hero headline: also bounded by the viewport height, so short windows keep the photo clear. */
+  .hero-display {
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    font-size: max(2.1rem, min(clamp(2.5rem, 1.7rem + 3.6vw, 3.4rem), 6.4svh));
+  }
+  @media (min-width: 1024px) {
+    .hero-display { font-size: min(clamp(3.4rem, 1.4rem + 4.2vw, 5.4rem), 10.5svh); }
+  }
+  .h2 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.06;
+    /* Width-driven size, also capped by viewport height so a heading never eats a short screen. */
+    font-size: max(1.75rem, min(clamp(2rem, 1.1rem + 2.8vw, 3.6rem), 6.2svh));
+  }
+  .h3 { font-weight: 800; font-size: clamp(1.4rem, 1.1rem + 0.9vw, 1.9rem); line-height: 1.2; }
+  .lead { font-size: max(1rem, min(clamp(1.0625rem, 0.95rem + 0.4vw, 1.3rem), 2.35svh)); line-height: 1.6; color: var(--color-ink-600); max-width: 60ch; }
+
+  /* Charm: one word per heading, never below 24px, sized ~115% of the Nunito beside it */
+  .charm {
+    font-family: var(--font-script);
+    font-weight: 700;
+    font-size: 1.16em;
+    letter-spacing: 0;
+    line-height: 0.9;
+    padding-inline: 0.04em;
+    /* Accent words read as a proper noun in the heading: "and More", "a Visa". */
+    text-transform: capitalize;
+  }
+
+  .link {
+    color: var(--color-sky-700);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-sky-700) 45%, transparent);
+    text-underline-offset: 0.22em;
+    transition: color 150ms, text-decoration-color 150ms;
+  }
+  .link:hover { color: var(--color-sky-800); text-decoration-color: currentColor; }
+
+  .prose-vz { max-width: 68ch; font-size: 1.0625rem; line-height: 1.75; color: var(--color-ink-700); }
+  .prose-vz h2 { font-size: 1.6rem; color: var(--color-deep); margin: 2.4rem 0 0.8rem; }
+  .prose-vz h3 { font-size: 1.25rem; color: var(--color-deep); margin: 1.8rem 0 0.6rem; }
+  .prose-vz p { margin: 0 0 1rem; }
+  .prose-vz ul { margin: 0 0 1.2rem; padding-left: 1.2rem; list-style: disc; }
+  .prose-vz li { margin: 0.35rem 0; padding-left: 0.2rem; }
+  .prose-vz li::marker { color: var(--color-sky-500); }
+  .prose-vz a { color: var(--color-sky-700); text-decoration: underline; text-underline-offset: 0.2em; }
+  .prose-vz strong { color: var(--color-deep); }
+
+  /* sky band: the 45% sky half of the brand proportion */
+  .band-sky {
+    position: relative;
+    isolation: isolate;
+    color: var(--color-snow);
+    background: linear-gradient(165deg, var(--color-sky-600), var(--color-sky-700) 55%, var(--color-sky-800));
+  }
+  .band-tint { background: linear-gradient(180deg, rgba(180, 223, 238, 0), var(--color-sky-200) 14%, var(--color-sky-200) 86%, rgba(180, 223, 238, 0)); }
+}
+
+/* Chibi sprite strips: 16 frames over 2 seconds (brand-kit/illustrations/chibi-travelers-3d/README.md) */
+.vz-sprite img { display: block; width: 1600%; max-width: none; height: auto; animation: vz-play 2s steps(16) infinite; }
+@keyframes vz-play { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .vz-sprite img { animation: none; } }

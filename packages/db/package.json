@@ -1,0 +1,31 @@
+{
+  "name": "@vizamore/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "generate": "prisma generate",
+    "migrate": "prisma migrate dev",
+    "migrate:deploy": "prisma migrate deploy",
+    "reset": "prisma migrate reset --force",
+    "seed": "tsx prisma/seed.ts",
+    "admin:create": "tsx scripts/create-admin.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "@vizamore/core": "*",
+    "pg": "^8.23.1",
+    "dotenv": "^17.4.2"
+  },
+  "devDependencies": {
+    "@types/pg": "^8",
+    "prisma": "^7.10.1",
+    "sharp": "^0.35.5"
+  }
+}
