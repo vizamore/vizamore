@@ -6,7 +6,7 @@ import { currentCustomer } from "@/lib/session";
  * Streams a file shared in a conversation. Allowed for the customer who owns
  * the thread, or with ?t=<tracking token> for that enquiry's files.
  */
-export async function GET(req: Request, ctx: RouteContext<"/files/[id]">) {
+export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
   const att = await prisma.messageAttachment.findUnique({
     where: { id },
