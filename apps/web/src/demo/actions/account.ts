@@ -1,5 +1,6 @@
 // Review build stand-in for lib/actions/account.ts. Codes are always 123456.
 import { COUNTRIES } from "@vizamore/core";
+import { localePath } from "@/i18n/lang";
 import { DEMO_CODE, basePath, load, save, uid } from "@/demo/store";
 
 type StartResult =
@@ -48,11 +49,12 @@ export async function verifyCode(challengeId: string, code: string): Promise<Ver
   return { ok: true, name: s.customer.name, isNew };
 }
 
-export async function signOut() {
+export async function signOut(_form?: FormData) {
   const s = load();
   s.customer = null;
   save(s);
-  window.location.assign(`${basePath}/`);
+  const lang = document.documentElement.lang.startsWith("ar") ? "ar" : "en";
+  window.location.assign(`${basePath}${localePath("/", lang)}/`);
 }
 
 export async function updateProfile(input: unknown): Promise<{ ok: true } | { ok: false; errors: Record<string, string> }> {

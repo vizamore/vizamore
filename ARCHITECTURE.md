@@ -63,6 +63,17 @@ Server actions get Next's built-in origin check against cross-site posts.
 - Icons: `@vizamore/ui/icons` wraps Phosphor's SSR entry with the old lucide names (fill weight for pictorial icons, bold for glyphs), so it works in server and client components alike.
 - `MotionProvider` runs Lenis on GSAP's ticker and keeps ScrollTrigger in sync. Everything respects `prefers-reduced-motion`; glass respects `prefers-reduced-transparency`.
 
+## Languages (English and Arabic)
+- Every public route lives under `apps/web/src/app/[lang]/` (`en` | `ar`); `[lang]/layout.tsx` is the root layout and sets `<html lang dir>`, the fonts and `LangProvider`.
+- `src/proxy.node.ts` rewrites bare paths to `/en/...` inside the server, serves `/ar/...` as is, and sends `/en/...` to the bare URL (308), so each English page has one address. It is a `*.node.ts` file, so the static review build has no proxy and uses `/en` and `/ar` prefixes for both languages.
+- `src/i18n/lang.ts`: `tr(lang, en, ar)`, `localePath`, `stripLang`, `langOf(params)`. `src/i18n/client.tsx`: `useLang`, `useTr`, `T`, `useBarePath`, `useLocalePath`, plus React Aria's `I18nProvider` (calendars, RTL) and `@vizamore/ui`'s `UiTextProvider` (words the shared controls say). `src/i18n/data.ts`: Arabic for visas, documents, statuses, services, categories, dates, and every message the schemas and server actions return (`msg()`).
+- `components/site/link.tsx` replaces `next/link` on the site and keeps links in the visitor's language. Server redirects use `localePath`.
+- Layout mirrors through logical Tailwind classes (`ms-`, `ps-`, `start-`, `text-start`, `border-s`); direction-bearing icons and the switch thumb flip with `rtl:`. The hero photo is mirrored on Arabic pages so the headline never covers the traveller.
+
+## Themes (light and dark)
+- `tokens.css` redefines the palette under `:root[data-theme="dark"]`: grounds go Deep Sea, text goes light, sky accents brighten, and dark buttons turn light. Utilities read the variables, so components need no dark classes. `.tone-keep` restores the light palette inside surfaces that are dark in both themes (footer, sky bands, coral enquiry buttons).
+- An inline `beforeInteractive` script sets `data-theme` before first paint from `localStorage["vz-theme"]` or the device setting; `PrefsToggles` changes and stores it. The `dark:` variant follows `data-theme`.
+
 ## Files and uploads
 
 `UPLOAD_DIR` (`/var/lib/vizamore/uploads` in production):
@@ -79,6 +90,7 @@ Server actions get Next's built-in origin check against cross-site posts.
 ## Review build (GitHub Pages)
 - `npm run build:demo` builds `apps/web` as a static export (`DEMO=1`) into `apps/web/out`. Webpack swaps `lib/actions/*`, `lib/data` and `lib/session` for `src/demo/*` stand-ins that keep everything in the browser's localStorage; `@vizamore/db` and `@vizamore/mail` become stubs.
 - Route files named `*.node.ts(x)` (file downloads, uploads, the dev mailbox) exist only in the live build: the review build's `pageExtensions` leave them out.
+- Both languages are exported (`out/en/...`, `out/ar/...`); `scripts/build-demo.mjs` writes `out/index.html` (forwards to `en/`) and copies the English 404 to `out/404.html`.
 - `src/demo/snapshot.json` holds the published tours and open postings (`npm run demo:snapshot`). `NEXT_PUBLIC_BASE_PATH` prefixes assets when the site is served from `/<repo>`. Setup and publishing are in `GITHUB-REVIEW.md`; `.github/workflows/review-site.yml` deploys it.
 
 ## Email

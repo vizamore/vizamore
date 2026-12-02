@@ -16,7 +16,7 @@ const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("
  */
 function revealStart(desktop: string) {
   return () => {
-    const bar = document.querySelector<HTMLElement>("nav[aria-label=\"Quick\"]");
+    const bar = document.querySelector<HTMLElement>("[data-tabbar]");
     const h = bar && getComputedStyle(bar).display !== "none" ? bar.getBoundingClientRect().height : 0;
     return h ? `top bottom-=${Math.round(h + 32)}` : desktop;
   };
@@ -56,7 +56,8 @@ export function RevealText({
       ctx = gsap.context(() => {
         split = SplitText.create(el, { type: "lines", mask: "lines", linesClass: "vz-line" });
         gsap.from(split.lines, {
-          yPercent: 110,
+          // Far enough down to sit fully inside the widened mask (see .vz-line-mask).
+          yPercent: 150,
           duration: 1.05,
           ease: "expo.out",
           stagger: 0.09,

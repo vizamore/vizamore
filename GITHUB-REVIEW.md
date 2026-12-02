@@ -125,7 +125,7 @@ The workflow is `.github/workflows/review-site.yml`. It installs dependencies an
 
 | Works (in their own browser) | Not in the review build |
 |---|---|
-| Every public page, at desktop and phone sizes | Real emails and calls: nothing leaves the browser |
+| Every public page, at desktop and phone sizes, in English (`/en/`) and Arabic (`/ar/`), light or dark | Real emails and calls: nothing leaves the browser |
 | Enquiry forms, with validation | The staff portal (run it locally, section 4) |
 | The thank-you dialog, then sign-up with code **123456** | Real file sharing: attached files are listed by name only |
 | Their account, with enquiries, messages and a simulated consultant reply | Push notifications (the prompt shows; nothing is sent) |
@@ -150,7 +150,7 @@ Then commit the snapshot and push.
 npm run build:demo; py -3 -m http.server 4000 -d apps/web/out
 ```
 
-Then open http://localhost:4000.
+Then open http://localhost:4000 (it forwards to `/en/`; the Arabic site is at `/ar/`).
 
 ## 4. Test the staff portal locally
 

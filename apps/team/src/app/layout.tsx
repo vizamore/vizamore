@@ -1,11 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Charm, Nunito, Signika } from "next/font/google";
+import localFont from "next/font/local";
 import { ToastProvider } from "@vizamore/ui";
 import "./globals.css";
 
-const nunito = Nunito({ subsets: ["latin"], weight: ["400", "600", "700", "800"], variable: "--font-nunito", display: "swap" });
-const charm = Charm({ subsets: ["latin"], weight: ["700"], variable: "--font-charm", display: "swap" });
-const signika = Signika({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-signika", display: "swap" });
+// Self-hosted (SIL Open Font License, files from @fontsource): builds never depend on
+// reaching Google Fonts, which silently swapped in Arial-based fallbacks when offline.
+const nunito = localFont({
+  src: [
+    { path: "./fonts/nunito-latin-wght-normal.woff2", weight: "200 1000", style: "normal" },
+  ],
+  variable: "--font-nunito",
+  display: "swap",
+  fallback: ["Segoe UI", "system-ui", "sans-serif"],
+});
+const charm = localFont({ src: "./fonts/charm-latin-700-normal.woff2", weight: "700", style: "normal", variable: "--font-charm", display: "swap", fallback: ["Segoe Script", "cursive"] });
+const signika = localFont({ src: "./fonts/signika-latin-wght-normal.woff2", weight: "300 700", style: "normal", variable: "--font-signika", display: "swap", fallback: ["Segoe UI", "system-ui", "sans-serif"] });
 
 export const metadata: Metadata = {
   title: { default: "Vizamore team", template: "%s | Vizamore team" },

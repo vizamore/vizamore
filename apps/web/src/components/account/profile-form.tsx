@@ -5,6 +5,8 @@ import { parsePhoneNumberFromString } from "libphonenumber-js/min";
 import { Button, PhoneField, SearchSelect, TextField, useToast, type PhoneValue } from "@vizamore/ui";
 import { updateProfile } from "@/lib/actions/account";
 import { nationalitySections } from "@/lib/options";
+import { useLang, useTr } from "@/i18n/client";
+import { msg } from "@/i18n/data";
 
 export function ProfileForm({
   email,
@@ -15,6 +17,8 @@ export function ProfileForm({
   nationalityLabel: string;
 }) {
   const toast = useToast();
+  const t = useTr();
+  const lang = useLang();
   const parsed = initial.phone ? parsePhoneNumberFromString(initial.phone) : undefined;
   const [name, setName] = useState(initial.name);
   const [nationality, setNationality] = useState<string | null>(initial.nationality);
@@ -26,11 +30,11 @@ export function ProfileForm({
     start(async () => {
       const res = await updateProfile({ name, nationality, phone });
       if (!res.ok) {
-        setErrors(res.errors);
+        setErrors(Object.fromEntries(Object.entries(res.errors).map(([k, v]) => [k, msg(v, lang)])));
         return;
       }
       setErrors({});
-      toast({ tone: "success", message: "Profile saved." });
+      toast({ tone: "success", message: t("Profile saved.", "تم حفظ بياناتك.") });
     });
   }
 
@@ -42,16 +46,16 @@ export function ProfileForm({
         save();
       }}
     >
-      <h2 className="text-xl font-extrabold">Your details</h2>
+      <h2 className="text-xl font-extrabold">{t("Your details", "بياناتك")}</h2>
       <div>
-        <span className="block text-sm font-semibold">Email</span>
-        <p className="mt-1 break-all text-ink-700">{email}</p>
+        <span className="block text-sm font-semibold">{t("Email", "البريد الإلكتروني")}</span>
+        <p dir="ltr" className="mt-1 break-all text-start text-ink-700">{email}</p>
       </div>
-      <TextField label="Full name" value={name} onChange={setName} error={errors.name} autoComplete="name" />
-      <SearchSelect label="Nationality" placeholder="Pick your nationality" sections={nationalitySections} value={nationality} onChange={setNationality} error={errors.nationality} />
-      <PhoneField label="Phone" value={phone} onChange={setPhone} error={errors.phone} />
+      <TextField label={t("Full name", "الاسم الكامل")} value={name} onChange={setName} error={errors.name} autoComplete="name" />
+      <SearchSelect label={t("Nationality", "الجنسية")} placeholder={t("Pick your nationality", "اختر جنسيتك")} sections={nationalitySections(lang)} value={nationality} onChange={setNationality} error={errors.nationality} />
+      <PhoneField label={t("Phone", "الهاتف")} value={phone} onChange={setPhone} error={errors.phone} />
       <Button type="submit" variant="primary" isPending={pending}>
-        Save details
+        {t("Save details", "احفظ البيانات")}
       </Button>
     </form>
   );

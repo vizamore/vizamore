@@ -17,6 +17,7 @@ import {
 import { Check, ChevronDown, Search, X } from "../icons";
 import { cn } from "../cn";
 import { CellText, ErrorText, Flag, IconChip, labelClass, triggerClass, type Appearance } from "./field";
+import { useUiText } from "../ui-text";
 import { PickerSurface } from "./picker";
 
 export type SelectOption = {
@@ -57,8 +58,10 @@ const valueOfKey = (key: string) => key.slice(key.indexOf("::") + 2);
  */
 export function SearchSelect(props: SingleProps | MultiProps) {
   const {
-    label, placeholder, sections, icon, appearance = "boxed", error, searchPlaceholder = "Search", className, isDisabled, renderValue,
+    label, placeholder, sections, icon, appearance = "boxed", error, searchPlaceholder: searchProp, className, isDisabled, renderValue,
   } = props;
+  const t = useUiText();
+  const searchPlaceholder = searchProp ?? t.search;
   const id = useId();
   const { contains } = useFilter({ sensitivity: "base" });
   const values = props.multiple ? props.value : props.value ? [props.value] : [];
@@ -150,31 +153,31 @@ export function SearchSelect(props: SingleProps | MultiProps) {
           {(close) => (
             <Autocomplete filter={contains}>
               {/* Search and chosen chips stay pinned while the list scrolls under them. */}
-              <div className="sticky -top-2 z-10 -mx-1 bg-[rgba(254,253,254,0.97)] px-1 pb-1 pt-2 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-5 after:bg-[linear-gradient(180deg,rgba(254,253,254,0.97),rgba(254,253,254,0))]">
+              <div className="sticky -top-2 z-10 -mx-1 bg-[color-mix(in_srgb,var(--color-snow)_97%,transparent)] px-1 pb-1 pt-2 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-5 after:bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-snow)_97%,transparent),transparent)]">
               <SearchField aria-label={searchPlaceholder} autoFocus className="group relative mx-1 mb-2 mt-1 block">
-                <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-500" />
+                <Search aria-hidden className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-500" />
                 <Input
                   placeholder={searchPlaceholder}
-                  className="h-12 w-full rounded-pill border border-ink-300 bg-white pl-10 pr-10 text-base outline-hidden placeholder:text-ink-500 focus:border-sky-500 focus:shadow-[0_0_0_2px_var(--color-sky-500)] [&::-webkit-search-cancel-button]:hidden"
+                  className="h-12 w-full rounded-pill border border-ink-300 bg-white ps-10 pe-10 text-base outline-hidden placeholder:text-ink-500 focus:border-sky-500 focus:shadow-[0_0_0_2px_var(--color-sky-500)] [&::-webkit-search-cancel-button]:hidden"
                 />
-                <Button className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-ink-600 hover:bg-ink-100 group-data-[empty]:hidden">
+                <Button className="absolute end-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-ink-600 hover:bg-ink-100 group-data-[empty]:hidden">
                   <X aria-hidden className="size-4" />
-                  <span className="sr-only">Clear search</span>
+                  <span className="sr-only">{t.clearSearch}</span>
                 </Button>
               </SearchField>
               {props.multiple && selectedOptions.length ? (
-                <div className="vz-scroll mx-1 mb-3 flex max-h-[5.5rem] flex-wrap gap-1.5 overflow-y-auto pb-0.5" aria-label="Selected">
+                <div className="vz-scroll mx-1 mb-3 flex max-h-[5.5rem] flex-wrap gap-1.5 overflow-y-auto pb-0.5" aria-label={t.selected}>
                   {selectedOptions.map((o) => (
                     <button
                       key={o.value}
                       type="button"
                       onClick={() => remove(o.value)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-pill bg-sky-100 pl-3 pr-2 text-sm font-semibold text-sky-800 hover:bg-sky-200"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-pill bg-sky-100 ps-3 pe-2 text-sm font-semibold text-sky-800 hover:bg-sky-200"
                     >
                       {o.flag ? <Flag code={o.flag} className="h-3 w-[18px]" /> : null}
                       {o.label}
                       <X aria-hidden className="size-3.5" />
-                      <span className="sr-only">Remove</span>
+                      <span className="sr-only">{t.remove}</span>
                     </button>
                   ))}
                 </div>
@@ -185,7 +188,7 @@ export function SearchSelect(props: SingleProps | MultiProps) {
                 selectionMode={props.multiple ? "multiple" : "single"}
                 selectedKeys={selectedKeys}
                 onSelectionChange={(keys) => handleSelection(keys, close)}
-                renderEmptyState={() => <p className="px-3 py-6 text-center text-ink-600">No matches. Try another spelling.</p>}
+                renderEmptyState={() => <p className="px-3 py-6 text-center text-ink-600">{t.noMatches}</p>}
                 className="outline-hidden"
               >
                 {sections.map((s) => (
@@ -218,7 +221,7 @@ export function SearchSelect(props: SingleProps | MultiProps) {
                     onClick={close}
                     className="inline-flex h-11 items-center rounded-pill bg-sky-600 px-5 font-bold text-snow hover:bg-sky-700"
                   >
-                    Done{selectedOptions.length ? ` (${selectedOptions.length})` : ""}
+                    {t.done}{selectedOptions.length ? ` (${selectedOptions.length})` : ""}
                   </button>
                 </div>
               ) : null}

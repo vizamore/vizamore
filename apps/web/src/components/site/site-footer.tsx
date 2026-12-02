@@ -1,53 +1,60 @@
-import Link from "next/link";
-import { FacebookLogo, InstagramLogo, LinkedinLogo, Mail, MapPin, Phone, TiktokLogo, XLogo, type Icon } from "@vizamore/ui/icons";
+"use client";
 
-const SOCIAL_ICON: Record<string, Icon> = { Instagram: InstagramLogo, Facebook: FacebookLogo, LinkedIn: LinkedinLogo, TikTok: TiktokLogo, X: XLogo };
+import Link from "@/components/site/link";
+import { FacebookLogo, InstagramLogo, LinkedinLogo, Mail, MapPin, Phone, TiktokLogo, XLogo, type Icon } from "@vizamore/ui/icons";
 import { BlobField } from "@vizamore/ui";
-import { site } from "@/config/site";
+import { site, siteAr } from "@/config/site";
+import { useLang, useTr } from "@/i18n/client";
 import { Logo } from "./logo";
 
-const services = [
-  { href: "/visas", label: "Visas" },
-  { href: "/tours", label: "Tours and holidays" },
-  { href: "/flights", label: "Flights" },
-  { href: "/hotels", label: "Hotels" },
-  { href: "/insurance", label: "Travel insurance" },
-];
-const company = [
-  { href: "/about", label: "About us" },
-  { href: "/careers", label: "Careers" },
-  { href: "/contact", label: "Contact" },
-  { href: "/track", label: "Track an enquiry" },
-];
+const SOCIAL_ICON: Record<string, Icon> = { Instagram: InstagramLogo, Facebook: FacebookLogo, LinkedIn: LinkedinLogo, TikTok: TiktokLogo, X: XLogo };
 
-/** The one Deep Sea band on every page. Legal links live here and only here. */
+/** The one Deep Sea band on every page (dark in both themes). Legal links live here and only here. */
 export function SiteFooter() {
+  const t = useTr();
+  const lang = useLang();
   const year = new Date().getFullYear();
+  const services = [
+    { href: "/visas", label: t("Visas", "التأشيرات") },
+    { href: "/tours", label: t("Tours and holidays", "الرحلات والعطلات") },
+    { href: "/flights", label: t("Flights", "الطيران") },
+    { href: "/hotels", label: t("Hotels", "الفنادق") },
+    { href: "/insurance", label: t("Travel insurance", "تأمين السفر") },
+  ];
+  const company = [
+    { href: "/about", label: t("About us", "من نحن") },
+    { href: "/careers", label: t("Careers", "الوظائف") },
+    { href: "/contact", label: t("Contact", "تواصل معنا") },
+    { href: "/track", label: t("Track an enquiry", "تابع طلبًا") },
+  ];
   // On phones the footer runs down behind the tab bar (its bottom padding is the
   // bar's reserved space), so the page ends in Deep Sea with no light strip.
   return (
-    <footer className="relative isolate overflow-hidden bg-deep pb-[calc(var(--tabbar-h)+88px)] text-snow lg:pb-10">
+    <footer className="tone-keep relative isolate overflow-hidden bg-deep pb-[calc(var(--tabbar-h)+88px)] text-snow lg:pb-10">
       <BlobField variant="deep" />
       <div className="container-vz relative pt-16 sm:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
           <div>
-            <Logo tone="light" height={36} />
+            <Logo tone="light" height={46} />
             <p className="mt-5 max-w-sm text-ink-300">
-              A Dubai travel consultancy for visas, tours, flights, hotels and travel insurance. One enquiry, one consultant, start to finish.
+              {t(
+                "A Dubai travel consultancy for visas, tours, flights, hotels and travel insurance. One enquiry, one consultant, start to finish.",
+                "مكتب استشارات سفر في دبي للتأشيرات والرحلات والطيران والفنادق وتأمين السفر. طلب واحد ومستشار واحد من البداية إلى النهاية.",
+              )}
             </p>
-            <ul className="mt-6 flex flex-wrap gap-2.5" aria-label="Social media">
+            <ul className="mt-6 flex flex-wrap gap-2.5" aria-label={t("Social media", "وسائل التواصل الاجتماعي")}>
               {site.socials.map((s) => {
-                const Logo = SOCIAL_ICON[s.label];
+                const SocialIcon = SOCIAL_ICON[s.label];
                 return (
                   <li key={s.label}>
                     <a
                       href={s.href}
                       rel="noopener noreferrer"
                       target="_blank"
-                      aria-label={`Vizamore on ${s.label}`}
-                      className="grid size-11 place-items-center rounded-full bg-snow/10 text-snow transition-colors hover:bg-coral-500 hover:text-deep focus-visible:shadow-[var(--focus-ring)]"
+                      aria-label={t(`Vizamore on ${s.label}`, `فيزامور على ${s.label}`)}
+                      className="grid size-11 place-items-center rounded-full bg-snow/10 text-snow transition-colors hover:bg-sky-400 hover:text-deep focus-visible:shadow-[var(--focus-ring)]"
                     >
-                      {Logo ? <Logo aria-hidden className="size-[22px]" /> : s.label}
+                      {SocialIcon ? <SocialIcon aria-hidden className="size-[22px]" /> : s.label}
                     </a>
                   </li>
                 );
@@ -55,8 +62,8 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <nav aria-label="Services">
-            <h2 className="text-base font-bold text-snow">Services</h2>
+          <nav aria-label={t("Services", "الخدمات")}>
+            <h2 className="text-base font-bold text-snow">{t("Services", "الخدمات")}</h2>
             <ul className="mt-4 space-y-2.5">
               {services.map((l) => (
                 <li key={l.href}>
@@ -68,8 +75,8 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Company">
-            <h2 className="text-base font-bold text-snow">Company</h2>
+          <nav aria-label={t("Company", "الشركة")}>
+            <h2 className="text-base font-bold text-snow">{t("Company", "الشركة")}</h2>
             <ul className="mt-4 space-y-2.5">
               {company.map((l) => (
                 <li key={l.href}>
@@ -82,14 +89,14 @@ export function SiteFooter() {
           </nav>
 
           <div>
-            <h2 className="text-base font-bold text-snow">Visit or call</h2>
+            <h2 className="text-base font-bold text-snow">{t("Visit or call", "زرنا أو اتصل بنا")}</h2>
             <address className="mt-4 space-y-3 not-italic text-ink-300">
               <p className="flex gap-3">
                 <MapPin aria-hidden className="mt-1 size-4 shrink-0 text-sky-300" />
                 <span>
-                  {site.address.map((l) => (
+                  {site.address.map((l, i) => (
                     <span key={l} className="block">
-                      {l}
+                      {lang === "ar" && i === site.address.length - 1 ? siteAr.city : l}
                     </span>
                   ))}
                 </span>
@@ -98,7 +105,10 @@ export function SiteFooter() {
                 <p key={p.href} className="flex gap-3">
                   <Phone aria-hidden className="mt-1 size-4 shrink-0 text-sky-300" />
                   <a href={p.href} className="hover:text-sky-300">
-                    {p.label}: <span className="font-data">{p.display}</span>
+                    {lang === "ar" ? (siteAr.phoneLabels[p.label] ?? p.label) : p.label}:{" "}
+                    <span dir="ltr" className="font-data">
+                      {p.display}
+                    </span>
                   </a>
                 </p>
               ))}
@@ -108,7 +118,7 @@ export function SiteFooter() {
                   {site.email}
                 </a>
               </p>
-              <p className="pl-7 text-sm">{site.hours}</p>
+              <p className="ps-7 text-sm">{lang === "ar" ? siteAr.hours : site.hours}</p>
             </address>
           </div>
         </div>
@@ -117,28 +127,28 @@ export function SiteFooter() {
           <p>
             © {year} {site.legalName}. {site.tradeLicence}.
           </p>
-          <nav aria-label="Legal">
+          <nav aria-label={t("Legal", "قانوني")}>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               <li>
                 <Link href="/privacy" className="hover:text-sky-300">
-                  Privacy policy
+                  {t("Privacy policy", "سياسة الخصوصية")}
                 </Link>
               </li>
               <li>
                 <Link href="/terms" className="hover:text-sky-300">
-                  Terms and conditions
+                  {t("Terms and conditions", "الشروط والأحكام")}
                 </Link>
               </li>
               <li>
                 <Link href="/cookies" className="hover:text-sky-300">
-                  Cookie policy
+                  {t("Cookie policy", "سياسة ملفات تعريف الارتباط")}
                 </Link>
               </li>
             </ul>
           </nav>
         </div>
         <p className="mt-4 text-xs text-ink-400">
-          Designed by{" "}
+          {t("Designed by", "صمّمه")}{" "}
           <a
             href="https://www.shinelabsinnovations.com"
             target="_blank"

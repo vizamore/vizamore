@@ -53,7 +53,19 @@
 
 - [x] Review build: the "nothing is sent, sign-in code" note is a small corner tag (bottom right on desktop, under the header on phones) that fades out on scroll and returns at the top
 
+- [x] Round 12: updated logo from the brand kit (site, portal, webmail skin, icons, email PNG, receipt); hero headline line spacing so the Charm capital isn't clipped; hero badges trimmed to the 10+ years stat; accent words re-pointed (Boarding pass, 10 years in travel, Holidays, Places, where; Visas, Tours, Flights, Hotels, Travel insurance on their pages; none on Most asked for) and "headed" now "going"; roomier sections with type and buttons a notch smaller; nav hover pill; liquid glass with refraction on the floating bars and selected pills; coral kept for CTAs and attention, sky for icons and highlights; spring press and bounce on toggles, tabs, checkboxes and switches
+
+- [x] Round 13: fonts self-hosted with next/font/local (Google Fonts downloads were failing and Charm and Signika silently fell back to Arial); bigger logo (42px header, 36px phones, 46px footer, larger in the portal); favicon is the reversed mark on a Deep Sea tile (site, portal, webmail); phone top and bottom fade zones removed now the bars are liquid glass
+
+- [x] Round 14: `image.md` brief for all 96 site photos (prompts, sizes, paths; no people, no text; hero excluded); dark mode (token swap, no-flash script, header toggle); Arabic site under /ar (RTL, Tajawal and Aref Ruqaa, every page and form translated, logical classes, language toggle, proxy for bare English URLs); visa and tour forms follow the page instead of remembering an earlier destination; Charm no longer clipped during heading reveals (wider line masks, `display: block` font) and more leading around Charm words; stronger liquid glass (deeper bezel, rim colour split, brighter highlights, clearer tint)
+
+- [x] Round 15: nav selected pill dark again in light mode (light in dark mode), hover is a colour change only (nav links and header toggles), Arabic toggle glyph set in Tajawal and optically centred
+
 ## Open
+- [ ] Native review of the Arabic copy
+- [ ] Arabic fields for tours and job postings in the portal (they show in English on /ar today), and Arabic emails
+- [ ] Arabic legal pages from a lawyer
+- [ ] Generate the photos in `image.md` and replace the current files
 - [ ] Generate production VAPID keys and test push on real devices
 - [ ] Virus scanning for shared files (ClamAV on the server) before launch
 - [ ] Glass on reading content (documenter drift): careers cards and empty state, About address block, service-page link cards, visa fact panels, account enquiry cards, tour tag chips (home visa plates are gone). CLAUDE.md limits glass to navigation, controls, sheets and the enquiry bar

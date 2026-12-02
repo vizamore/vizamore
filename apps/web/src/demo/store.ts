@@ -22,6 +22,9 @@ export type DemoLead = {
   createdAt: string;
   token: string;
   dates: string | null;
+  details?: import("@vizamore/core").EnquiryDetails;
+  from?: string | null;
+  to?: string | null;
 };
 
 export type DemoState = {

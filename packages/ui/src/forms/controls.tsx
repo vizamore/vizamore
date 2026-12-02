@@ -27,7 +27,9 @@ import { Check, ChevronDown, Minus, Phone, Plus, Search } from "../icons";
 import { COUNTRIES } from "@vizamore/core/data/countries";
 import { cn } from "../cn";
 import { ErrorText, Flag, HelpText, IconChip, inputBoxClass, labelClass, type Appearance } from "./field";
+import { useUiText } from "../ui-text";
 import { PickerSurface } from "./picker";
+import { LiquidPill } from "../glass/liquid-glass";
 
 // ---------------------------------------------------------------- segmented toggle
 
@@ -48,6 +50,7 @@ export function Segmented<T extends string>({
   size?: "xs" | "sm" | "md";
   tone?: "light" | "glass";
 }) {
+  const pillId = `seg-${useId()}`;
   return (
     <ToggleButtonGroup
       aria-label={label}
@@ -70,13 +73,18 @@ export function Segmented<T extends string>({
           key={o.value}
           id={o.value}
           className={cn(
-            "inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-pill font-bold text-ink-700 outline-hidden transition-[background-color,color,box-shadow] duration-200",
+            "vz-press relative inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-pill font-bold text-ink-700 outline-hidden transition-[color,box-shadow] duration-200",
             size === "xs" ? "h-6 px-3 text-sm" : size === "sm" ? "h-9 px-3.5 text-sm" : "h-11 px-4 text-[0.95rem]",
-            "hover:text-deep data-[selected]:bg-deep data-[selected]:text-snow data-[selected]:shadow-sm",
+            "hover:text-deep data-[selected]:text-snow",
             "data-[focus-visible]:shadow-[var(--focus-ring)]",
           )}
         >
-          {o.label}
+          {({ isSelected }) => (
+            <>
+              {isSelected ? <LiquidPill layoutId={pillId} tone="dark" /> : null}
+              <span className="relative inline-flex items-center gap-1.5">{o.label}</span>
+            </>
+          )}
         </ToggleButton>
       ))}
     </ToggleButtonGroup>
@@ -112,7 +120,7 @@ export function Stepper({
     "grid size-10 shrink-0 cursor-pointer place-items-center rounded-full bg-white text-deep shadow-[inset_0_0_0_1px_rgba(10,30,43,0.12)] outline-hidden transition-colors hover:bg-sky-50 data-[focus-visible]:shadow-[var(--focus-ring)] data-[disabled]:opacity-40";
   // Cell buttons are drawn at 28px; the pseudo-element keeps a 44px tap area.
   const cellBtn =
-    "relative grid size-7 shrink-0 cursor-pointer place-items-center rounded-full bg-white text-deep shadow-[inset_0_0_0_1px_rgba(10,30,43,0.14)] outline-hidden transition-colors before:absolute before:-inset-2 hover:bg-coral-50 data-[focus-visible]:shadow-[var(--focus-ring)] data-[disabled]:opacity-40";
+    "vz-press relative grid size-7 shrink-0 cursor-pointer place-items-center rounded-full bg-white text-deep shadow-[inset_0_0_0_1px_rgba(10,30,43,0.14)] outline-hidden transition-colors before:absolute before:-inset-2 hover:bg-sky-50 data-[focus-visible]:shadow-[var(--focus-ring)] data-[disabled]:opacity-40";
   return (
     <div className={cn("min-w-0", className)}>
       <NumberField
@@ -170,7 +178,7 @@ export type PhoneValue = { country: string; number: string };
 const POPULAR_DIAL = ["AE", "SA", "QA", "OM", "KW", "BH", "IN", "PK", "PH", "GB", "US"];
 
 export function PhoneField({
-  label = "Phone number",
+  label: labelProp,
   value,
   onChange,
   appearance = "boxed",
@@ -187,6 +195,8 @@ export function PhoneField({
   help?: string;
 }) {
   const id = useId();
+  const t = useUiText();
+  const label = labelProp ?? t.phoneNumber;
   const { contains } = useFilter({ sensitivity: "base" });
   const country = COUNTRIES.find((c) => c.code === value.country) ?? COUNTRIES.find((c) => c.code === "AE")!;
   const items = useMemo(() => {
@@ -200,7 +210,7 @@ export function PhoneField({
   const picker = (
     <DialogTrigger>
       <Button
-        aria-label={`Country code: ${country.name} ${country.dial}`}
+        aria-label={`${t.countryCode}: ${country.name} ${country.dial}`}
         className={cn(
           "relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-pill px-2.5 font-data text-[0.95rem] font-semibold text-deep outline-hidden transition-colors",
           // In a cell the button sits on the 28px value row; the pseudo-element keeps a 44px tap area.
@@ -213,18 +223,18 @@ export function PhoneField({
         <span>{country.dial}</span>
         <ChevronDown aria-hidden className="size-3.5 text-ink-500" />
       </Button>
-      <PickerSurface title="Country code">
+      <PickerSurface title={t.countryCode}>
         {(close) => (
           <Autocomplete filter={contains}>
-            <SearchField aria-label="Search countries" autoFocus className="relative mx-1 mb-2 mt-1 block">
-              <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-500" />
+            <SearchField aria-label={t.searchCountries} autoFocus className="relative mx-1 mb-2 mt-1 block">
+              <Search aria-hidden className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-500" />
               <Input
-                placeholder="Country or code"
-                className="h-12 w-full rounded-pill border border-ink-300 bg-white pl-10 pr-4 text-base outline-hidden focus:border-sky-500 focus:shadow-[0_0_0_2px_var(--color-sky-500)] [&::-webkit-search-cancel-button]:hidden"
+                placeholder={t.countryOrCode}
+                className="h-12 w-full rounded-pill border border-ink-300 bg-white ps-10 pe-4 text-base outline-hidden focus:border-sky-500 focus:shadow-[0_0_0_2px_var(--color-sky-500)] [&::-webkit-search-cancel-button]:hidden"
               />
             </SearchField>
             <ListBox
-              aria-label="Countries"
+              aria-label={t.searchCountries}
               selectionMode="single"
               selectedKeys={[value.country]}
               onSelectionChange={(keys) => {
@@ -270,7 +280,7 @@ export function PhoneField({
             <label htmlFor={`${id}-num`} className={cn("text-[0.8125rem] font-semibold", error ? "text-error" : "text-ink-600")}>
               {label}
             </label>
-            <span className="-ml-2.5 mt-0.5 flex h-7 items-center">
+            <span className="-ms-2.5 mt-0.5 flex h-7 items-center">
               {picker}
               <input
                 id={`${id}-num`}
@@ -282,7 +292,7 @@ export function PhoneField({
                 onChange={(e) => onChange({ ...value, number: e.target.value })}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={[errorId, helpId].filter(Boolean).join(" ") || undefined}
-                className="h-7 w-full min-w-0 bg-transparent pl-1 font-data text-base font-semibold text-deep outline-hidden placeholder:font-normal placeholder:text-ink-500"
+                className="h-7 w-full min-w-0 bg-transparent ps-1 font-data text-base font-semibold text-deep outline-hidden placeholder:font-normal placeholder:text-ink-500"
               />
             </span>
           </span>
@@ -443,8 +453,8 @@ export function TextArea({
 export function Checkbox({ children, isSelected, onChange, className }: { children: ReactNode; isSelected: boolean; onChange: (v: boolean) => void; className?: string }) {
   return (
     <RACCheckbox isSelected={isSelected} onChange={onChange} className={cn("group flex cursor-pointer items-start gap-3 text-base", className)}>
-      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-[5px] border-2 border-ink-400 bg-white transition-colors group-data-[selected]:border-sky-600 group-data-[selected]:bg-sky-600 group-data-[focus-visible]:shadow-[var(--focus-ring)]">
-        <Check aria-hidden className="size-3.5 text-snow opacity-0 group-data-[selected]:opacity-100" strokeWidth={3} />
+      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-[5px] border-2 border-ink-400 bg-white transition-[background-color,border-color,transform] duration-500 [transition-timing-function:var(--ease-spring)] group-data-[pressed]:scale-[0.86] group-data-[pressed]:duration-100 group-data-[selected]:border-sky-600 group-data-[selected]:bg-sky-600 group-data-[focus-visible]:shadow-[var(--focus-ring)]">
+        <Check aria-hidden className="size-3.5 scale-50 text-snow opacity-0 transition-[transform,opacity] duration-500 [transition-timing-function:var(--ease-spring)] group-data-[selected]:scale-100 group-data-[selected]:opacity-100" strokeWidth={3} />
       </span>
       <span>{children}</span>
     </RACCheckbox>
@@ -455,7 +465,7 @@ export function Switch({ children, isSelected, onChange, className, isDisabled }
   return (
     <RACSwitch isSelected={isSelected} onChange={onChange} isDisabled={isDisabled} className={cn("group flex cursor-pointer items-center gap-3 text-base data-[disabled]:opacity-50", className)}>
       <span className="relative h-7 w-12 shrink-0 rounded-pill bg-ink-300 transition-colors group-data-[selected]:bg-sky-600 group-data-[focus-visible]:shadow-[var(--focus-ring)]">
-        <span className="absolute left-1 top-1 size-5 rounded-full bg-white shadow-sm transition-transform duration-200 ease-out group-data-[selected]:translate-x-5" />
+        <span className="absolute start-1 top-1 h-5 w-5 rounded-full bg-white shadow-[0_1px_3px_rgba(10,30,43,0.3)] transition-[transform,width] duration-500 [transition-timing-function:var(--ease-spring)] group-data-[pressed]:w-6 group-data-[selected]:translate-x-5 rtl:group-data-[selected]:-translate-x-5 group-data-[selected]:group-data-[pressed]:translate-x-4 rtl:group-data-[selected]:group-data-[pressed]:-translate-x-4" />
       </span>
       <span>{children}</span>
     </RACSwitch>
@@ -517,7 +527,7 @@ export function NativeSelect({
       {hideLabel ? null : <Label className={cn(labelClass, "mb-1.5")}>{label}</Label>}
       <Button
         className={cn(
-          "flex w-full cursor-pointer items-center justify-between gap-2 rounded-pill border border-ink-300 bg-white pl-4 pr-3 text-left font-semibold text-deep outline-hidden transition-[border-color,box-shadow,background-color] duration-150",
+          "flex w-full cursor-pointer items-center justify-between gap-2 rounded-pill border border-ink-300 bg-white ps-4 pe-3 text-start font-semibold text-deep outline-hidden transition-[border-color,box-shadow,background-color] duration-150",
           "hover:border-sky-400 data-[pressed]:border-sky-500 data-[focus-visible]:border-sky-500 data-[focus-visible]:shadow-[var(--focus-ring)]",
           "group-data-[open]:border-sky-500 group-data-[invalid]:border-error data-[disabled]:cursor-default data-[disabled]:bg-ink-100 data-[disabled]:text-ink-500",
           size === "sm" ? "h-10 text-sm" : "h-12 text-base",

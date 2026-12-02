@@ -1,5 +1,5 @@
 import "server-only";
-import { formatDay, formatRange } from "@vizamore/core";
+import { formatDay, formatRange, type EnquiryDetails } from "@vizamore/core";
 import type { Prisma } from "@vizamore/db";
 import type { BoardLead } from "@/components/account/enquiry-board";
 
@@ -21,6 +21,9 @@ export function toBoardLead(l: LeadForBoard): BoardLead {
     ref: l.ref,
     service: l.service,
     summary: l.summary,
+    details: l.details as EnquiryDetails,
+    from: l.travelFrom,
+    to: l.travelTo,
     dates: l.travelFrom ? (l.travelTo ? formatRange(l.travelFrom, l.travelTo) : formatDay(l.travelFrom)) : null,
     status: l.status,
     consultant: l.assignedTo?.name.split(" ")[0] ?? null,

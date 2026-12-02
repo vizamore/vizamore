@@ -1,6 +1,14 @@
 /* Vizamore UI base. Imported by both apps after `@import "tailwindcss"`. */
 @import "./tokens.css";
 
+/* dark: utilities follow the site theme (data-theme on <html>), not the OS directly. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Spring release for toggles: under-damped, one ~8% overshoot, settles in about 0.5s. */
+:root {
+  --ease-spring: linear(0, 0.029, 0.103, 0.207, 0.326, 0.45, 0.571, 0.683, 0.782, 0.866, 0.935, 0.989, 1.029, 1.056, 1.073, 1.082, 1.083, 1.08, 1.073, 1.064, 1.054, 1.044, 1.034, 1.025, 1.017, 1.01, 1.004, 1, 1);
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
@@ -70,7 +78,7 @@
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(150deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.25) 38%, rgba(255, 255, 255, 0.08) 62%, rgba(255, 255, 255, 0.55));
+    background: linear-gradient(150deg, var(--glass-rim-a), var(--glass-rim-b) 38%, var(--glass-rim-c) 62%, var(--glass-rim-d));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -85,6 +93,55 @@
   }
   .glass-dark::before {
     background: linear-gradient(150deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08) 40%, rgba(255, 255, 255, 0.02) 65%, rgba(255, 255, 255, 0.28));
+  }
+
+  /* Liquid glass: a clear, slightly tinted lens with a lit rim and a soft
+     cast shadow. Refraction is added on top in Chromium (glass/liquid-glass.tsx);
+     this layer is what every browser gets. */
+  /* The lens is mostly clear: a light tint, a bright sheen across the top, a
+     cool caustic glow at the bottom edge, a crisp specular rim and a cast
+     shadow that lifts it off the page. Tints come from --lg-tint-* tokens so
+     dark mode can swap them. */
+  .liquid-glass {
+    background:
+      linear-gradient(180deg, var(--lg-sheen) 0%, var(--lg-sheen-mid) 46%, transparent 54%),
+      radial-gradient(90% 70% at 50% 118%, var(--lg-caustic), transparent 70%),
+      var(--lg-tint, var(--lg-tint-soft));
+    -webkit-backdrop-filter: blur(2px) saturate(190%) brightness(1.08);
+    backdrop-filter: blur(2px) saturate(190%) brightness(1.08);
+    box-shadow:
+      inset 0 0 0 1px var(--lg-rim),
+      inset 0 1.5px 0.5px var(--lg-spec),
+      inset 0 -1.5px 1px var(--lg-spec-low),
+      inset 4px 4px 7px -4px var(--lg-spec),
+      inset -5px -5px 12px -6px var(--lg-shade),
+      0 1px 2px rgba(10, 30, 43, 0.14),
+      0 14px 34px -10px var(--lg-drop);
+  }
+  .liquid-glass-dark {
+    --lg-tint: var(--lg-tint-dark);
+    background:
+      linear-gradient(180deg, rgba(180, 223, 238, 0.3) 0%, rgba(180, 223, 238, 0.06) 48%, rgba(180, 223, 238, 0) 56%),
+      radial-gradient(90% 70% at 50% 120%, rgba(68, 174, 212, 0.45), rgba(68, 174, 212, 0) 70%),
+      var(--lg-tint);
+    box-shadow:
+      inset 0 0 0 1px rgba(180, 223, 238, 0.22),
+      inset 0 1.5px 0.5px rgba(255, 255, 255, 0.55),
+      inset 0 -1px 1px rgba(130, 201, 227, 0.35),
+      inset 3px 3px 6px -3px rgba(180, 223, 238, 0.55),
+      0 2px 4px rgba(10, 30, 43, 0.22),
+      0 12px 26px -8px rgba(10, 30, 43, 0.6);
+  }
+
+  /* Press feel for toggles and tabs: a quick give on press, then a springy
+     release with one soft overshoot (the Apple HIG "direct manipulation" feel). */
+  .vz-press {
+    transition: transform 520ms var(--ease-spring);
+  }
+  .vz-press:active,
+  .vz-press[data-pressed] {
+    transform: scale(0.95);
+    transition: transform 110ms var(--ease-out);
   }
 
   /* Thin rounded scrollbar for scrolling areas inside rounded surfaces. */
@@ -110,6 +167,15 @@
   .vz-modal[data-entering] { animation: vz-rise-in 320ms var(--ease-out); }
   .vz-modal[data-exiting] { animation: vz-rise-out 160ms ease-in forwards; }
 
+  /* ------------------------------------------------------------ heading reveal masks
+     SplitText clips each line while it rises. Charm letters reach well past the
+     line box, so the clip is widened outward (without moving the layout); the
+     accent word is never cut off and nothing jumps when the masks come off. */
+  .vz-line-mask {
+    overflow: visible !important;
+    clip-path: inset(-0.34em -0.3em -0.3em -0.3em);
+  }
+
   /* ------------------------------------------------------------ split flap */
   .flap-char {
     display: inline-block;
@@ -128,6 +194,8 @@
 @keyframes vz-rise-out { to { opacity: 0; transform: translateY(12px); } }
 
 @media (prefers-reduced-transparency: reduce) {
+  .liquid-glass { background: var(--glass-fill-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .liquid-glass-dark { background: var(--color-deep); }
   .glass, .glass-strong { background: var(--glass-fill-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .glass-dark { background: var(--color-ink-800); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

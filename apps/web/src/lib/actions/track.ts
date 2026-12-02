@@ -7,6 +7,7 @@ import { toE164 } from "@vizamore/core";
 import { rateLimit } from "@vizamore/auth/ratelimit";
 import { ensureTrackToken } from "@vizamore/mail";
 import { clientIp } from "@/lib/session";
+import { localePath, toLang } from "@/i18n/lang";
 
 const input = z.object({
   ref: z
@@ -42,5 +43,6 @@ export async function findEnquiry(raw: unknown): Promise<TrackResult> {
   if (!lead) return { ok: false, message: "We couldn't find an enquiry with that reference and phone number. Check both and try again." };
 
   const token = await ensureTrackToken(lead.id);
-  redirect(`/track/${token}`);
+  // Stay in the language the form was filled in.
+  redirect(localePath(`/track/${token}`, toLang((raw as { lang?: unknown } | null)?.lang)));
 }

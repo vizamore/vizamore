@@ -48,7 +48,7 @@ export function SplitFlap({ text, className, play = true }: { text: string; clas
   }, [text, play]);
 
   return (
-    <span className={cn("relative inline-block", className)}>
+    <span dir="ltr" className={cn("relative inline-block", className)}>
       <span className="sr-only">{text}</span>
       <span ref={ref} aria-hidden className="font-data tabular-nums">
         {shown}

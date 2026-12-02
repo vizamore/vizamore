@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Button, useToast } from "@vizamore/ui";
 import { Info, Phone, X } from "@vizamore/ui/icons";
 import { savePushSubscription } from "@/lib/actions/push";
+import { useTr } from "@/i18n/client";
 
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 
@@ -23,6 +24,7 @@ function b64ToBytes(b64: string) {
  */
 export function LiveUpdatesPrompt() {
   const toast = useToast();
+  const t = useTr();
   const [show, setShow] = useState(false);
   const [installEvt, setInstallEvt] = useState<InstallEvent | null>(null);
   const [permission, setPermission] = useState<NotificationPermission | "unsupported">("default");
@@ -64,7 +66,7 @@ export function LiveUpdatesPrompt() {
       const result = await Notification.requestPermission();
       setPermission(result);
       if (result !== "granted") {
-        toast({ tone: "info", message: "Notifications stay off. You can still check this page or your email." });
+        toast({ tone: "info", message: t("Notifications stay off. You can still check this page or your email.", "الإشعارات متوقفة. يمكنك متابعة هذه الصفحة أو بريدك.") });
         return;
       }
       if (VAPID && "serviceWorker" in navigator && "PushManager" in window) {
@@ -72,9 +74,9 @@ export function LiveUpdatesPrompt() {
         const sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID) }));
         await savePushSubscription(sub.toJSON());
       }
-      toast({ tone: "success", message: "Done. We'll let you know as soon as your status changes." });
+      toast({ tone: "success", message: t("Done. We'll let you know as soon as your status changes.", "تم. سنخبرك فور تغيّر حالة طلبك.") });
     } catch {
-      toast({ tone: "error", message: "Couldn't turn on notifications on this device." });
+      toast({ tone: "error", message: t("Couldn't turn on notifications on this device.", "تعذّر تفعيل الإشعارات على هذا الجهاز.") });
     } finally {
       setBusy(false);
     }
@@ -98,37 +100,45 @@ export function LiveUpdatesPrompt() {
   }
 
   return (
-    <aside aria-label="Live updates" className="relative mb-8 overflow-hidden rounded-xl bg-[linear-gradient(160deg,var(--color-sky-100),var(--color-sky-200))] p-5 shadow-md">
-      <button type="button" onClick={dismiss} aria-label="Not now" className="absolute right-2 top-2 grid size-11 place-items-center rounded-full text-ink-700 hover:bg-white/60">
+    <aside aria-label={t("Live updates", "تحديثات مباشرة")} className="relative mb-8 overflow-hidden rounded-xl bg-[linear-gradient(160deg,var(--color-sky-100),var(--color-sky-200))] p-5 shadow-md">
+      <button type="button" onClick={dismiss} aria-label={t("Not now", "ليس الآن")} className="absolute end-2 top-2 grid size-11 place-items-center rounded-full text-ink-700 hover:bg-white/60">
         <X aria-hidden className="size-5" />
       </button>
-      <span aria-hidden className="grid size-11 place-items-center rounded-full bg-coral-500 text-deep">
+      <span aria-hidden className="grid size-11 place-items-center rounded-full bg-sky-600 text-snow">
         <Phone className="size-5" />
       </span>
-      <h2 className="mt-3 pr-10 text-xl font-extrabold leading-snug">Live updates on your application</h2>
+      <h2 className="mt-3 pe-10 text-xl font-extrabold leading-snug">{t("Live updates on your application", "تحديثات مباشرة لطلبك")}</h2>
       <p className="mt-1 text-ink-800">
-        Turn on notifications to hear the moment your status changes or your consultant writes. Add Vizamore to your home screen to open it like an app.
+        {t(
+          "Turn on notifications to hear the moment your status changes or your consultant writes. Add Vizamore to your home screen to open it like an app.",
+          "فعّل الإشعارات لتعرف فور تغيّر حالة طلبك أو عند رسالة من مستشارك. أضف فيزامور إلى شاشتك الرئيسية لتفتحه كتطبيق.",
+        )}
       </p>
       <div className="mt-4 grid gap-2">
         {permission === "default" ? (
           <Button variant="primary" size="lg" isPending={busy} onPress={enableNotifications} className="w-full">
-            Turn on notifications
+            {t("Turn on notifications", "فعّل الإشعارات")}
           </Button>
         ) : null}
         {!standalone && installEvt ? (
           <Button variant="secondary" size="lg" onPress={install} className="w-full">
-            Add to home screen
+            {t("Add to home screen", "أضف إلى الشاشة الرئيسية")}
           </Button>
         ) : null}
       </div>
       {!standalone && !installEvt && ios ? (
         <p className="mt-3 flex items-start gap-2 text-sm text-ink-800">
           <Info aria-hidden className="mt-[3px] size-4 shrink-0 text-sky-700" />
-          On iPhone: tap Share, then Add to Home Screen. Open Vizamore from there to turn on notifications.
+          {t(
+            "On iPhone: tap Share, then Add to Home Screen. Open Vizamore from there to turn on notifications.",
+            "على آيفون: اضغط مشاركة، ثم إضافة إلى الشاشة الرئيسية. افتح فيزامور من هناك لتفعيل الإشعارات.",
+          )}
         </p>
       ) : null}
       {permission === "denied" ? (
-        <p className="mt-3 text-sm text-ink-800">Notifications are blocked for this site. You can allow them in your browser settings.</p>
+        <p className="mt-3 text-sm text-ink-800">
+          {t("Notifications are blocked for this site. You can allow them in your browser settings.", "الإشعارات محظورة لهذا الموقع. يمكنك السماح بها من إعدادات المتصفح.")}
+        </p>
       ) : null}
     </aside>
   );

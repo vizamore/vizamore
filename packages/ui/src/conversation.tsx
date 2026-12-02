@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { FileUp, Info, X } from "./icons";
 import { Button } from "./button";
 import { cn } from "./cn";
+import { useUiText } from "./ui-text";
 
 export type ConversationMessage = {
   id: string;
@@ -36,7 +37,7 @@ export function Conversation({
   help,
   maxFiles = 5,
   className,
-  label = "Messages",
+  label: labelProp,
 }: {
   viewer: "CUSTOMER" | "STAFF";
   initial: ConversationMessage[];
@@ -59,6 +60,8 @@ export function Conversation({
   const fileInput = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const uid = useId();
+  const t = useUiText();
+  const label = labelProp ?? t.messages;
 
   useEffect(() => setMessages(initial), [initial]);
 
@@ -79,7 +82,7 @@ export function Conversation({
   function addFiles(list: FileList | null) {
     if (!list) return;
     const next = [...files, ...Array.from(list)].slice(0, maxFiles);
-    if (files.length + list.length > maxFiles) setError(`Attach up to ${maxFiles} files at a time.`);
+    if (files.length + list.length > maxFiles) setError(t.attachUpTo(maxFiles));
     else setError(null);
     setFiles(next);
     if (fileInput.current) fileInput.current.value = "";
@@ -87,7 +90,7 @@ export function Conversation({
 
   function submit() {
     if (!body.trim() && !files.length) {
-      setError("Write a message or attach a file.");
+      setError(t.writeOrAttach);
       return;
     }
     const form = new FormData();
@@ -109,15 +112,15 @@ export function Conversation({
   return (
     <section aria-label={label} className={cn("flex flex-col", className)}>
       {messages.length ? (
-        <ol ref={listRef} data-lenis-prevent className="vz-scroll max-h-[440px] space-y-3 overflow-y-auto overscroll-contain pr-1">
+        <ol ref={listRef} data-lenis-prevent className="vz-scroll max-h-[440px] space-y-3 overflow-y-auto overscroll-contain pe-1">
           {messages.map((m) => {
             const mine = m.author === viewer;
-            const who = m.author === "STAFF" ? (m.staffName ? `${m.staffName.split(" ")[0]}, Vizamore` : "Vizamore") : viewer === "STAFF" ? "Customer" : "You";
+            const who = m.author === "STAFF" ? (m.staffName ? `${m.staffName.split(" ")[0]}, Vizamore` : "Vizamore") : viewer === "STAFF" ? t.customer : t.you;
             return (
               <li key={m.id} className={cn("flex", mine ? "justify-end" : "justify-start")}>
-                <div className={cn("max-w-[85%] rounded-lg px-4 py-3", mine ? "rounded-br-sm bg-sky-700 text-snow" : "rounded-bl-sm bg-white text-deep shadow-sm")}>
+                <div className={cn("max-w-[85%] rounded-lg px-4 py-3", mine ? "rounded-ee-sm bg-sky-700 text-snow" : "rounded-es-sm bg-white text-deep shadow-sm")}>
                   <p className={cn("text-xs font-semibold", mine ? "text-sky-100" : "text-ink-600")}>
-                    {mine ? "You" : who} · <span className="font-data">{when(m.createdAt)}</span>
+                    {mine ? t.you : who} · <span className="font-data">{when(m.createdAt)}</span>
                   </p>
                   {m.body ? <p className="mt-1 whitespace-pre-wrap break-words">{m.body}</p> : null}
                   {m.attachments.length ? (
@@ -152,7 +155,7 @@ export function Conversation({
 
       <div className="mt-4 rounded-lg bg-white p-2 shadow-[inset_0_0_0_1px_rgba(10,30,43,0.1)] focus-within:shadow-[inset_0_0_0_2px_var(--color-sky-500)]">
         <label className="sr-only" htmlFor={`${uid}-body`}>
-          Message
+          {t.message}
         </label>
         <textarea
           id={`${uid}-body`}
@@ -163,20 +166,20 @@ export function Conversation({
           }}
           rows={2}
           maxLength={5000}
-          placeholder={viewer === "STAFF" ? "Write to the customer…" : "Write to your consultant…"}
+          placeholder={viewer === "STAFF" ? t.writeToCustomer : t.writeToConsultant}
           className="block min-h-[60px] w-full resize-y bg-transparent px-2 py-1.5 text-base text-deep outline-hidden placeholder:text-ink-500"
         />
         {files.length ? (
-          <ul className="flex flex-wrap gap-1.5 px-1 pb-2" aria-label="Files to send">
+          <ul className="flex flex-wrap gap-1.5 px-1 pb-2" aria-label={t.filesToSend}>
             {files.map((f, i) => (
-              <li key={`${f.name}-${i}`} className="inline-flex max-w-full items-center gap-1.5 rounded-pill bg-sky-50 py-1 pl-3 pr-1 text-sm font-semibold text-sky-900">
+              <li key={`${f.name}-${i}`} className="inline-flex max-w-full items-center gap-1.5 rounded-pill bg-sky-50 py-1 ps-3 pe-1 text-sm font-semibold text-sky-900">
                 <span className="truncate">{f.name}</span>
                 <span className="font-data text-xs opacity-80">{kb(f.size)}</span>
                 <button
                   type="button"
                   onClick={() => setFiles((all) => all.filter((_, j) => j !== i))}
                   className="grid size-7 place-items-center rounded-full hover:bg-sky-100"
-                  aria-label={`Remove ${f.name}`}
+                  aria-label={t.removeFile(f.name)}
                 >
                   <X aria-hidden className="size-3.5" />
                 </button>
@@ -190,10 +193,10 @@ export function Conversation({
             htmlFor={`${uid}-files`}
             className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-pill px-3 font-bold text-sky-700 hover:bg-sky-50 has-[+input:focus-visible]:shadow-[var(--focus-ring)]"
           >
-            <FileUp aria-hidden className="size-5" /> Attach files
+            <FileUp aria-hidden className="size-5" /> {t.attachFiles}
           </label>
           <Button variant="primary" isPending={pending} onPress={submit}>
-            Send
+            {t.send}
           </Button>
         </div>
       </div>

@@ -83,3 +83,12 @@
 1. On phones the bottom tab bar is always on screen; pages reserve its height so nothing sits behind it. After signing up or signing in, the account page shows **Live updates on your application**.
 2. **Turn on notifications** asks the browser for permission and registers the device. **Add to home screen** installs Vizamore as an app (on iPhone the card explains Share, then Add to Home Screen).
 3. From then on, status changes and consultant messages arrive as notifications. Tapping one opens the right enquiry.
+
+## 14. Arabic-speaking visitor
+1. Taps the small "ع" toggle in the header (or opens a link to vizamore.com/ar).
+2. The same page opens in Arabic, right to left; links, forms, dialogs, the tracking page and the account stay in Arabic.
+3. Taps "EN" to go back to the same page in English.
+
+## 15. Dark mode
+1. A visitor whose phone is in dark mode sees the site dark from the first paint.
+2. The sun/moon toggle in the header switches it; the choice is remembered in that browser.

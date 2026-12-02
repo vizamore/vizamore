@@ -2,7 +2,7 @@
 
 Travel consultancy platform for a Dubai team:
 
-- **vizamore.com** (`apps/web`): public site built around one enquiry bar (Visas, Tours, Others: flights, hotels, insurance), signup with an emailed code, and `/account` to track enquiries.
+- **vizamore.com** (`apps/web`): public site in English and Arabic (`/ar`), light and dark, built around one enquiry bar (Visas, Tours, Others: flights, hotels, insurance), signup with an emailed code, and `/account` to track enquiries.
 - **team.vizamore.com** (`apps/team`): staff portal with role-based access: leads, customers, tour packages, people, careers, mailboxes and Roundcube settings.
 - **mail.vizamore.com**: Roundcube on iRedMail, with the `deploy/roundcube` skin and plugin.
 
@@ -34,5 +34,7 @@ Tests: `npm test` (Vitest) and `npx playwright test`.
 - A 2560px+ original of the hero photo.
 - Confirm licences for the SGT Tourism photos (Wikimedia Commons, attribution not recorded); HolidayBud photos are Unsplash.
 - Service promises written as copy (About principles, service page points) to confirm with the business.
+- A native Arabic speaker to review the Arabic copy (in each component and `apps/web/src/i18n/`).
+- Generate and drop in the site photos listed in `image.md` (prompts, sizes and file paths; no people, no text).
 
 Deployment: `deploy/GO-LIVE.md`. Progress: `TASKS.md`. Working rules: `CLAUDE.md`.

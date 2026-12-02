@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Heart } from "@vizamore/ui/icons";
 import { cn } from "@vizamore/ui";
+import { useTr } from "@/i18n/client";
 
 const KEY = "vz-saved-tours";
 
@@ -41,12 +42,13 @@ export function useSaved() {
 /** Heart on a tour card. Saved tours are kept in this browser only. */
 export function SaveButton({ slug, title, className }: { slug: string; title: string; className?: string }) {
   const saved = useSaved();
+  const t = useTr();
   const on = saved.includes(slug);
   return (
     <button
       type="button"
       aria-pressed={on}
-      aria-label={on ? `Remove ${title} from saved` : `Save ${title}`}
+      aria-label={on ? t(`Remove ${title} from saved`, `إزالة ${title} من المحفوظات`) : t(`Save ${title}`, `احفظ ${title}`)}
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();

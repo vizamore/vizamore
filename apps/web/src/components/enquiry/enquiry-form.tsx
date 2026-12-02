@@ -3,10 +3,8 @@
 import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  ArrowRight,
   BedDouble,
   Briefcase,
-
   Luggage,
   MapPin,
   Moon,
@@ -30,6 +28,7 @@ import {
   cn,
   useToast,
   type PhoneValue,
+  LiquidPill,
 } from "@vizamore/ui";
 import { addDays, enquirySchema, formatPhone, nightsBetween, toE164, type Service, type ServiceGroupId } from "@vizamore/core";
 import { submitEnquiry } from "@/lib/actions/enquiry";
@@ -40,6 +39,8 @@ import {
   tourDestinationSections,
   visaDestinationSections,
 } from "@/lib/options";
+import { useLang, useTr } from "@/i18n/client";
+import { msg, nightsLabel, summariseEnquiryL } from "@/i18n/data";
 import { useEnquiry, type Prefill } from "./enquiry-context";
 import { receiptRows } from "./receipt";
 
@@ -63,15 +64,10 @@ const initialState = (prefill?: Prefill): State => ({
   phone: { country: "AE", number: "" },
 });
 
-const GROUPS: { id: ServiceGroupId; label: string; icon: ReactNode; first: Service }[] = [
-  { id: "visas", label: "Visas", icon: <Stamp />, first: "visa" },
-  { id: "tours", label: "Tours", icon: <TreePalm />, first: "tour" },
-  { id: "others", label: "Others", icon: <Luggage />, first: "flight" },
-];
-const OTHERS: { value: Service; label: string }[] = [
-  { value: "flight", label: "Flights" },
-  { value: "hotel", label: "Hotels" },
-  { value: "insurance", label: "Insurance" },
+const GROUPS: { id: ServiceGroupId; label: string; ar: string; icon: ReactNode; first: Service }[] = [
+  { id: "visas", label: "Visas", ar: "تأشيرات", icon: <Stamp />, first: "visa" },
+  { id: "tours", label: "Tours", ar: "رحلات", icon: <TreePalm />, first: "tour" },
+  { id: "others", label: "Others", ar: "خدمات أخرى", icon: <Luggage />, first: "flight" },
 ];
 const groupOf = (s: Service): ServiceGroupId => (s === "visa" ? "visas" : s === "tour" ? "tours" : "others");
 
@@ -133,6 +129,17 @@ export function EnquiryForm({
 }) {
   const { request, showResult, packagedCountries } = useEnquiry();
   const toast = useToast();
+  const t = useTr();
+  const lang = useLang();
+  const OTHERS: { value: Service; label: string }[] = [
+    { value: "flight", label: t("Flights", "طيران") },
+    { value: "hotel", label: t("Hotels", "فنادق") },
+    { value: "insurance", label: t("Insurance", "تأمين") },
+  ];
+  const searchCountries = t("Search countries", "ابحث عن دولة");
+  const cityOrAirport = t("City or airport", "مدينة أو مطار");
+  const pickDates = t("Pick dates", "اختر التواريخ");
+  const fromTill = t("From – till", "من – إلى");
   const [service, setService] = useState<Service>(lockService ?? initialService);
   const [state, setState] = useState<State>(() => initialState(prefill));
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -141,7 +148,7 @@ export function EnquiryForm({
   const [website, setWebsite] = useState("");
 
   useEffect(() => {
-    if (!listenToRequests || !request) return;
+    if (!listenToRequests || !request || request.path !== window.location.pathname) return;
     setService(request.service);
     setErrors({});
     setState((s) => {
@@ -158,7 +165,7 @@ export function EnquiryForm({
   }, [request, listenToRequests]);
 
   const group = groupOf(service);
-  const tourSections = useMemo(() => tourDestinationSections(packagedCountries), [packagedCountries]);
+  const tourSections = useMemo(() => tourDestinationSections(packagedCountries, lang), [packagedCountries, lang]);
   const set = <K extends keyof State>(k: K, v: Partial<State[K]>) => {
     setState((s) => ({ ...s, [k]: { ...(s[k] as object), ...v } }));
     setErrors({});
@@ -169,19 +176,20 @@ export function EnquiryForm({
     const check = enquirySchema.safeParse(payload);
     if (!check.success) {
       const raw: Record<string, string> = {};
-      for (const i of check.error.issues) raw[i.path.join(".")] ??= i.message;
+      for (const i of check.error.issues) raw[i.path.join(".")] ??= msg(i.message, lang);
       setErrors(fieldErrors(raw));
       return;
     }
     startTransition(async () => {
       const res = await submitEnquiry(payload, { source, packageSlug, website, startedAt: startedAt.current });
       if (!res.ok) {
-        if (res.errors) setErrors(fieldErrors(res.errors));
-        if (res.message) toast({ tone: "error", message: res.message });
+        if (res.errors) setErrors(fieldErrors(Object.fromEntries(Object.entries(res.errors).map(([k, v]) => [k, msg(v, lang)]))));
+        if (res.message) toast({ tone: "error", message: msg(res.message, lang) });
         return;
       }
       const e164 = toE164(state.phone);
-      showResult(res, e164 ? formatPhone(e164) : state.phone.number, receiptRows(payload as Parameters<typeof receiptRows>[0]));
+      const shown = lang === "ar" ? { ...res, summary: summariseEnquiryL(payload as unknown as Parameters<typeof summariseEnquiryL>[0], "ar") } : res;
+      showResult(shown, e164 ? formatPhone(e164) : state.phone.number, receiptRows(payload as Parameters<typeof receiptRows>[0], lang));
       setState((s) => ({ ...initialState(), phone: s.phone }));
       startedAt.current = Date.now();
     });
@@ -200,9 +208,9 @@ export function EnquiryForm({
         <Checkbox
           isSelected={state.flight.tripType === "return"}
           onChange={(on) => set("flight", { tripType: on ? "return" : "oneway" })}
-          className="shrink-0 items-center gap-2 py-3 pr-2 text-sm font-semibold text-ink-700 [&>span:first-child]:mt-0"
+          className="shrink-0 items-center gap-2 py-3 pe-2 text-sm font-semibold text-ink-700 [&>span:first-child]:mt-0"
         >
-          Return
+          {t("Return", "عودة")}
         </Checkbox>
       </div>
     ) : (
@@ -217,11 +225,11 @@ export function EnquiryForm({
           <SearchSelect
             key="dest"
             appearance={cell}
-            label="Destination"
-            placeholder="Where are you going?"
+            label={t("Destination", "الوجهة")}
+            placeholder={t("Where are you going?", "إلى أين ستسافر؟")}
             icon={<MapPin />}
-            sections={visaDestinationSections}
-            searchPlaceholder="Search countries"
+            sections={visaDestinationSections(lang)}
+            searchPlaceholder={searchCountries}
             value={state.visa.destination}
             onChange={(v) => set("visa", { destination: v })}
             error={errors.destination}
@@ -232,16 +240,16 @@ export function EnquiryForm({
             </IconChip>
             <div className="flex min-w-0 flex-1 flex-col leading-tight">
               <span id="purpose-label" className="text-[0.8125rem] font-semibold text-ink-600">
-                Purpose
+                {t("Purpose", "الغرض")}
               </span>
               <Segmented
-                label="Purpose of travel"
+                label={t("Purpose of travel", "غرض السفر")}
                 size="xs"
                 tone="glass"
                 className="mt-0.5 self-start"
                 options={[
-                  { value: "tourist", label: "Tourist" },
-                  { value: "business", label: "Business" },
+                  { value: "tourist", label: t("Tourist", "سياحة") },
+                  { value: "business", label: t("Business", "عمل") },
                 ]}
                 value={state.visa.purpose}
                 onChange={(v) => set("visa", { purpose: v })}
@@ -256,11 +264,11 @@ export function EnquiryForm({
             multiple
             max={10}
             appearance={cell}
-            label="Destinations"
-            placeholder="Pick one or more"
+            label={t("Destinations", "الوجهات")}
+            placeholder={t("Pick one or more", "اختر وجهة أو أكثر")}
             icon={<MapPin />}
             sections={tourSections}
-            searchPlaceholder="Search countries"
+            searchPlaceholder={searchCountries}
             value={state.tour.destinations}
             onChange={(v) => set("tour", { destinations: v })}
             error={errors.destinations}
@@ -268,8 +276,8 @@ export function EnquiryForm({
           <DateRangeField
             key="dates"
             appearance={cell}
-            label="Travel dates"
-            placeholder="From – till"
+            label={t("Travel dates", "تواريخ السفر")}
+            placeholder={fromTill}
             value={state.tour.dates}
             onChange={(r) => set("tour", { dates: r })}
             error={errors.dates}
@@ -280,10 +288,10 @@ export function EnquiryForm({
           <FreeCombo
             key="from"
             appearance={cell}
-            label="From"
-            placeholder="City or airport"
+            label={t("From", "من")}
+            placeholder={cityOrAirport}
             icon={<PlaneTakeoff />}
-            options={airportOptions}
+            options={airportOptions(lang)}
             value={state.flight.from}
             onChange={(v) => set("flight", { from: v })}
             error={errors.from}
@@ -291,10 +299,10 @@ export function EnquiryForm({
           <FreeCombo
             key="to"
             appearance={cell}
-            label="To"
-            placeholder="City or airport"
+            label={t("To", "إلى")}
+            placeholder={cityOrAirport}
             icon={<PlaneLanding />}
-            options={airportOptions}
+            options={airportOptions(lang)}
             value={state.flight.to}
             onChange={(v) => set("flight", { to: v })}
             error={errors.to}
@@ -303,8 +311,8 @@ export function EnquiryForm({
             <DateRangeField
               key="fdates"
               appearance={cell}
-              label="Depart – return"
-              placeholder="Pick dates"
+              label={t("Depart – return", "الذهاب – العودة")}
+              placeholder={pickDates}
               value={state.flight.dates}
               onChange={(r) => set("flight", { dates: r })}
               error={errors.flightDates}
@@ -313,8 +321,8 @@ export function EnquiryForm({
             <DateField
               key="fdate"
               appearance={cell}
-              label="Depart"
-              placeholder="Pick a date"
+              label={t("Depart", "الذهاب")}
+              placeholder={t("Pick a date", "اختر تاريخًا")}
               value={state.flight.date}
               onChange={(d) => set("flight", { date: d })}
               error={errors.flightDates}
@@ -326,10 +334,10 @@ export function EnquiryForm({
           <FreeCombo
             key="loc"
             appearance={cell}
-            label="Location"
-            placeholder="City or area"
+            label={t("Location", "الموقع")}
+            placeholder={t("City or area", "مدينة أو منطقة")}
             icon={<BedDouble />}
-            options={cityOptions}
+            options={cityOptions(lang)}
             value={state.hotel.location}
             onChange={(v) => set("hotel", { location: v })}
             error={errors.location}
@@ -337,8 +345,8 @@ export function EnquiryForm({
           <DateRangeField
             key="hdates"
             appearance={cell}
-            label="Check-in – check-out"
-            placeholder="Pick dates"
+            label={t("Check-in – check-out", "الوصول – المغادرة")}
+            placeholder={pickDates}
             value={state.hotel.dates}
             onChange={hotelSetDates}
             error={errors.dates}
@@ -346,13 +354,13 @@ export function EnquiryForm({
           <Stepper
             key="nights"
             appearance={cell}
-            label="Duration"
+            label={t("Duration", "المدة")}
             icon={<Moon />}
             value={state.hotel.nights}
             onChange={hotelSetNights}
             min={1}
             max={90}
-            unit={(n) => `${n} night${n === 1 ? "" : "s"}`}
+            unit={(n) => nightsLabel(n, lang)}
             error={errors.nights}
           />,
         ];
@@ -363,11 +371,11 @@ export function EnquiryForm({
             multiple
             max={20}
             appearance={cell}
-            label="Countries"
-            placeholder="Where will you travel?"
+            label={t("Countries", "الدول")}
+            placeholder={t("Where will you travel?", "إلى أين ستسافر؟")}
             icon={<ShieldCheck />}
-            sections={insuranceSections}
-            searchPlaceholder="Search countries"
+            sections={insuranceSections(lang)}
+            searchPlaceholder={searchCountries}
             value={state.insurance.countries}
             onChange={(v) => set("insurance", { countries: v })}
             error={errors.countries}
@@ -375,8 +383,8 @@ export function EnquiryForm({
           <DateRangeField
             key="idates"
             appearance={cell}
-            label="Cover dates"
-            placeholder="From – till"
+            label={t("Cover dates", "مدة التغطية")}
+            placeholder={fromTill}
             value={state.insurance.dates}
             onChange={(r) => set("insurance", { dates: r })}
             error={errors.dates}
@@ -390,7 +398,7 @@ export function EnquiryForm({
   );
 
   const honeypot = (
-    <div aria-hidden className="absolute -left-[9999px] top-0 h-px w-px overflow-hidden">
+    <div aria-hidden className="sr-only">
       <label>
         Website
         <input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
@@ -406,13 +414,13 @@ export function EnquiryForm({
       onPress={submit}
       className={cn(variant === "bar" ? "h-16 shrink-0 self-center rounded-lg px-7" : "mt-2 w-full")}
     >
-      Get info
+      {t("Get info", "اطلب المعلومات")}
     </Button>
   );
 
   const othersSwitch = group === "others" && !lockService ? (
     <Segmented
-      label="Which service"
+      label={t("Which service", "أي خدمة")}
       size="sm"
       tone="glass"
       options={OTHERS}
@@ -423,12 +431,12 @@ export function EnquiryForm({
 
   const tripSwitch = service === "flight" && variant === "bar" ? (
     <Segmented
-      label="Trip type"
+      label={t("Trip type", "نوع الرحلة")}
       size="sm"
       tone="glass"
       options={[
-        { value: "return", label: "Round trip" },
-        { value: "oneway", label: "One way" },
+        { value: "return", label: t("Round trip", "ذهاب وعودة") },
+        { value: "oneway", label: t("One way", "ذهاب فقط") },
       ]}
       value={state.flight.tripType}
       onChange={(v) => set("flight", { tripType: v })}
@@ -440,9 +448,9 @@ export function EnquiryForm({
     return (
       <div data-enquire-anchor={listenToRequests ? "" : undefined} className={cn("relative scroll-mt-32", className)}>
         {honeypot}
-        <div className="mb-2 flex flex-wrap items-center gap-2 pl-2">
+        <div className="mb-2 flex flex-wrap items-center gap-2 ps-2">
           {!lockService ? (
-            <div role="tablist" aria-label="What do you need?" className="glass glass-strong inline-flex rounded-pill p-1">
+            <div role="tablist" aria-label={t("What do you need?", "ماذا تحتاج؟")} className="glass glass-strong inline-flex rounded-pill p-1">
               {GROUPS.map((g) => (
                 <button
                   key={g.id}
@@ -451,16 +459,16 @@ export function EnquiryForm({
                   aria-selected={group === g.id}
                   onClick={() => { setService(g.first); setErrors({}); }}
                   className={cn(
-                    "relative inline-flex h-11 items-center gap-2 rounded-pill px-5 text-[0.95rem] font-bold outline-hidden transition-colors focus-visible:shadow-[var(--focus-ring)] [&_svg]:size-[18px]",
+                    "vz-press relative inline-flex h-11 items-center gap-2 rounded-pill px-5 text-[0.95rem] font-bold outline-hidden transition-colors focus-visible:shadow-[var(--focus-ring)] [&_svg]:size-[18px]",
                     group === g.id ? "text-snow" : "text-ink-700 hover:text-deep",
                   )}
                 >
                   {group === g.id ? (
-                    <motion.span layoutId="enquiry-tab" className="absolute inset-0 rounded-pill bg-deep" transition={{ type: "spring", stiffness: 420, damping: 36 }} />
+                    <LiquidPill layoutId="enquiry-tab" tone="dark" />
                   ) : null}
                   <span className="relative inline-flex items-center gap-2">
                     {g.icon}
-                    {g.label}
+                    {lang === "ar" ? g.ar : g.label}
                   </span>
                 </button>
               ))}
@@ -469,7 +477,7 @@ export function EnquiryForm({
           {othersSwitch ? <div className="glass glass-strong rounded-pill p-0.5">{othersSwitch}</div> : null}
           {tripSwitch ? <div className="glass glass-strong rounded-pill p-0.5">{tripSwitch}</div> : null}
         </div>
-        <div role="tabpanel" aria-label="Enquiry details" className="glass glass-strong flex items-stretch gap-2 rounded-xl p-2 pl-3">
+        <div role="tabpanel" aria-label={t("Enquiry details", "تفاصيل الطلب")} className="glass glass-strong flex items-stretch gap-2 rounded-xl p-2 ps-3">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div
               key={service}
@@ -480,7 +488,7 @@ export function EnquiryForm({
               className="flex min-w-0 flex-1 items-stretch divide-x divide-ink-200/80"
             >
               {[...fields, phoneField].map((f, i) => (
-                <div key={i} className="min-w-0 flex-1 px-1 first:pl-0 last:min-w-[248px] last:flex-[1.25]">
+                <div key={i} className="min-w-0 flex-1 px-1 first:ps-0 last:min-w-[248px] last:flex-[1.25]">
                   {f}
                 </div>
               ))}
@@ -498,7 +506,7 @@ export function EnquiryForm({
       {honeypot}
       {heading}
       {!lockService ? (
-        <div role="tablist" aria-label="What do you need?" className="grid grid-cols-3 gap-2.5">
+        <div role="tablist" aria-label={t("What do you need?", "ماذا تحتاج؟")} className="grid grid-cols-3 gap-2.5">
           {GROUPS.map((g) => (
             <button
               key={g.id}
@@ -512,7 +520,7 @@ export function EnquiryForm({
               )}
             >
               {g.icon}
-              {g.label}
+              {lang === "ar" ? g.ar : g.label}
             </button>
           ))}
         </div>
@@ -523,7 +531,7 @@ export function EnquiryForm({
           {tripSwitch}
         </div>
       ) : null}
-      <div className="mt-3 divide-y divide-ink-200/80" role="tabpanel" aria-label="Enquiry details">
+      <div className="mt-3 divide-y divide-ink-200/80" role="tabpanel" aria-label={t("Enquiry details", "تفاصيل الطلب")}>
         {[...fields, phoneField].map((f, i) => (
           <div key={`${service}-${i}`} className="py-1">
             {f}
@@ -531,7 +539,7 @@ export function EnquiryForm({
         ))}
       </div>
       {submitButton}
-      <p className="mt-3 text-center text-sm text-ink-600">A consultant calls you back on this number.</p>
+      <p className="mt-3 text-center text-sm text-ink-600">{t("A consultant calls you back on this number.", "يتصل بك مستشار على هذا الرقم.")}</p>
     </div>
   );
 }

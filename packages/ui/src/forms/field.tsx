@@ -17,13 +17,13 @@ export const inputBoxClass =
 export function triggerClass(appearance: Appearance, invalid?: boolean) {
   return appearance === "cell"
     ? cn(
-        "group flex w-full min-h-[64px] items-center gap-3 rounded-md px-3 py-2 text-left outline-hidden transition-colors duration-150",
+        "group flex w-full min-h-[64px] items-center gap-3 rounded-md px-3 py-2 text-start outline-hidden transition-colors duration-150",
         "hover:bg-white/55 data-[hovered]:bg-white/55 data-[focus-visible]:shadow-[var(--focus-ring)] data-[pressed]:bg-white/70",
         invalid && "bg-error-bg/80",
       )
     : cn(
         inputBoxClass,
-        "flex items-center gap-3 text-left cursor-pointer data-[focus-visible]:border-sky-500 data-[focus-visible]:shadow-[0_0_0_2px_var(--color-sky-500)]",
+        "flex items-center gap-3 text-start cursor-pointer data-[focus-visible]:border-sky-500 data-[focus-visible]:shadow-[0_0_0_2px_var(--color-sky-500)]",
         invalid && "border-error",
       );
 }
@@ -33,7 +33,7 @@ export function IconChip({ children, className }: { children: ReactNode; classNa
   return (
     <span
       aria-hidden
-      className={cn("grid size-10 shrink-0 place-items-center rounded-full bg-coral-50 text-coral-600 shadow-[inset_0_0_0_1px_rgba(253,97,75,0.16)] [&_svg]:size-[18px]", className)}
+      className={cn("grid size-10 shrink-0 place-items-center rounded-full bg-sky-50 text-sky-700 shadow-[inset_0_0_0_1px_rgba(5,147,198,0.18)] [&_svg]:size-[18px]", className)}
     >
       {children}
     </span>

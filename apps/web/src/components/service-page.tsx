@@ -1,6 +1,9 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { useTr } from "@/i18n/client";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "@vizamore/ui/icons";
+import Link from "@/components/site/link";
 import type { Service } from "@vizamore/core";
 import { Reveal, RevealText } from "@vizamore/ui";
 import { PageIntro } from "@/components/site/page-intro";
@@ -24,7 +27,7 @@ export function ServicePage({
 }: {
   service: Service;
   crumb: { href: string; label: string };
-  title: string;
+  title: ReactNode;
   lead: string;
   formTitle: string;
   image: string;
@@ -33,6 +36,7 @@ export function ServicePage({
   points: Point[];
   siblings: { href: string; label: string; line: string }[];
 }) {
+  const t = useTr();
   return (
     <>
       <PageIntro
@@ -62,7 +66,7 @@ export function ServicePage({
         </div>
       </section>
 
-      <section aria-label="Other services" className="section">
+      <section aria-label={t("Other services", "خدمات أخرى")} className="section">
         <div className="container-vz grid gap-4 md:grid-cols-2">
           {siblings.map((s) => (
             <Link key={s.href} href={s.href} className="glass group flex items-center justify-between gap-4 rounded-xl px-6 py-6 transition-colors hover:bg-white">
@@ -71,7 +75,7 @@ export function ServicePage({
                 <span className="mt-1 block text-ink-600">{s.line}</span>
               </span>
               <span aria-hidden className="inline-flex h-11 shrink-0 items-center rounded-pill bg-deep px-5 font-bold text-snow transition-colors group-hover:bg-ink-800">
-                View
+                {t("View", "اعرض")}
               </span>
             </Link>
           ))}

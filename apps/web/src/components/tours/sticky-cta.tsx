@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDown } from "@vizamore/ui/icons";
 import { scrollToTarget } from "@vizamore/ui";
+import { useTr } from "@/i18n/client";
 
 /**
  * Phones: a coral bar pinned above the tab bar that jumps to the enquiry form
  * (after the travel-app reference's "Book now"). Hides once the form is on screen.
  */
 export function StickyTourCta() {
+  const t = useTr();
   const [hidden, setHidden] = useState(false);
   useEffect(() => {
     const form = document.getElementById("book");
@@ -24,9 +25,9 @@ export function StickyTourCta() {
       <button
         type="button"
         onClick={() => scrollToTarget("#book", -90)}
-        className="flex h-14 w-full items-center justify-center gap-2 rounded-pill bg-coral-500 text-[1.0625rem] font-bold text-deep shadow-[0_14px_30px_-10px_rgba(10,30,43,0.45)]"
+        className="tone-keep flex h-14 w-full items-center justify-center gap-2 rounded-pill bg-coral-500 text-[1.0625rem] font-bold text-deep shadow-[0_14px_30px_-10px_rgba(10,30,43,0.45)]"
       >
-        Get info on this trip
+        {t("Get info on this trip", "اطلب معلومات هذه الرحلة")}
       </button>
     </div>
   );

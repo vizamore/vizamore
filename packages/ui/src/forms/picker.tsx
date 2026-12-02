@@ -5,6 +5,7 @@ import { Dialog, Heading, Modal, ModalOverlay, Popover, type PopoverProps } from
 import { X } from "../icons";
 import { cn } from "../cn";
 import { useIsPhone } from "../use-media";
+import { useUiText } from "../ui-text";
 
 /**
  * The surface a field's picker opens in: an anchored glass popover on larger
@@ -25,10 +26,11 @@ export function PickerSurface({
   className?: string;
 }) {
   const phone = useIsPhone();
+  const closeLabel = useUiText().close;
 
   if (phone) {
     return (
-      <ModalOverlay isDismissable className="vz-modal-overlay fixed inset-0 z-[80] flex items-end bg-deep/35 backdrop-blur-[2px]">
+      <ModalOverlay isDismissable className="vz-modal-overlay fixed inset-0 z-[80] flex items-end bg-[var(--scrim)] backdrop-blur-[2px]">
         <Modal className="vz-modal w-full outline-hidden">
           <Dialog aria-label={title} className="flex max-h-[86dvh] flex-col rounded-t-xl bg-snow pb-[env(safe-area-inset-bottom)] shadow-xl outline-hidden">
             {({ close }) => (
@@ -41,7 +43,7 @@ export function PickerSurface({
                     type="button"
                     onClick={close}
                     className="grid size-11 place-items-center rounded-full text-ink-700 hover:bg-ink-100"
-                    aria-label="Close"
+                    aria-label={closeLabel}
                   >
                     <X className="size-5" aria-hidden />
                   </button>

@@ -2,7 +2,7 @@
 // Usage: npm run build:demo                    (served at the domain root)
 //        BASE_PATH=/vizamore npm run build:demo   (served at <user>.github.io/vizamore)
 import { spawnSync } from "node:child_process";
-import { copyFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 
 const base = (process.env.BASE_PATH ?? "").replace(/\/$/, "");
@@ -38,6 +38,22 @@ function walk(dir) {
   }
 }
 walk(outDir);
+
+// Pages live under /en and /ar (app/[lang]); there is no proxy on a static
+// host to serve English at the bare URL, so the root page forwards to /en/
+// (like the live site, English unless the visitor picks Arabic) and the 404
+// page is the English one.
+if (!existsSync(join(outDir, "index.html"))) {
+  writeFileSync(
+    join(outDir, "index.html"),
+    `<!doctype html><meta charset="utf-8"><title>Vizamore</title><meta name="robots" content="noindex"><script>location.replace("en/")</script><meta http-equiv="refresh" content="0;url=en/"><a href="en/">Vizamore</a>
+`,
+  );
+}
+for (const lang of ["en", "ar"]) {
+  const missing = join(outDir, lang, "404", "index.html");
+  if (lang === "en" && existsSync(missing)) copyFileSync(missing, join(outDir, "404.html"));
+}
 
 // GitHub Pages runs Jekyll unless told not to, and Jekyll drops _next/.
 writeFileSync(join(outDir, ".nojekyll"), "");

@@ -6,6 +6,8 @@ Result shapes: `{ ok: true, message?, ... }` or `{ ok: false, message, errors? }
 
 ## Public site (`apps/web/src/lib/actions`)
 
+Actions return English messages; the site shows them in the page language through `msg()` in `src/i18n/data.ts` (add the Arabic there when you add a message). `findEnquiry` and `signOut` take the page language (`lang` in the input, a `lang` form field) so their redirects stay in it.
+
 ### `submitEnquiry(input, meta)` (enquiry.ts)
 - `input`: one of the service shapes in `packages/core/src/enquiry.ts`, each with `phone: { country, number }`.
 - `meta`: `{ source, packageSlug?, website (honeypot), startedAt (ms) }`.
@@ -25,7 +27,7 @@ Result shapes: `{ ok: true, message?, ... }` or `{ ok: false, message, errors? }
 ### `applyForJob(formData)` (careers.ts)
 Fields: `postingId, name, email, phoneCountry, phone?, coverNote?, cv` (PDF up to 5 MB, header checked), honeypot `website`. 5 per hour per IP.
 
-### `findEnquiry({ ref, phone })` (track.ts)
+### `findEnquiry({ ref, phone, lang? })` (track.ts)
 Tracking without an account. Rate limit: 10 per 15 minutes per IP. Both the reference (`VZ-YY-NNNNN`) and the enquiry's phone number must match. On a match it redirects to `/track/<token>` (creating the token if needed); otherwise it returns `{ ok: false, errors?, message? }`.
 
 ### Conversations (messages.ts)

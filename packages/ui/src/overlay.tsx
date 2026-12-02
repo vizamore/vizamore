@@ -5,6 +5,7 @@ import { Dialog, Heading, Modal, ModalOverlay } from "react-aria-components";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Info, TriangleAlert, X } from "./icons";
 import { cn } from "./cn";
+import { useUiText } from "./ui-text";
 
 // ---------------------------------------------------------------- modal dialog
 
@@ -27,12 +28,13 @@ export function GlassDialog({
   isDismissable?: boolean;
   className?: string;
 }) {
+  const closeLabel = useUiText().close;
   return (
     <ModalOverlay
       isOpen={isOpen}
       onOpenChange={onOpenChange}
       isDismissable={isDismissable}
-      className="vz-modal-overlay fixed inset-0 z-[60] flex items-end justify-center bg-deep/40 p-0 backdrop-blur-[3px] sm:items-center sm:p-6"
+      className="vz-modal-overlay fixed inset-0 z-[60] flex items-end justify-center bg-[var(--scrim)] p-0 backdrop-blur-[3px] sm:items-center sm:p-6"
     >
       <Modal
         className={cn(
@@ -47,7 +49,7 @@ export function GlassDialog({
           aria-label={hideTitle ? title : undefined}
           className={cn(
             // The rounded surface never scrolls itself; an inner area does, so the scrollbar stays inside the corners.
-            "glass glass-strong relative flex max-h-[92dvh] flex-col overflow-hidden rounded-t-xl outline-hidden [--glass-fill:rgba(254,253,254,0.95)] sm:rounded-xl",
+            "glass glass-strong relative flex max-h-[92dvh] flex-col overflow-hidden rounded-t-xl outline-hidden [--glass-fill:color-mix(in_srgb,var(--color-snow)_95%,transparent)] sm:rounded-xl",
             className,
           )}
         >
@@ -57,15 +59,15 @@ export function GlassDialog({
                 <button
                   type="button"
                   onClick={close}
-                  aria-label="Close"
-                  className="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full text-ink-700 hover:bg-white/70 focus-visible:shadow-[var(--focus-ring)]"
+                  aria-label={closeLabel}
+                  className="absolute end-3 top-3 z-10 grid size-11 place-items-center rounded-full text-ink-700 hover:bg-white/70 focus-visible:shadow-[var(--focus-ring)]"
                 >
                   <X aria-hidden className="size-5" />
                 </button>
               ) : null}
               <div className="vz-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-8">
                 {hideTitle ? null : (
-                  <Heading slot="title" className="pr-10 text-2xl font-extrabold">
+                  <Heading slot="title" className="pe-10 text-2xl font-extrabold">
                     {title}
                   </Heading>
                 )}

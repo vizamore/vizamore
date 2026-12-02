@@ -14,29 +14,21 @@
   @media (min-width: 1024px) {
     :root { --tabbar-h: 0px; }
   }
-  /* Phone fade zones: solid page colour where the bar floats, easing to clear
-     toward the content, so scrolling content dissolves rather than being cut. */
-  .vz-fade-top {
-    background: linear-gradient(180deg, var(--color-sky-100) 0%, var(--color-sky-100) 55%, rgba(218, 239, 246, 0.9) 68%, rgba(218, 239, 246, 0.5) 84%, rgba(218, 239, 246, 0) 100%);
-  }
-  .vz-fade-bottom {
-    background: linear-gradient(0deg, var(--color-sky-100) 0%, var(--color-sky-100) 58%, rgba(218, 239, 246, 0.9) 70%, rgba(218, 239, 246, 0.5) 85%, rgba(218, 239, 246, 0) 100%);
-  }
-  /* Over the Deep Sea footer the zones fade to Deep Sea instead. */
-  .vz-fade-top.vz-fade-dark {
-    background: linear-gradient(180deg, var(--color-deep) 0%, var(--color-deep) 55%, rgba(10, 30, 43, 0.9) 68%, rgba(10, 30, 43, 0.5) 84%, rgba(10, 30, 43, 0) 100%);
-  }
-  .vz-fade-bottom.vz-fade-dark {
-    background: linear-gradient(0deg, var(--color-deep) 0%, var(--color-deep) 58%, rgba(10, 30, 43, 0.9) 70%, rgba(10, 30, 43, 0.5) 85%, rgba(10, 30, 43, 0) 100%);
-  }
   body { background: linear-gradient(180deg, var(--color-sky-100) 0, var(--color-sky-50) 900px, var(--color-sky-100) 100%); }
 }
+
+/* Hero scrims behind the headline: pale sky by day, Deep Sea in dark mode (RGB triplets). */
+:root { --hero-scrim-a: 218 239 246; --hero-scrim-b: 205 233 243; --hero-scrim-c: 180 223 238; }
+:root[data-theme="dark"] { --hero-scrim-a: 9 20 29; --hero-scrim-b: 11 25 36; --hero-scrim-c: 13 30 43; }
+
+/* Roomier desktop: wider side margins than the brand minimum. */
+@media (min-width: 1024px) { :root { --gutter: 40px; } }
 
 @layer components {
   /* Section rhythm: 96px desktop, 64px mobile (brand style rules) */
   /* Section rhythm scales with the usable viewport height (after browser chrome), capped at the brand's 64/96px. */
-  .section { padding-block: clamp(3rem, 8svh, 5rem); }
-  @media (min-width: 768px) { .section { padding-block: clamp(4rem, 11svh, 8rem); } }
+  .section { padding-block: clamp(4rem, 10svh, 6rem); }
+  @media (min-width: 768px) { .section { padding-block: clamp(5.5rem, 14svh, 10rem); } }
 
   .display {
     font-weight: 800;
@@ -48,21 +40,26 @@
   .hero-display {
     font-weight: 800;
     letter-spacing: -0.025em;
-    line-height: 1.02;
-    font-size: max(2.1rem, min(clamp(2.5rem, 1.7rem + 3.6vw, 3.4rem), 6.4svh));
+    line-height: 1.1;
+    font-size: max(2rem, min(clamp(2.3rem, 1.6rem + 3.3vw, 3.1rem), 6svh));
   }
   @media (min-width: 1024px) {
-    .hero-display { font-size: min(clamp(3.4rem, 1.4rem + 4.2vw, 5.4rem), 10.5svh); }
+    .hero-display { font-size: min(clamp(3.2rem, 1.3rem + 3.8vw, 4.9rem), 9.6svh); }
   }
   .h2 {
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.06;
     /* Width-driven size, also capped by viewport height so a heading never eats a short screen. */
-    font-size: max(1.75rem, min(clamp(2rem, 1.1rem + 2.8vw, 3.6rem), 6.2svh));
+    font-size: max(1.65rem, min(clamp(1.85rem, 1rem + 2.5vw, 3.2rem), 5.6svh));
   }
-  .h3 { font-weight: 800; font-size: clamp(1.4rem, 1.1rem + 0.9vw, 1.9rem); line-height: 1.2; }
-  .lead { font-size: max(1rem, min(clamp(1.0625rem, 0.95rem + 0.4vw, 1.3rem), 2.35svh)); line-height: 1.6; color: var(--color-ink-600); max-width: 60ch; }
+  .h3 { font-weight: 800; font-size: clamp(1.3rem, 1.05rem + 0.8vw, 1.7rem); line-height: 1.2; }
+  /* A Charm word is taller than the Nunito around it: give its heading more
+     leading so it never touches the line above or below. */
+  :is(.display, .hero-display, .h2, .h3, h1, h2, h3):has(.charm) { line-height: 1.2; }
+  :is(.display, .hero-display, .h2, h1, h2):has(.charm) + :is(p, .lead) { margin-top: max(0.9rem, 0.35em); }
+
+  .lead { font-size: max(1rem, min(clamp(1rem, 0.92rem + 0.35vw, 1.2rem), 2.2svh)); line-height: 1.6; color: var(--color-ink-600); max-width: 60ch; }
 
   /* Charm: one word per heading, never below 24px, sized ~115% of the Nunito beside it */
   .charm {
@@ -70,7 +67,7 @@
     font-weight: 700;
     font-size: 1.16em;
     letter-spacing: 0;
-    line-height: 0.9;
+    line-height: 1;
     padding-inline: 0.04em;
     /* Accent words read as a proper noun in the heading: "and More", "a Visa". */
     text-transform: capitalize;
@@ -104,6 +101,28 @@
   }
   .band-tint { background: linear-gradient(180deg, rgba(180, 223, 238, 0), var(--color-sky-200) 14%, var(--color-sky-200) 86%, rgba(180, 223, 238, 0)); }
 }
+
+/* Arabic: tracking breaks letter joins, and Arabic script needs more leading
+   than Latin. The accent word becomes Aref Ruqaa (through --font-script). */
+/* Arabic faces go first on Arabic pages: the Latin font variables carry their
+   own fallbacks (Arial, system-ui), which have Arabic letters and would win
+   before Tajawal or Aref Ruqaa were ever reached. Latin words and digits fall
+   through to Nunito, Charm and Signika as usual. */
+html:lang(ar) {
+  --font-sans: var(--font-tajawal), var(--font-nunito), "Segoe UI", system-ui, sans-serif;
+  --font-script: var(--font-ruqaa), var(--font-charm), serif;
+  --font-data: var(--font-tajawal), var(--font-signika), var(--font-nunito), sans-serif;
+}
+/* Portal-written English inside an Arabic page keeps the Latin faces. */
+@layer base { [lang="en"] { --font-sans: var(--font-nunito), "Segoe UI", system-ui, sans-serif; --font-data: var(--font-signika), var(--font-nunito), sans-serif; font-family: var(--font-sans); } }
+
+@layer base {
+  :lang(ar) { letter-spacing: 0 !important; }
+  html:lang(ar) body { line-height: 1.75; }
+}
+:lang(ar) :is(.display, .hero-display, .h2, .h3, h1, h2, h3, h4) { line-height: 1.38; }
+:lang(ar) .charm { font-size: 1.12em; line-height: 1.25; text-transform: none; padding-inline: 0.06em; }
+:lang(ar) .lead { line-height: 1.8; }
 
 /* Chibi sprite strips: 16 frames over 2 seconds (brand-kit/illustrations/chibi-travelers-3d/README.md) */
 .vz-sprite img { display: block; width: 1600%; max-width: none; height: auto; animation: vz-play 2s steps(16) infinite; }

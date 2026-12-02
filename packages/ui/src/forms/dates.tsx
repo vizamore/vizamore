@@ -19,15 +19,15 @@ import { cn } from "../cn";
 import { CellText, ErrorText, IconChip, labelClass, triggerClass, type Appearance } from "./field";
 import { PickerSurface } from "./picker";
 import { useIsPhone } from "../use-media";
+import { useUiText } from "../ui-text";
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const fmt = (iso: string) => {
+const fmt = (iso: string, months: readonly string[]) => {
   const [y, m, d] = iso.split("-").map(Number) as [number, number, number];
-  return `${d} ${MONTHS[m - 1]} ${y}`;
+  return `${d} ${months[m - 1]} ${y}`;
 };
-const fmtShort = (iso: string) => {
+const fmtShort = (iso: string, months: readonly string[]) => {
   const [, m, d] = iso.split("-").map(Number) as [number, number, number];
-  return `${d} ${MONTHS[m - 1]}`;
+  return `${d} ${months[m - 1]}`;
 };
 const nights = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
 
@@ -35,10 +35,10 @@ function NavButtons() {
   return (
     <>
       <Button slot="previous" className="grid size-10 place-items-center rounded-full text-ink-700 outline-hidden hover:bg-sky-50 data-[focus-visible]:shadow-[var(--focus-ring)] data-[disabled]:opacity-30">
-        <ChevronLeft aria-hidden className="size-5" />
+        <ChevronLeft aria-hidden className="size-5 rtl:-scale-x-100" />
       </Button>
       <Button slot="next" className="grid size-10 place-items-center rounded-full text-ink-700 outline-hidden hover:bg-sky-50 data-[focus-visible]:shadow-[var(--focus-ring)] data-[disabled]:opacity-30">
-        <ChevronRight aria-hidden className="size-5" />
+        <ChevronRight aria-hidden className="size-5 rtl:-scale-x-100" />
       </Button>
     </>
   );
@@ -62,8 +62,8 @@ function Grid({ offset, range }: { offset?: { months: number }; range: boolean }
                 !isSelected && !isDisabled && "rounded-full hover:bg-sky-50",
                 range && isSelected && !isSelectionStart && !isSelectionEnd && "bg-sky-100 text-sky-900",
                 range && isSelected && (isSelectionStart || isSelectionEnd) && "bg-sky-600 font-semibold text-snow",
-                range && isSelectionStart && "rounded-l-full",
-                range && isSelectionEnd && "rounded-r-full",
+                range && isSelectionStart && "rounded-s-full",
+                range && isSelectionEnd && "rounded-e-full",
                 !range && isSelected && "rounded-full bg-sky-600 font-semibold text-snow",
                 isFocusVisible && "z-10 shadow-[var(--focus-ring)]",
               )
@@ -89,7 +89,7 @@ type Common = {
 /** Date range picked on a calendar (two months side by side on desktop). */
 export function DateRangeField({
   label,
-  placeholder = "Add dates",
+  placeholder: placeholderProp,
   icon = <CalendarDays />,
   appearance = "boxed",
   error,
@@ -105,9 +105,11 @@ export function DateRangeField({
 }) {
   const id = useId();
   const phone = useIsPhone();
+  const t = useUiText();
+  const placeholder = placeholderProp ?? t.addDates;
   const minDate = min ? parseDate(min) : today(getLocalTimeZone());
   const display = value
-    ? `${fmtShort(value.from)} – ${fmt(value.to)}${showNights ? ` · ${nights(value.from, value.to)} night${nights(value.from, value.to) === 1 ? "" : "s"}` : ""}`
+    ? `${fmtShort(value.from, t.months)} – ${fmt(value.to, t.months)}${showNights ? ` · ${t.nights(nights(value.from, value.to))}` : ""}`
     : null;
   const errorId = error ? `${id}-err` : undefined;
 
@@ -157,7 +159,7 @@ export function DateRangeField({
                 <Grid range />
                 {!phone ? <Grid range offset={{ months: 1 }} /> : null}
               </div>
-              <p className="mt-2 px-1 text-sm text-ink-600">Pick the first day, then the last.</p>
+              <p className="mt-2 px-1 text-sm text-ink-600">{t.pickRange}</p>
             </RangeCalendar>
           )}
         </PickerSurface>
@@ -170,7 +172,7 @@ export function DateRangeField({
 /** A single date on a calendar. */
 export function DateField({
   label,
-  placeholder = "Add date",
+  placeholder: placeholderProp,
   icon = <CalendarDays />,
   appearance = "boxed",
   error,
@@ -180,8 +182,10 @@ export function DateField({
   onChange,
 }: Common & { value: string | null; onChange: (v: string | null) => void }) {
   const id = useId();
+  const t = useUiText();
+  const placeholder = placeholderProp ?? t.addDate;
   const minDate = min ? parseDate(min) : today(getLocalTimeZone());
-  const display = value ? fmt(value) : null;
+  const display = value ? fmt(value, t.months) : null;
   const errorId = error ? `${id}-err` : undefined;
   return (
     <div className={cn("min-w-0", className)}>

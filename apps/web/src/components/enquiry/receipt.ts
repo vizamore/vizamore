@@ -3,44 +3,51 @@
 // The enquiry confirmation as an image: drawn on a canvas in the browser and
 // downloaded when someone closes the thank-you dialog without signing up, so
 // they still keep their reference and what they asked for.
-import { destinationLabel, formatDay, formatRange, type Service } from "@vizamore/core";
+import type { Service } from "@vizamore/core";
+import { countryLabel, formatDayL, formatRangeL } from "@/i18n/data";
+import { tr, type Lang } from "@/i18n/lang";
 
 export type ReceiptRow = { label: string; value: string };
 
-const place = (v: string) => (v.length === 2 || v === "schengen" ? destinationLabel(v) : v);
-
 /** Human-readable rows for what the visitor entered (from the form payload). */
-export function receiptRows(payload: { service: Service } & Record<string, unknown>): ReceiptRow[] {
+export function receiptRows(payload: { service: Service } & Record<string, unknown>, lang: Lang = "en"): ReceiptRow[] {
   const v = (k: string) => String(payload[k] ?? "");
   const list = (k: string) => (Array.isArray(payload[k]) ? (payload[k] as string[]) : []);
+  const place = (x: string) => (x.length === 2 || x === "schengen" ? countryLabel(x, lang) : x);
+  const t = (en: string, ar: string) => tr(lang, en, ar);
+  const sep = lang === "ar" ? "، " : ", ";
+  const range = (a: string, b: string) => formatRangeL(a, b, lang);
   switch (payload.service) {
     case "visa":
       return [
-        { label: "Visa for", value: place(v("destination")) },
-        { label: "Purpose", value: v("purpose") === "business" ? "Business" : "Tourist" },
+        { label: t("Visa for", "تأشيرة إلى"), value: place(v("destination")) },
+        { label: t("Purpose", "الغرض"), value: v("purpose") === "business" ? t("Business", "عمل") : t("Tourist", "سياحة") },
       ];
     case "tour":
       return [
-        { label: "Destinations", value: list("destinations").map(place).join(", ") },
-        { label: "Travel dates", value: formatRange(v("dateFrom"), v("dateTo")) },
+        { label: t("Destinations", "الوجهات"), value: list("destinations").map(place).join(sep) },
+        { label: t("Travel dates", "تواريخ السفر"), value: range(v("dateFrom"), v("dateTo")) },
       ];
     case "flight":
       return [
-        { label: "Trip", value: v("tripType") === "return" ? "Round trip" : "One way" },
-        { label: "From", value: v("from") },
-        { label: "To", value: v("to") },
-        { label: v("tripType") === "return" ? "Dates" : "Date", value: v("returnDate") ? formatRange(v("departDate"), v("returnDate")) : formatDay(v("departDate")) },
+        { label: t("Trip", "الرحلة"), value: v("tripType") === "return" ? t("Round trip", "ذهاب وعودة") : t("One way", "ذهاب فقط") },
+        { label: t("From", "من"), value: v("from") },
+        { label: t("To", "إلى"), value: v("to") },
+        {
+          label: v("tripType") === "return" ? t("Dates", "التواريخ") : t("Date", "التاريخ"),
+          value: v("returnDate") ? range(v("departDate"), v("returnDate")) : formatDayL(v("departDate"), lang),
+        },
       ];
     case "hotel":
       return [
-        { label: "Location", value: v("location") },
-        { label: "Dates", value: formatRange(v("checkIn"), v("checkOut")) },
-        { label: "Nights", value: v("nights") },
+        { label: t("Location", "الموقع"), value: v("location") },
+        { label: t("Dates", "التواريخ"), value: range(v("checkIn"), v("checkOut")) },
+        { label: t("Nights", "الليالي"), value: v("nights") },
       ];
     case "insurance":
       return [
-        { label: "Countries", value: list("countries").map(place).join(", ") },
-        { label: "Cover dates", value: formatRange(v("dateFrom"), v("dateTo")) },
+        { label: t("Countries", "الدول"), value: list("countries").map(place).join(sep) },
+        { label: t("Cover dates", "مدة التغطية"), value: range(v("dateFrom"), v("dateTo")) },
       ];
   }
 }
@@ -82,7 +89,10 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
 }
 
 /** Draws the confirmation and downloads it as Vizamore-enquiry-<ref>.png. */
-export async function downloadEnquiryReceipt(opts: { ref: string; summary: string; phone: string; rows: ReceiptRow[]; siteHost: string }) {
+export async function downloadEnquiryReceipt(opts: { ref: string; summary: string; phone: string; rows: ReceiptRow[]; siteHost: string; lang?: Lang }) {
+  const lang = opts.lang ?? "en";
+  const ar = lang === "ar";
+  const t = (en: string, arText: string) => tr(lang, en, arText);
   const W = 1080;
   const H = 1350;
   const canvas = document.createElement("canvas");
@@ -91,9 +101,9 @@ export async function downloadEnquiryReceipt(opts: { ref: string; summary: strin
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  const sans = fontVar("--font-nunito", "'Segoe UI', Arial, sans-serif");
+  const sans = fontVar("--font-nunito", fontVar("--font-tajawal", "'Segoe UI', Arial, sans-serif"));
   const data = fontVar("--font-signika", sans);
-  const script = fontVar("--font-charm", "cursive");
+  const script = fontVar("--font-charm", fontVar("--font-ruqaa", "cursive"));
   await Promise.all([`800 64px ${sans}`, `600 30px ${sans}`, `400 30px ${sans}`, `600 72px ${data}`, `700 76px ${script}`].map((f) => document.fonts.load(f).catch(() => undefined)));
 
   // Sky ground and a white card
@@ -113,10 +123,17 @@ export async function downloadEnquiryReceipt(opts: { ref: string; summary: strin
   const left = 120;
   const width = W - 240;
   let y = 130;
+  // Arabic receipts read right to left: text starts at the right margin.
+  const x0 = ar ? left + width : left;
+  const fill = (text: string, x: number, yy: number) => {
+    ctx.direction = ar ? "rtl" : "ltr";
+    ctx.textAlign = "start";
+    ctx.fillText(text, x, yy);
+  };
 
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   const logo = await loadImage(`${base}/brand/vizamore-logo-primary.svg`);
-  if (logo) ctx.drawImage(logo, left, y, 240, 76);
+  if (logo) ctx.drawImage(logo, left, y, 252, 76);
   // Coral check
   ctx.fillStyle = C.coral;
   ctx.beginPath();
@@ -137,17 +154,18 @@ export async function downloadEnquiryReceipt(opts: { ref: string; summary: strin
   ctx.fillStyle = C.ink;
   ctx.font = `800 64px ${sans}`;
   ctx.textBaseline = "alphabetic";
-  ctx.fillText("Enquiry", left, y);
-  const tw = ctx.measureText("Enquiry ").width;
+  const word1 = t("Enquiry", "تم استلام");
+  fill(word1, x0, y);
+  const tw = ctx.measureText(word1 + " ").width;
   ctx.fillStyle = C.coral700;
   ctx.font = `700 76px ${script}`;
-  ctx.fillText("Received", left + tw, y);
+  fill(t("Received", "طلبك"), ar ? x0 - tw : x0 + tw, y);
   y += 60;
 
   ctx.fillStyle = C.ink700;
   ctx.font = `400 30px ${sans}`;
-  for (const line of wrap(ctx, `Thanks. A consultant in Dubai will call you on ${opts.phone}.`, width)) {
-    ctx.fillText(line, left, y);
+  for (const line of wrap(ctx, t(`Thanks. A consultant in Dubai will call you on ${opts.phone}.`, `شكرًا لك. سيتصل بك مستشار في دبي على ${opts.phone}.`), width)) {
+    fill(line, x0, y);
     y += 44;
   }
   y += 26;
@@ -158,30 +176,32 @@ export async function downloadEnquiryReceipt(opts: { ref: string; summary: strin
   ctx.fill();
   ctx.fillStyle = C.sky100;
   ctx.font = `600 26px ${sans}`;
-  ctx.fillText("Your reference", left + 40, y + 56);
+  fill(t("Your reference", "رقمك المرجعي"), ar ? x0 - 40 : x0 + 40, y + 56);
   ctx.fillStyle = C.snow;
   ctx.font = `600 72px ${data}`;
-  ctx.fillText(opts.ref.split("").join(" "), left + 40, y + 136);
+  ctx.direction = "ltr";
+  ctx.textAlign = ar ? "right" : "left";
+  ctx.fillText(opts.ref.split("").join(" "), ar ? x0 - 40 : x0 + 40, y + 136);
   y += 230;
 
   // What they asked for
   ctx.fillStyle = C.ink;
   ctx.font = `800 34px ${sans}`;
   for (const line of wrap(ctx, opts.summary, width)) {
-    ctx.fillText(line, left, y);
+    fill(line, x0, y);
     y += 46;
   }
   y += 14;
-  const rows = [...opts.rows, { label: "Phone", value: opts.phone }];
+  const rows = [...opts.rows, { label: t("Phone", "الهاتف"), value: opts.phone }];
   for (const r of rows) {
     ctx.fillStyle = C.ink600;
     ctx.font = `600 24px ${sans}`;
-    ctx.fillText(r.label.toUpperCase(), left, y);
+    fill(ar ? r.label : r.label.toUpperCase(), x0, y);
     y += 40;
     ctx.fillStyle = C.ink;
     ctx.font = `600 32px ${sans}`;
     for (const line of wrap(ctx, r.value || "-", width).slice(0, 2)) {
-      ctx.fillText(line, left, y);
+      fill(line, x0, y);
       y += 42;
     }
     y += 18;
@@ -199,14 +219,14 @@ export async function downloadEnquiryReceipt(opts: { ref: string; summary: strin
   ctx.fillStyle = C.ink700;
   ctx.font = `400 26px ${sans}`;
   let fy = footY;
-  for (const line of wrap(ctx, `Track it any time at ${opts.siteHost}/track with this reference and your phone number.`, width)) {
-    ctx.fillText(line, left, fy);
+  for (const line of wrap(ctx, t(`Track it any time at ${opts.siteHost}/track with this reference and your phone number.`, `تابع طلبك في أي وقت على ${opts.siteHost}/ar/track بهذا الرقم المرجعي ورقم هاتفك.`), width)) {
+    fill(line, x0, fy);
     fy += 38;
   }
   ctx.fillStyle = C.ink600;
   ctx.font = `400 22px ${data}`;
-  const sent = new Date().toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
-  ctx.fillText(`Sent ${sent} (Dubai time)`, left, fy + 8);
+  const sent = new Date().toLocaleString(ar ? "ar-AE-u-nu-latn" : "en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dubai" });
+  fill(t(`Sent ${sent} (Dubai time)`, `أُرسل ${sent} (بتوقيت دبي)`), x0, fy + 8);
 
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
   if (!blob) return;

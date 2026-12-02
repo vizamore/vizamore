@@ -31,9 +31,16 @@ export const site = {
 };
 
 export const nav = [
-  { href: "/visas", label: "Visas" },
-  { href: "/tours", label: "Tours" },
-  { href: "/flights", label: "Flights & hotels" },
-  { href: "/about", label: "About" },
-  { href: "/careers", label: "Careers" },
+  { href: "/visas", label: "Visas", ar: "التأشيرات" },
+  { href: "/tours", label: "Tours", ar: "الرحلات" },
+  { href: "/flights", label: "Flights & hotels", ar: "طيران وفنادق" },
+  { href: "/about", label: "About", ar: "من نحن" },
+  { href: "/careers", label: "Careers", ar: "الوظائف" },
 ];
+
+/** Arabic versions of the business details above (placeholders stay as they are). */
+export const siteAr = {
+  city: "دبي، الإمارات العربية المتحدة",
+  phoneLabels: { Visas: "التأشيرات", Holidays: "العطلات" } as Record<string, string>,
+  hours: "[من الأحد إلى الجمعة، 9:00 إلى 19:00]",
+};

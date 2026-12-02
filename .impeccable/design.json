@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T15:48:14.802Z",
+  "generatedAt": "2026-12-02T19:18:11.984Z",
   "title": "Design System: Vizamore",
   "extensions": {
     "colorMeta": {
@@ -664,7 +664,7 @@
     "keyCharacteristics": [
       "Snowy White ground, Deep Sea text, sky-family light; Tailwind's default palette is cleared so only brand colours exist.",
       "Liquid glass on the navigation, controls, sheets and the enquiry bar, never on plain reading content.",
-      "A white rounded frame over full-bleed photography in the hero; no fluted or refracting glass anywhere.",
+      "A white rounded frame over full-bleed photography in the hero. No fluted glass; the floating bars and selected pills are liquid glass that refracts what passes under its rim.",
       "Nunito everywhere at 800 for headings, one Charm word per heading, Signika only for data. Filled icons (Phosphor fill; bold for small glyphs).",
       "Pills for actions and chips; a 12 / 20 / 32 radius ladder for cards, sheets and frames.",
       "Shadows always tinted with Deep Sea, never black."
@@ -672,7 +672,7 @@
     "rules": [
       {
         "name": "The Suitcase Rule",
-        "body": "Coral marks the way to enquire: filled coral buttons are for enquiry actions only, always with Deep Sea text. Coral as an accent (icon chips, dots, an edge, a Charm word) is welcome; coral text in body copy is not.",
+        "body": "Coral marks the way to enquire: filled coral buttons are for enquiry actions only, always with Deep Sea text. Beyond that, coral is used sparingly, only where attention is the point (the hero word, unread counts, the saved heart). Icons, icon chips, dots, edges and Charm words are Sky; coral text in body copy is never used.",
         "section": "colors"
       },
       {
@@ -687,7 +687,7 @@
       },
       {
         "name": "The Charm Word Rule",
-        "body": "One Charm word per heading, at 24px or larger, set inside a Nunito heading at about 115% of its size, first letter capitalised (`.charm` applies `text-transform: capitalize`) (\"more\", \"visa\", \"Dubai\", \"headed\"), in coral-700 or sky-700 on light grounds and coral-300 or snow on dark. Never a whole phrase, never body copy.",
+        "body": "One Charm word per heading, at 24px or larger, set inside a Nunito heading at about 115% of its size, first letter capitalised (`.charm` applies `text-transform: capitalize`; a short accent phrase such as \"Boarding pass\", \"10 years in travel\" or \"Travel insurance\" adds `normal-case` and is capitalised in the source). Sky-700 on light grounds, snow on dark; only the hero's \"More\" is coral-700. Never body copy.",
         "section": "typography"
       },
       {
@@ -712,7 +712,12 @@
       },
       {
         "name": "The Photo Stays Clear Rule",
-        "body": "Nothing sits on the traveller in the hero. Text goes on the bright side behind a scrim, chips hide on short windows, and card details go below photos rather than on them.",
+        "body": "Nothing sits on the traveller in the hero. Text goes on the bright side behind a scrim, the only badge is the 10+ years stat (hidden on short windows), and card details go below photos rather than on them.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Spring Rule",
+        "body": "Every toggle and selection answers like Apple's controls: it gives slightly while pressed (scale .95 in 110ms) and springs back with one soft overshoot (`--ease-spring`, a sampled under-damped spring, about 0.5s). Sliding pills use a motion spring (`bounce .3`, 0.42s); ticks pop in, switch thumbs stretch while held.",
         "section": "elevation"
       },
       {
@@ -740,7 +745,7 @@
       "Don't use coral for errors, or put white text on coral.",
       "Don't scroll anything sideways; collections are grids you read by scrolling down.",
       "Don't put card details on top of a photo; they go below it.",
-      "Don't use Charm for more than one word, or below 24px.",
+      "Don't use Charm for more than a short phrase, or below 24px.",
       "Don't use Tailwind default colours or off-token hex values.",
       "Don't lay plain reading content (articles, address blocks, long lists) on glass."
     ]

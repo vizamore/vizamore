@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/components/site/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Compass, Home, Menu, Phone, Route, TreePalm, UserRound, X, Stamp } from "@vizamore/ui/icons";
-import { cn } from "@vizamore/ui";
+import { cn, LiquidPill, useLiquidRefraction } from "@vizamore/ui";
 import { nav, site } from "@/config/site";
+import { useBarePath, useLang, useTr } from "@/i18n/client";
 import { Logo } from "./logo";
+import { PrefsToggles } from "./prefs-toggles";
 
 function useScrolled(threshold = 48) {
   const [scrolled, setScrolled] = useState(false);
@@ -20,38 +21,18 @@ function useScrolled(threshold = 48) {
   return scrolled;
 }
 
-/**
- * Whether the dark footer is under a phone fade zone, so the fade can blend
- * into Deep Sea there instead of laying a pale band over the footer.
- */
-function useFooterUnder(edge: "top" | "bottom") {
-  const [dark, setDark] = useState(false);
-  useEffect(() => {
-    const on = () => {
-      const footer = document.querySelector("footer");
-      if (!footer) return setDark(false);
-      const r = footer.getBoundingClientRect();
-      setDark(edge === "top" ? r.top < 132 && r.bottom > 0 : r.top < window.innerHeight - 60);
-    };
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
-    return () => {
-      window.removeEventListener("scroll", on);
-      window.removeEventListener("resize", on);
-    };
-  }, [edge]);
-  return dark;
-}
-
 export function SiteHeader({ signedIn }: { signedIn: boolean }) {
-  const pathname = usePathname();
+  const t = useTr();
+  const lang = useLang();
+  const pathname = useBarePath();
   const scrolled = useScrolled();
   const [menu, setMenu] = useState(false);
   const isHome = pathname === "/";
   const framed = isHome && !scrolled;
-  const darkTop = useFooterUnder("top");
+  // The floating bar is liquid glass: page content bends through its rim as it scrolls under.
+  const bar = useLiquidRefraction<HTMLDivElement>({ blur: 2 });
   const active = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const label = (n: { label: string; ar: string }) => (lang === "ar" ? n.ar : n.label);
 
   useEffect(() => setMenu(false), [pathname]);
   useEffect(() => {
@@ -60,21 +41,12 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-pill focus:bg-deep focus:px-4 focus:py-2 focus:text-snow">
-        Skip to content
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[80] focus:rounded-pill focus:bg-deep focus:px-4 focus:py-2 focus:text-snow">
+        {t("Skip to content", "انتقل إلى المحتوى")}
       </a>
-      {/* Phones: a soft fade behind the floating header. Content scrolling up
-          dissolves into the page colour here instead of meeting a hard edge. */}
-      <div
-        aria-hidden
-        className={cn(
-          "vz-fade-top pointer-events-none fixed inset-x-0 top-0 z-40 h-[calc(132px+env(safe-area-inset-top))] transition-opacity duration-500 lg:hidden",
-          darkTop && "vz-fade-dark",
-          framed ? "opacity-0" : "opacity-100",
-        )}
-      />
       {/* On the home page the header starts inside the hero frame's top edge;
-          once you scroll, the frame lets go and it becomes a floating bar. */}
+          once you scroll, the frame lets go and it becomes a floating bar.
+          In dark mode the photo's top scrim turns Deep Sea, so the header follows the theme. */}
       <header
         data-framed={framed || undefined}
         className={cn(
@@ -89,15 +61,16 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
           )}
         >
           <div
+            ref={bar.ref}
+            style={framed ? undefined : bar.style}
             className={cn(
-              "flex items-center justify-between gap-4 pl-5 pr-2 transition-[background-color,box-shadow,height,border-radius] duration-500",
-              framed
-                ? "h-[60px] rounded-pill bg-transparent lg:h-[68px]"
-                : "h-[64px] rounded-pill bg-snow/95 shadow-[0_0_0_6px_rgba(254,253,254,0.55),var(--shadow-lg)] backdrop-blur-md",
+              "flex items-center justify-between gap-3 ps-5 pe-2 transition-[background-color,box-shadow,height,border-radius] duration-500 max-sm:ps-4",
+              framed ? "h-[60px] rounded-pill bg-transparent lg:h-[68px]" : "liquid-glass h-[64px] rounded-pill [--lg-tint:var(--lg-tint-bar)]",
             )}
           >
-            <Logo height={30} />
-            <nav aria-label="Main" className="hidden lg:block">
+            {framed ? null : bar.svg}
+            <Logo height={42} imgClassName="max-lg:h-[36px] max-lg:w-auto max-[400px]:h-[30px]" />
+            <nav aria-label={t("Main", "الرئيسية")} className="hidden lg:block">
               <ul className="flex items-center gap-1">
                 {nav.map((n) => (
                   <li key={n.href}>
@@ -105,35 +78,35 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
                       href={n.href}
                       aria-current={active(n.href) ? "page" : undefined}
                       className={cn(
-                        "relative inline-flex h-11 items-center rounded-pill px-4 text-[0.975rem] font-bold outline-hidden transition-colors focus-visible:shadow-[var(--focus-ring)]",
-                        active(n.href) ? "text-deep" : "text-ink-700 hover:text-deep",
+                        "vz-press relative inline-flex h-11 items-center rounded-pill px-4 text-[0.975rem] font-bold outline-hidden transition-colors duration-200 focus-visible:shadow-[var(--focus-ring)]",
+                        // Selected: a dark glass pill (it turns light in dark mode). Hover only changes the colour.
+                        active(n.href) ? "text-snow" : "text-ink-700 hover:text-sky-700",
                       )}
                     >
-                      {active(n.href) ? (
-                        <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-pill bg-white/90 shadow-sm" transition={{ type: "spring", stiffness: 420, damping: 38 }} />
-                      ) : null}
-                      <span className="relative">{n.label}</span>
+                      {active(n.href) ? <LiquidPill layoutId="nav-pill" tone="dark" /> : null}
+                      <span className="relative">{label(n)}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
             </nav>
             <div className="flex items-center gap-1.5">
+              <PrefsToggles />
               <Link
                 href={signedIn ? "/account" : "/track"}
-                className="hidden h-12 items-center gap-2.5 rounded-pill bg-sky-100 pl-1.5 pr-4 text-[0.95rem] font-bold text-sky-900 shadow-[inset_0_0_0_1px_var(--color-sky-200)] outline-hidden transition-colors hover:bg-sky-200 focus-visible:shadow-[var(--focus-ring)] sm:inline-flex"
+                className="hidden h-12 items-center gap-2.5 rounded-pill bg-sky-100 ps-1.5 pe-4 text-[0.95rem] font-bold text-sky-900 shadow-[inset_0_0_0_1px_var(--color-sky-200)] outline-hidden transition-colors hover:bg-sky-200 focus-visible:shadow-[var(--focus-ring)] xl:inline-flex"
               >
-                <span aria-hidden className="grid size-9 place-items-center rounded-full bg-snow text-coral-600 shadow-sm">
+                <span aria-hidden className="grid size-9 place-items-center rounded-full bg-snow text-sky-600 shadow-sm">
                   <Route className="size-[18px]" />
                 </span>
-                {signedIn ? "My enquiries" : "Track my enquiry"}
+                {signedIn ? t("My enquiries", "طلباتي") : t("Track my enquiry", "تابع طلبي")}
               </Link>
               <Link
                 href="/contact"
                 className="hidden h-12 items-center gap-2 rounded-pill bg-deep px-5 text-[0.95rem] font-bold text-snow outline-hidden transition-colors hover:bg-ink-800 focus-visible:shadow-[var(--focus-ring)] md:inline-flex"
               >
                 <Phone aria-hidden className="size-4" />
-                Talk to us
+                {t("Talk to us", "تحدث إلينا")}
               </Link>
               <button
                 type="button"
@@ -143,7 +116,7 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
                 className="grid size-12 place-items-center rounded-full text-deep outline-hidden hover:bg-white/70 focus-visible:shadow-[var(--focus-ring)] lg:hidden"
               >
                 <Menu aria-hidden className="size-6" />
-                <span className="sr-only">Open menu</span>
+                <span className="sr-only">{t("Open menu", "فتح القائمة")}</span>
               </button>
             </div>
           </div>
@@ -156,14 +129,14 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
             id="mobile-menu"
             role="dialog"
             aria-modal="true"
-            aria-label="Menu"
+            aria-label={t("Menu", "القائمة")}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.15 } }}
             className="glass glass-strong fixed inset-0 z-[60] flex flex-col px-6 pb-8 pt-5"
           >
             <div className="flex items-center justify-between">
-              <Logo height={30} />
+              <Logo height={38} />
               <button
                 type="button"
                 onClick={() => setMenu(false)}
@@ -171,19 +144,25 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
                 autoFocus
               >
                 <X aria-hidden className="size-6" />
-                <span className="sr-only">Close menu</span>
+                <span className="sr-only">{t("Close menu", "إغلاق القائمة")}</span>
               </button>
             </div>
-            <nav aria-label="Mobile" className="mt-8 flex-1">
+            <nav aria-label={t("Mobile", "قائمة الهاتف")} className="mt-8 flex-1">
               <ul className="space-y-1">
-                {[{ href: "/", label: "Home" }, ...nav, { href: "/hotels", label: "Hotels" }, { href: "/insurance", label: "Travel insurance" }, { href: "/contact", label: "Contact" }].map((n, i) => (
+                {[
+                  { href: "/", label: "Home", ar: "الرئيسية" },
+                  ...nav,
+                  { href: "/hotels", label: "Hotels", ar: "الفنادق" },
+                  { href: "/insurance", label: "Travel insurance", ar: "تأمين السفر" },
+                  { href: "/contact", label: "Contact", ar: "تواصل معنا" },
+                ].map((n, i) => (
                   <motion.li key={n.href} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0, transition: { delay: 0.04 * i, duration: 0.35, ease: [0.22, 1, 0.36, 1] } }}>
                     <Link
                       href={n.href}
                       aria-current={active(n.href) ? "page" : undefined}
                       className={cn("flex h-14 items-center text-[1.75rem] font-extrabold tracking-[-0.015em]", active(n.href) ? "text-sky-700" : "text-deep")}
                     >
-                      {n.label}
+                      {label(n)}
                     </Link>
                   </motion.li>
                 ))}
@@ -192,11 +171,11 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
             <div className="grid gap-3">
               <Link href={signedIn ? "/account" : "/track"} className="flex h-14 items-center justify-center gap-2 rounded-pill bg-white text-lg font-bold text-deep shadow-sm">
                 <UserRound aria-hidden className="size-5" />
-                {signedIn ? "My enquiries" : "Track an enquiry"}
+                {signedIn ? t("My enquiries", "طلباتي") : t("Track an enquiry", "تابع طلبًا")}
               </Link>
               <a href={site.phones[0]!.href} className="flex h-14 items-center justify-center gap-2 rounded-pill bg-deep text-lg font-bold text-snow">
                 <Phone aria-hidden className="size-5" />
-                Call {site.phones[0]!.display}
+                {t("Call", "اتصل على")} <span dir="ltr" className="font-data">{site.phones[0]!.display}</span>
               </a>
             </div>
           </motion.div>
@@ -208,41 +187,40 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
 
 /** Floating bottom navigation on phones (after the travel-app reference). */
 export function MobileTabBar({ signedIn }: { signedIn: boolean }) {
-  const pathname = usePathname();
+  const t = useTr();
+  const dock = useLiquidRefraction<HTMLUListElement>({ blur: 2 });
+  const pathname = useBarePath();
   const items = [
-    { href: "/", label: "Home", icon: Home },
-    { href: "/visas", label: "Visas", icon: Stamp },
-    { href: "/tours", label: "Tours", icon: TreePalm },
-    { href: "/flights", label: "More", icon: Compass },
-    { href: signedIn ? "/account" : "/account/sign-in", label: "Account", icon: UserRound },
+    { href: "/", label: t("Home", "الرئيسية"), icon: Home },
+    { href: "/visas", label: t("Visas", "التأشيرات"), icon: Stamp },
+    { href: "/tours", label: t("Tours", "الرحلات"), icon: TreePalm },
+    { href: "/flights", label: t("More", "المزيد"), icon: Compass },
+    { href: signedIn ? "/account" : "/account/sign-in", label: t("Account", "حسابي"), icon: UserRound },
   ];
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href.split("/").slice(0, 2).join("/")));
-  const darkBottom = useFooterUnder("bottom");
-  // Always on screen: a floating pill over a fixed fade zone. The page reserves
-  // the bar's height (body padding, --tabbar-h) and anything scrolling past
-  // dissolves into the page colour instead of sliding behind a hard edge.
+  // Always on screen: a floating liquid-glass dock. No fade or blur strip behind
+  // it; the page scrolls freely underneath and bends through the glass rim.
   return (
     <nav
-      aria-label="Quick"
-      className={cn(
-        "vz-fade-bottom pointer-events-none fixed inset-x-0 bottom-0 z-40 flex h-[calc(var(--tabbar-h)+72px)] items-end justify-center px-4 pb-[max(12px,env(safe-area-inset-bottom))] lg:hidden",
-        darkBottom && "vz-fade-dark",
-      )}
+      aria-label={t("Quick", "روابط سريعة")}
+      data-tabbar
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[max(12px,env(safe-area-inset-bottom))] lg:hidden"
     >
-      <ul className="glass glass-strong pointer-events-auto flex items-center gap-1 rounded-pill p-1.5 shadow-lg">
+      <ul ref={dock.ref} style={dock.style} className="liquid-glass pointer-events-auto flex items-center gap-1 rounded-pill p-1.5 [--lg-tint:var(--lg-tint-dock)]">
+        {dock.svg}
         {items.map(({ href, label, icon: Icon }) => {
           const on = isActive(href);
           return (
-            <li key={label}>
+            <li key={href}>
               <Link
                 href={href}
                 aria-current={on ? "page" : undefined}
                 className={cn(
-                  "relative flex h-12 min-w-14 flex-col items-center justify-center rounded-pill px-3 text-[0.6875rem] font-bold outline-hidden focus-visible:shadow-[var(--focus-ring)]",
+                  "vz-press relative flex h-12 min-w-14 flex-col items-center justify-center rounded-pill px-3 text-[0.6875rem] font-bold outline-hidden focus-visible:shadow-[var(--focus-ring)]",
                   on ? "text-snow" : "text-ink-700",
                 )}
               >
-                {on ? <motion.span layoutId="tab-pill" className="absolute inset-0 rounded-pill bg-deep" transition={{ type: "spring", stiffness: 420, damping: 36 }} /> : null}
+                {on ? <LiquidPill layoutId="tab-pill" tone="dark" /> : null}
                 <Icon aria-hidden className="relative size-5" />
                 <span className="relative mt-0.5 leading-none">{label}</span>
               </Link>

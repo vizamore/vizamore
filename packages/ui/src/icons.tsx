@@ -48,6 +48,7 @@ export const Mail = fill(P.Envelope, "Mail");
 export const MapPin = fill(P.MapPin, "MapPin");
 export const MessageCircle = fill(P.WhatsappLogo, "MessageCircle");
 export const Moon = fill(P.Moon, "Moon");
+export const Sun = fill(P.Sun, "Sun");
 export const Phone = fill(P.Phone, "Phone");
 export const Plane = fill(P.AirplaneTilt, "Plane");
 export const PlaneLanding = fill(P.AirplaneLanding, "PlaneLanding");

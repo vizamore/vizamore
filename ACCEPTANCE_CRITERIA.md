@@ -67,3 +67,11 @@ A feature is done when its rows below pass, the docs it touches are updated, and
 - [x] ✅ A mistyped URL shows the branded 404 inside the site or portal layout, never the framework default.
 - [ ] Lighthouse mobile on home and a tour page: performance 90+, accessibility 95+, CLS under 0.05. Measured locally on the production build: accessibility 100, best practices 100, SEO 92, CLS 0; performance 36–42 with total blocking time dominated by an unattributed rendering task under software GPU on a busy dev machine (direct 4× CPU probes varied 0.5–3.5 s run to run). Re-measure with PageSpeed Insights against the live server before signing this off.
 - [ ] Legal pages reviewed by a UAE-qualified lawyer; placeholders replaced.
+
+## Languages and themes
+- [x] Every public page has an Arabic version under /ar: right to left, Arabic copy, Arabic fonts (Tajawal, Aref Ruqaa for the accent word), Western digits; links and redirects keep the language; the header toggle opens the same page in the other language (e2e/i18n.spec.ts).
+- [x] English pages keep their bare URLs; /en/... redirects to them.
+- [ ] A native Arabic speaker has reviewed the Arabic copy.
+- [x] Dark mode follows the device until the visitor picks a theme; the choice survives a reload and there is no light flash on load (e2e/i18n.spec.ts).
+- [x] A visa or tour page's enquiry form always shows that page's destination, even after a different one was picked on another page (e2e/i18n.spec.ts).
+- [x] Charm accent words are never clipped while headings reveal, and headings with a Charm word have room above and below.

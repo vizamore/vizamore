@@ -29,6 +29,9 @@ export async function submitEnquiry(input: unknown, _meta: unknown): Promise<Enq
     createdAt: new Date().toISOString(),
     token: uid() + uid(),
     dates: span.from ? (span.to ? formatRange(span.from, span.to) : formatDay(span.from)) : null,
+    details: d,
+    from: span.from ?? null,
+    to: span.to ?? null,
   };
   s.leads.unshift(lead);
   save(s);

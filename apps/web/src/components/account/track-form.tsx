@@ -4,10 +4,14 @@ import { useState, useTransition } from "react";
 import { Button, PhoneField, TextField, useToast, type PhoneValue } from "@vizamore/ui";
 import { Search, Ticket } from "@vizamore/ui/icons";
 import { findEnquiry } from "@/lib/actions/track";
+import { useLang, useTr } from "@/i18n/client";
+import { msg } from "@/i18n/data";
 
 /** Reference + phone number, the two things every enquirer has. */
 export function TrackForm({ bare = false }: { bare?: boolean } = {}) {
   const toast = useToast();
+  const t = useTr();
+  const lang = useLang();
   const [ref, setRef] = useState("");
   const [phone, setPhone] = useState<PhoneValue>({ country: "AE", number: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -15,11 +19,11 @@ export function TrackForm({ bare = false }: { bare?: boolean } = {}) {
 
   function submit() {
     start(async () => {
-      const res = await findEnquiry({ ref, phone });
+      const res = await findEnquiry({ ref, phone, lang });
       // On a match the action redirects; we only get here when it didn't.
       if (res && !res.ok) {
-        setErrors(res.errors ?? {});
-        if (res.message) toast({ tone: "error", message: res.message });
+        setErrors(Object.fromEntries(Object.entries(res.errors ?? {}).map(([k, v]) => [k, msg(v, lang)])));
+        if (res.message) toast({ tone: "error", message: msg(res.message, lang) });
       }
     });
   }
@@ -36,7 +40,7 @@ export function TrackForm({ bare = false }: { bare?: boolean } = {}) {
         <TextField
           appearance="cell"
           icon={<Ticket />}
-          label="Reference"
+          label={t("Reference", "الرقم المرجعي")}
           placeholder="VZ-26-00042"
           value={ref}
           onChange={(v) => {
@@ -49,7 +53,7 @@ export function TrackForm({ bare = false }: { bare?: boolean } = {}) {
         <PhoneField appearance="cell" value={phone} onChange={(v) => { setPhone(v); setErrors({}); }} error={errors.phone} />
       </div>
       <Button type="submit" variant="primary" size="lg" isPending={pending} className="mt-5 w-full">
-        <Search aria-hidden className="size-5" /> Find my enquiry
+        <Search aria-hidden className="size-5" /> {t("Find my enquiry", "ابحث عن طلبي")}
       </Button>
     </form>
   );

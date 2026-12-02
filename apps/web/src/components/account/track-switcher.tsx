@@ -2,17 +2,14 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { cn } from "@vizamore/ui";
+import { cn, LiquidPill } from "@vizamore/ui";
 import { AtSign, Ticket } from "@vizamore/ui/icons";
 import { SignInForm } from "./sign-in-form";
 import { TrackForm } from "./track-form";
+import { useTr } from "@/i18n/client";
 
 type Way = "email" | "phone";
 
-const WAYS: { value: Way; label: string; short: string; icon: typeof AtSign }[] = [
-  { value: "email", label: "Email", short: "Email", icon: AtSign },
-  { value: "phone", label: "Reference and phone", short: "Reference", icon: Ticket },
-];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -22,6 +19,11 @@ const EASE = [0.22, 1, 0.36, 1] as const;
  * height, and the fields slide in from the side they were chosen from.
  */
 export function TrackSwitcher({ initial = "email" }: { initial?: Way }) {
+  const t = useTr();
+  const WAYS: { value: Way; label: string; short: string; icon: typeof AtSign }[] = [
+    { value: "email", label: t("Email", "البريد الإلكتروني"), short: t("Email", "البريد"), icon: AtSign },
+    { value: "phone", label: t("Reference and phone", "الرقم المرجعي والهاتف"), short: t("Reference", "الرقم المرجعي"), icon: Ticket },
+  ];
   const [way, setWay] = useState<Way>(initial);
   const [dir, setDir] = useState(0);
   const reduce = useReducedMotion();
@@ -34,7 +36,7 @@ export function TrackSwitcher({ initial = "email" }: { initial?: Way }) {
 
   return (
     <div className="glass glass-strong overflow-hidden rounded-xl p-4 sm:p-7">
-      <div role="tablist" aria-label="Track with" className="grid grid-cols-2 gap-1 rounded-pill bg-white/60 p-1 shadow-[inset_0_0_0_1px_rgba(10,30,43,0.06)]">
+      <div role="tablist" aria-label={t("Track with", "تابع باستخدام")} className="grid grid-cols-2 gap-1 rounded-pill bg-white/60 p-1 shadow-[inset_0_0_0_1px_rgba(10,30,43,0.06)]">
         {WAYS.map((w) => {
           const on = way === w.value;
           return (
@@ -47,16 +49,12 @@ export function TrackSwitcher({ initial = "email" }: { initial?: Way }) {
               aria-controls="track-panel"
               onClick={() => pick(w.value)}
               className={cn(
-                "relative flex h-12 min-w-0 items-center justify-center gap-2 rounded-pill px-3 text-[0.95rem] font-bold outline-hidden transition-colors duration-200 focus-visible:shadow-[var(--focus-ring)]",
+                "vz-press relative flex h-12 min-w-0 items-center justify-center gap-2 rounded-pill px-3 text-[0.95rem] font-bold outline-hidden transition-colors duration-200 focus-visible:shadow-[var(--focus-ring)]",
                 on ? "text-snow" : "text-ink-700 hover:text-deep",
               )}
             >
               {on ? (
-                <motion.span
-                  layoutId="track-way-pill"
-                  className="absolute inset-0 rounded-pill bg-deep shadow-sm"
-                  transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 36 }}
-                />
+                <LiquidPill layoutId="track-way-pill" tone="dark" {...(reduce ? { transition: { duration: 0 } } : {})} />
               ) : null}
               <w.icon aria-hidden className="relative size-[18px] shrink-0" />
               <span className="relative truncate">
@@ -71,7 +69,7 @@ export function TrackSwitcher({ initial = "email" }: { initial?: Way }) {
       <motion.div
         id="track-panel"
         role="tabpanel"
-        aria-label="Your details"
+        aria-label={t("Your details", "بياناتك")}
         layout={!reduce}
         transition={{ duration: 0.35, ease: EASE }}
         className="relative mt-5"
@@ -81,9 +79,10 @@ export function TrackSwitcher({ initial = "email" }: { initial?: Way }) {
             key={way}
             custom={dir}
             variants={{
-              enter: (d: number) => ({ opacity: 0, x: reduce ? 0 : d * 28 }),
+              // The new fields slide in from the side of the tab that was picked (mirrored in Arabic).
+              enter: (d: number) => ({ opacity: 0, x: reduce ? 0 : d * 28 * (typeof document !== "undefined" && document.dir === "rtl" ? -1 : 1) }),
               center: { opacity: 1, x: 0 },
-              exit: (d: number) => ({ opacity: 0, x: reduce ? 0 : d * -28 }),
+              exit: (d: number) => ({ opacity: 0, x: reduce ? 0 : d * -28 * (typeof document !== "undefined" && document.dir === "rtl" ? -1 : 1) }),
             }}
             initial="enter"
             animate="center"

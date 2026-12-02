@@ -12,7 +12,7 @@ const base =
   "active:scale-[0.98] data-[pressed]:scale-[0.98] cursor-pointer";
 
 const variants: Record<ButtonVariant, string> = {
-  accent: "bg-coral-500 text-deep hover:bg-coral-400 data-[hovered]:bg-coral-400 shadow-[0_10px_24px_-8px_rgba(253,97,75,0.55)]",
+  accent: "tone-keep bg-coral-500 text-deep hover:bg-coral-400 data-[hovered]:bg-coral-400 shadow-[0_10px_24px_-8px_rgba(253,97,75,0.55)]",
   primary: "bg-sky-600 text-snow hover:bg-sky-700 data-[hovered]:bg-sky-700",
   glass: "glass text-deep hover:bg-white/80 data-[hovered]:bg-white/80",
   secondary: "border-2 border-sky-600 text-sky-700 bg-transparent hover:bg-sky-50 data-[hovered]:bg-sky-50",
@@ -24,8 +24,8 @@ const variants: Record<ButtonVariant, string> = {
 
 const sizes: Record<ButtonSize, string> = {
   sm: "h-11 px-4 text-[0.95rem]",
-  md: "h-12 px-6 text-base",
-  lg: "h-14 px-7 text-[1.0625rem]",
+  md: "h-12 px-5 text-[0.975rem]",
+  lg: "h-13 px-6 text-base",
 };
 
 export function buttonClass(variant: ButtonVariant = "primary", size: ButtonSize = "md", className?: string) {

@@ -164,7 +164,7 @@ Data is set like a departures board. References, dates, prices, counts and statu
 **Key Characteristics:**
 - Snowy White ground, Deep Sea text, sky-family light; Tailwind's default palette is cleared so only brand colours exist.
 - Liquid glass on the navigation, controls, sheets and the enquiry bar, never on plain reading content.
-- A white rounded frame over full-bleed photography in the hero; no fluted or refracting glass anywhere.
+- A white rounded frame over full-bleed photography in the hero. No fluted glass; the floating bars and selected pills are liquid glass that refracts what passes under its rim.
 - Nunito everywhere at 800 for headings, one Charm word per heading, Signika only for data. Filled icons (Phosphor fill; bold for small glyphs).
 - Pills for actions and chips; a 12 / 20 / 32 radius ladder for cards, sheets and frames.
 - Shadows always tinted with Deep Sea, never black.
@@ -181,7 +181,7 @@ A cool sky palette on near-white, one warm coral accent, and neutrals tinted tow
 - **Haze, Mist, Wash, Tint** (sky-haze, sky-mist, sky-wash, sky-tint): the public page ground (Tint), the tinted section band (Wash), panel gradients, selection and scrollbar, the info status cell.
 
 ### Secondary
-- **Coral** (coral): enquiry actions ("Get info", "Get visa info" on each visa card, "Get flight info" and the like), always labelled in Deep Sea (5.7:1) with a soft coral glow shadow; plus accents: icon chips in enquiry cells (coral-50 with coral-600 glyphs), hero chip dots, How it works stops, the statement panel's edge. Coral-700 is the Charm colour on light grounds (4.9:1).
+- **Coral** (coral): enquiry actions ("Get info", "Get visa info" on each visa card, "Get flight info" and the like), always labelled in Deep Sea (5.7:1) with a soft coral glow shadow; plus the few things that must catch the eye: the hero's Charm word (coral-700, 4.9:1), unread message counts and the saved heart. Icons, chips, dots, stops and edges are Sky.
 - **Lit Coral** (coral-lit): the coral CTA's hover state.
 - **Coral Soft** (coral-soft): faint warm wash; rare.
 
@@ -192,7 +192,7 @@ A cool sky palette on near-white, one warm coral accent, and neutrals tinted tow
 - **Status** (success, warning, error and their -bg tints): functional only. Error is its own red; coral never means error.
 
 ### Named Rules
-**The Suitcase Rule.** Coral marks the way to enquire: filled coral buttons are for enquiry actions only, always with Deep Sea text. Coral as an accent (icon chips, dots, an edge, a Charm word) is welcome; coral text in body copy is not.
+**The Suitcase Rule.** Coral marks the way to enquire: filled coral buttons are for enquiry actions only, always with Deep Sea text. Beyond that, coral is used sparingly, only where attention is the point (the hero word, unread counts, the saved heart). Icons, icon chips, dots, edges and Charm words are Sky; coral text in body copy is never used.
 
 **The Cleared Palette Rule.** Tailwind's default colours do not exist in this build (`--color-*: initial`). Every colour is a brand token generated from `brand-kit/tokens/vizamore-tokens.css`; a colour that is not in the frontmatter is not available.
 
@@ -213,11 +213,12 @@ A cool sky palette on near-white, one warm coral accent, and neutrals tinted tow
 - **Title** (800, clamp 1.4rem to 1.9rem, 1.2): card and sub-section headings. All h1 to h4 default to 800, -0.015em, 1.12 and balanced wrapping.
 - **Lead** (400, clamp 1.0625rem to 1.3rem, 1.65, ink-600, max 60ch): the one-paragraph promise under a heading.
 - **Body** (400, 16px, 1.6): the UI minimum is 16px; long-form prose runs 17px at 1.75 with a 68ch measure.
-- **Script** (Charm 700, 1.16em of the Nunito beside it, 0.9): one word, sky-action, inside a heading.
+- **Script** (Charm 700, 1.16em of the Nunito beside it, line-height 1): one word, sky-action, inside a heading. A heading that holds a Charm word gets 1.2 leading so the tall letters never touch the line above or below. Charm loads with `font-display: block` (one short invisible moment instead of a jump from a fallback script), and heading reveals widen their line masks (`.vz-line-mask`, clip extended about 0.3em on each side) so the word is never cut while it rises.
+- **Arabic** (on /ar): Tajawal for text and headings (no tracking, 1.38 leading on headings, 1.75 body), Aref Ruqaa 700 for the accent word in place of Charm, Western digits; Latin words fall through to Nunito, Charm and Signika.
 - **Label** (Signika 600, 13px, 0.06em, uppercase): status cells, refs, fact labels on visa pages, package meta. Labels sit beside or inside data, never above a heading.
 
 ### Named Rules
-**The Charm Word Rule.** One Charm word per heading, at 24px or larger, set inside a Nunito heading at about 115% of its size, first letter capitalised (`.charm` applies `text-transform: capitalize`) ("more", "visa", "Dubai", "headed"), in coral-700 or sky-700 on light grounds and coral-300 or snow on dark. Never a whole phrase, never body copy.
+**The Charm Word Rule.** One Charm word per heading, at 24px or larger, set inside a Nunito heading at about 115% of its size, first letter capitalised (`.charm` applies `text-transform: capitalize`; a short accent phrase such as "Boarding pass", "10 years in travel" or "Travel insurance" adds `normal-case` and is capitalised in the source). Sky-700 on light grounds, snow on dark; only the hero's "More" is coral-700. Never body copy.
 
 **The Departures Board Rule.** Signika is only for data: references, dates, prices, counts, statuses and tags, always with tabular figures. If it is not something you would read off a departures board, it is Nunito.
 
@@ -225,15 +226,19 @@ A cool sky palette on near-white, one warm coral accent, and neutrals tinted tow
 
 ## Layout
 
-A centred container of 1240px plus gutters (16px mobile, 24px from 768px) on a 4px spacing grid. Sections breathe at 64px vertical padding on mobile and 96px from 768px. The fixed header reserves 76px.
+A centred container of 1240px plus gutters (16px mobile, 24px from 768px, 40px from 1024px) on a 4px spacing grid. Sections breathe at 64 to 96px vertical padding on phones and 88 to 160px from 768px, scaled to the screen height. Type and controls sit a notch below the brand maximums (h2 up to 3.2rem, hero up to 4.9rem, large buttons 52px) so the page feels roomy. The fixed header reserves 76px.
 
-The public home page opens on a full-bleed photo with a white rounded frame (6px border, 40px radius) inset 24px from the sides and 104px from the bottom; the photo carries on outside it. The header sits inside the frame's top edge and, once you scroll, detaches into a floating white bar with a soft white ring. The enquiry bar straddles the frame's bottom edge, centred; the headline sits on the photo's bright left half behind a Sky Tint scrim, and the side chips only appear when the window is tall enough. Every collection is a grid (visas 4 across with an 'all destinations' cell, places 4 across, holidays 3) with details below the photo, never on it. On mobile the photo is framed on its own, the headline and the enquiry sheet follow below it, and the bottom tab bar and (once the hero is passed) the header are floating rounded pills, each over a fixed fade zone (`.vz-fade-top`, `.vz-fade-bottom`): solid page colour where the pill floats, easing to clear toward the content, so content dissolves as it scrolls into them, and over the footer the zones fade to Deep Sea; the footer carries the bottom bar's reserved height as padding, so the page ends in Deep Sea behind the bar; reveals start only once an element clears the bar.
+The public home page opens on a full-bleed photo with a white rounded frame (6px border, 40px radius) inset 24px from the sides and 104px from the bottom; the photo carries on outside it. The header sits inside the frame's top edge and, once you scroll, detaches into a floating white bar with a soft white ring. The enquiry bar straddles the frame's bottom edge, centred; the headline sits on the photo's bright left half behind a Sky Tint scrim, and the side chips only appear when the window is tall enough. Every collection is a grid (visas 4 across with an 'all destinations' cell, places 4 across, holidays 3) with details below the photo, never on it. On mobile the photo is framed on its own, the headline and the enquiry sheet follow below it, and the bottom tab bar and (once the hero is passed) the header are floating liquid-glass pills with nothing behind them (no fade or blur strip): content scrolls freely underneath and bends through their rims; the footer carries the bottom bar's reserved height as padding, so the page ends in Deep Sea behind the bar; reveals start only once an element clears the bar.
 
 The portal is a fixed glass sidebar on the left (role-filtered sections, the signed-in person at the foot) with an opaque content column: a page header with one primary action at the right, then white cards in a two-thirds / one-third grid. Lists page on the server and keep their filters in the URL.
 
 ## Elevation & Depth
 
 Depth is a hybrid of frosted material and soft Deep Sea-tinted shadows. Glass panels carry their own compound shadow (an inner top highlight, a faint inner bottom line and a long soft drop) plus a specular rim drawn as a 1px gradient border, bright at the top-left and fading round. Opaque cards use the small and medium shadows with a 1px ink-200 border. Large drops are reserved for the hero frame and modals. The coral CTA carries its own warm glow; nothing else is coloured.
+
+**Logo and favicon.** The header lockup is 42px tall on desktop and 36px on phones (46px in the footer), so the wordmark reads clearly. The favicon is the reversed mark (white V) on a Deep Sea rounded tile, cropped tighter than the app icon so it holds at 16px.
+
+**Liquid glass** (`packages/ui/src/glass/liquid-glass.tsx`, `.liquid-glass`). The floating header bar, the phone dock and every selected pill (nav, enquiry tabs, segmented controls, filters, the track switcher) are a clear lens: a light tint, a lit rim (inset highlights top-left, a soft shade bottom-right) and a two-step cast shadow. In Chromium they also refract: the rim is modelled as a convex squircle of glass (n = 1.5), Snell's law gives the bend at each depth, and the result is a displacement map run as an SVG `backdrop-filter`, after kube.io's liquid glass write-up. The flat middle stays sharp, so labels keep 4.5:1. Other browsers get the same lens without the bend; reduced transparency makes it opaque. Selected pills are dark glass (Deep Sea at .82) with a sky-lit rim and a sky caustic glow at the bottom edge. Round 14 made the lens more present: a deeper bezel (up to 26px) and thicker glass (2.2x the bezel) for a stronger bend, a faint colour split at the rim (red, green and blue displaced by 1, 1.1 and 1.2 times the scale, then screened together), a mostly clear tint (bar .58, dock .56, pill .5), a bright top sheen, a crisp 1px rim and a deeper cast shadow. Tints and lighting are tokens (`--lg-tint-*`, `--lg-rim`, `--lg-spec`, `--lg-sheen`, `--lg-caustic`), so dark mode swaps them: in dark mode the bars are Deep Sea glass and the selected pill turns light.
 
 ### Shadow Vocabulary
 - **Rest** (`0 1px 2px rgba(10,30,43,.06), 0 1px 3px rgba(10,30,43,.08)`): opaque cards and inputs at rest.
@@ -248,7 +253,9 @@ Depth is a hybrid of frosted material and soft Deep Sea-tinted shadows. Glass pa
 
 **The One Screen Rule.** Every home section is sized to the usable viewport (after browser chrome): section padding, `.h2` and `.lead` are capped with `svh`. Photos keep natural shapes (16:10, 16:11, 4:3), never squeezed to fit. A section whose content cannot fit one screen without squeezing is laid out as a deliberate two-screen section instead (the visas grid: larger cards three across, the all-destinations card spanning two columns with links to every other guide). Measured at 1536x774 and 1440x900: every section's content fits one screen, visas two. Sections are separated by generous breathing room (`.section` padding up to 8rem on desktop).
 
-**The Photo Stays Clear Rule.** Nothing sits on the traveller in the hero. Text goes on the bright side behind a scrim, chips hide on short windows, and card details go below photos rather than on them.
+**The Photo Stays Clear Rule.** Nothing sits on the traveller in the hero. Text goes on the bright side behind a scrim, the only badge is the 10+ years stat (hidden on short windows), and card details go below photos rather than on them.
+
+**The Spring Rule.** Every toggle and selection answers like Apple's controls: it gives slightly while pressed (scale .95 in 110ms) and springs back with one soft overshoot (`--ease-spring`, a sampled under-damped spring, about 0.5s). Sliding pills use a motion spring (`bounce .3`, 0.42s); ticks pop in, switch thumbs stretch while held.
 
 **The Honest Fallback Rule.** Under reduced transparency every glass surface turns opaque (ink-50 light, ink-800 or Deep Sea dark); under reduced motion nothing moves.
 
@@ -282,10 +289,13 @@ Round, heavy and calm: Nunito 700 on a full pill, pressing in to 98% scale.
 
 ### Inputs / Fields
 - **Boxed:** 48px, 6px corners, 1px ink-400 border on white, 16px padding; hover ink-500; focus turns the border Brand Sky with a 2px Brand Sky ring; errors switch to the error red with an inline icon message.
-- **Cell:** inside the enquiry bar and sheets, a 64px list cell with a round coral-50 icon chip, a 13px ink-600 label over a 28px value row (bold Deep Sea text, a dial-code button, a segmented control or a - n + stepper all fit that row), hovering to white at 55%. On phones the flight cell carries a small Return checkbox beside the dates.
+- **Cell:** inside the enquiry bar and sheets, a 64px list cell with a round sky-50 icon chip (sky-700 glyph), a 13px ink-600 label over a 28px value row (bold Deep Sea text, a dial-code button, a segmented control or a - n + stepper all fit that row), hovering to white at 55%. On phones the flight cell carries a small Return checkbox beside the dates.
+
+### Dark mode
+The same system, inverted by tokens (`:root[data-theme="dark"]` in `tokens.css`): grounds go Deep Sea (sky-50 #0A1620), cards and controls raise to #11232F and #142838, text goes to a soft white, sky accents brighten (sky-700 becomes #7FCAEA for links and Charm words), status colours lighten, shadows turn black, and dark buttons turn light (Deep Sea fill becomes the light text colour). Coral enquiry buttons, the footer and sky bands keep their light-theme colours (`.tone-keep`). The logo swaps to the reversed lockup, and the hero scrims turn Deep Sea so the headline reads on the photo. It follows the device until the visitor picks a theme with the header toggle.
 
 ### Navigation
-- **Public:** inside the top edge of the hero frame on the home page (no fill on desktop, glass on phones), then a floating white bar with a soft white ring once you scroll, and on other pages: logo left, five Nunito links centre, "Track enquiry" and a dark "Talk to us" pill right. Phones add a floating glass bar at the bottom that appears after half a screen of scrolling.
+- **Public:** inside the top edge of the hero frame on the home page (no fill on desktop, glass on phones), then a floating liquid-glass bar once you scroll (hover only turns a link sky-700, with no background; the current page sits on a sliding dark glass pill with white text, which turns light with Deep Sea text in dark mode), and on other pages: logo left, five Nunito links centre, a small capsule with the theme toggle (sun/moon, with a spring turn) and the language toggle ("ع" or "EN"), "Track enquiry" (from 1280px) and a dark "Talk to us" pill right. On Arabic pages the whole bar mirrors. Phones add a floating glass bar at the bottom that appears after half a screen of scrolling.
 - **Portal:** a glass sidebar with 20px corners, small Nunito 600 group names (Website, Company, Admin), items at 16px with line icons; the active item is a Deep Sea pill with snow text.
 
 ### Enquiry Bar (signature)
@@ -318,6 +328,6 @@ Ease out `cubic-bezier(0.22, 1, 0.36, 1)` for arrivals, in-out `cubic-bezier(0.6
 - **Don't** use coral for errors, or put white text on coral.
 - **Don't** scroll anything sideways; collections are grids you read by scrolling down.
 - **Don't** put card details on top of a photo; they go below it.
-- **Don't** use Charm for more than one word, or below 24px.
+- **Don't** use Charm for more than a short phrase, or below 24px.
 - **Don't** use Tailwind default colours or off-token hex values.
 - **Don't** lay plain reading content (articles, address blocks, long lists) on glass.

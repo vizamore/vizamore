@@ -7,6 +7,7 @@ import { COUNTRIES, toE164 } from "@vizamore/core";
 import { createCustomerSession, endCustomerSession, OTP_RESEND_SECONDS, startOtp, verifyOtp } from "@vizamore/auth";
 import { rateLimit } from "@vizamore/auth/ratelimit";
 import { otpEmail, sendMail, welcomeEmail } from "@vizamore/mail";
+import { localePath, toLang } from "@/i18n/lang";
 import { clearCustomerCookie, clientIp, currentCustomer, setCustomerCookie, userAgent } from "@/lib/session";
 
 const NATIONALITIES = new Set(COUNTRIES.filter((c) => c.nationality).map((c) => c.code));
@@ -158,10 +159,10 @@ export async function verifyCode(challengeId: string, code: string): Promise<Ver
   return { ok: true, name: customer.name, isNew };
 }
 
-export async function signOut() {
+export async function signOut(form?: FormData) {
   const token = await clearCustomerCookie();
   await endCustomerSession(token);
-  redirect("/");
+  redirect(localePath("/", toLang(form?.get("lang"))));
 }
 
 const profileSchema = z.object({
