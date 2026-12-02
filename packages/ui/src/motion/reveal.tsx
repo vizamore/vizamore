@@ -107,11 +107,13 @@ export function Reveal({
     if (!el || reducedMotion()) return;
     registerGsap();
     const targets = stagger ? Array.from(el.children) : [el];
+    // "clip" wipes in from the start side: left to right, or right to left on RTL pages.
+    const rtl = getComputedStyle(el).direction === "rtl";
     const from: gsap.TweenVars =
       effect === "rise"
         ? { y: 28, opacity: 0 }
         : effect === "clip"
-          ? { clipPath: "inset(0% 100% 0% 0% round 20px)" }
+          ? { clipPath: rtl ? "inset(0% 0% 0% 100% round 20px)" : "inset(0% 100% 0% 0% round 20px)" }
           : effect === "clip-up"
             ? { clipPath: "inset(100% 0% 0% 0% round 20px)" }
             : effect === "scale"

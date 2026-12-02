@@ -53,7 +53,8 @@ export function HowItWorks() {
         </RevealText>
 
         <div className="relative mt-[clamp(1.5rem,5svh,3.5rem)]">
-          {/* desktop: one continuous dotted arc across the four stops, wiping in from the start side */}
+          {/* desktop: one continuous dotted arc across the four stops, wiping in from the start side.
+              Arabic mirrors it, so the line leaves the first stop on the right and travels left. */}
           <Reveal effect="clip" className="absolute inset-x-0 top-0 hidden h-[clamp(72px,13svh,120px)] lg:block">
             <svg aria-hidden viewBox="0 0 1200 120" preserveAspectRatio="none" className="size-full overflow-visible rtl:-scale-x-100">
               <path

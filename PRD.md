@@ -68,13 +68,13 @@ Home, Visas (+ 25 destination guides), Tours (+ detail), Flights, Hotels, Travel
 - English at the bare URL (vizamore.com/visas) and Arabic under /ar (vizamore.com/ar/visas), right to left, with every page, form, error and dialog in Arabic. A small toggle in the header switches language and keeps you on the same page.
 - Arabic text uses Tajawal, with Aref Ruqaa for the one accent word; Western digits as on most UAE sites. Country names come from the browser's Arabic data.
 - Not translated yet: tour packages and job postings typed in the portal (shown in English with `lang="en"`), airport and city names in the flight and hotel pickers, emails, and the legal pages (English only, with an Arabic note, until a lawyer provides an Arabic version).
-- Light and dark mode: follows the device until the visitor picks one with the header toggle, then remembers the choice in that browser. The portal stays light.
+- Light and dark mode: light by default; the header toggle switches to dark and the choice is remembered in that browser. The portal stays light.
 
 ### 3.4a Languages and themes
 - English at the bare URL (vizamore.com/visas) and Arabic under /ar (vizamore.com/ar/visas), right to left, with every page, form, error and dialog in Arabic. A small toggle in the header switches language and keeps you on the same page.
 - Arabic text uses Tajawal, with Aref Ruqaa for the one accent word; Western digits as on most UAE sites. Country names come from the browser's Arabic data.
 - Not translated yet: tour packages and job postings typed in the portal (shown in English with `lang="en"`), airport and city names in the flight and hotel pickers, emails, and the legal pages (English only, with an Arabic note, until a lawyer provides an Arabic version).
-- Light and dark mode: follows the device until the visitor picks one with the header toggle, then remembers the choice in that browser. The portal stays light.
+- Light and dark mode: light by default; the header toggle switches to dark and the choice is remembered in that browser. The portal stays light.
 
 ### 3.5 Look and feel
 Brand kit colours and fonts; liquid glass on navigation, controls and the enquiry form; soft animated out-of-focus blobs behind content on a sky ground; a white rounded frame over the full-bleed hero photo whose top edge holds the navigation; visas first, tours second; filled icons and coral accents; smooth scrolling, line-by-line heading reveals, skeleton loading. Big, readable, uncluttered layout after HolidayBud. Details in `DESIGN.md`.

@@ -90,9 +90,9 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-// Runs before first paint so a dark-mode visitor never sees a white flash.
-// The stored choice wins; otherwise the system setting decides.
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("vz-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();`;
+// Runs before first paint so someone who picked dark mode never sees a white flash.
+// Light is the default; only a choice made with the header toggle changes it.
+const THEME_SCRIPT = `(function(){var t="light";try{if(localStorage.getItem("vz-theme")==="dark")t="dark"}catch(e){}document.documentElement.setAttribute("data-theme",t)})();`;
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;

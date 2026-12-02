@@ -14,21 +14,8 @@ type Theme = "light" | "dark";
 function useTheme(): [Theme | null, (t: Theme) => void] {
   const [theme, setTheme] = useState<Theme | null>(null);
   useEffect(() => {
+    // Light by default; the device setting is not followed (only this toggle changes it).
     setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
-    // Follow the system while the visitor hasn't picked one.
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => {
-      let stored: string | null = null;
-      try {
-        stored = localStorage.getItem("vz-theme");
-      } catch {}
-      if (stored) return;
-      const t = mq.matches ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", t);
-      setTheme(t);
-    };
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
   }, []);
   const set = (t: Theme) => {
     document.documentElement.setAttribute("data-theme", t);

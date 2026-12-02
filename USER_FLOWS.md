@@ -90,5 +90,5 @@
 3. Taps "EN" to go back to the same page in English.
 
 ## 15. Dark mode
-1. A visitor whose phone is in dark mode sees the site dark from the first paint.
-2. The sun/moon toggle in the header switches it; the choice is remembered in that browser.
+1. Every visitor first sees the site in light mode.
+2. The sun/moon toggle in the header switches to dark; the choice is remembered in that browser and applied before the first paint on later visits.

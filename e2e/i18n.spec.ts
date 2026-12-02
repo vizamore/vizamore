@@ -36,8 +36,9 @@ test("a visa page's form shows that visa, not the one picked on another page", a
   await expect(next.getByRole("button", { name: /Destination: Schengen Area/ })).toBeVisible();
 });
 
-test("the theme toggle switches to dark mode and remembers it", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "light" });
+test("light is the default, and the toggle switches to dark and remembers it", async ({ page }) => {
+  // Even a device set to dark starts on the light site.
+  await page.emulateMedia({ colorScheme: "dark" });
   await page.goto(SITE);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   const toggle = page.getByRole("button", { name: "Dark mode" });

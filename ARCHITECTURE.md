@@ -72,7 +72,7 @@ Server actions get Next's built-in origin check against cross-site posts.
 
 ## Themes (light and dark)
 - `tokens.css` redefines the palette under `:root[data-theme="dark"]`: grounds go Deep Sea, text goes light, sky accents brighten, and dark buttons turn light. Utilities read the variables, so components need no dark classes. `.tone-keep` restores the light palette inside surfaces that are dark in both themes (footer, sky bands, coral enquiry buttons).
-- An inline `beforeInteractive` script sets `data-theme` before first paint from `localStorage["vz-theme"]` or the device setting; `PrefsToggles` changes and stores it. The `dark:` variant follows `data-theme`.
+- An inline `beforeInteractive` script sets `data-theme` before first paint: light, unless `localStorage["vz-theme"]` is `dark`; `PrefsToggles` changes and stores it. The `dark:` variant follows `data-theme`.
 
 ## Files and uploads
 

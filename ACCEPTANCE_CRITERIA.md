@@ -72,6 +72,6 @@ A feature is done when its rows below pass, the docs it touches are updated, and
 - [x] Every public page has an Arabic version under /ar: right to left, Arabic copy, Arabic fonts (Tajawal, Aref Ruqaa for the accent word), Western digits; links and redirects keep the language; the header toggle opens the same page in the other language (e2e/i18n.spec.ts).
 - [x] English pages keep their bare URLs; /en/... redirects to them.
 - [ ] A native Arabic speaker has reviewed the Arabic copy.
-- [x] Dark mode follows the device until the visitor picks a theme; the choice survives a reload and there is no light flash on load (e2e/i18n.spec.ts).
+- [x] Light mode is the default (even on a device set to dark); dark mode is opt-in with the header toggle, survives a reload and has no light flash on load (e2e/i18n.spec.ts).
 - [x] A visa or tour page's enquiry form always shows that page's destination, even after a different one was picked on another page (e2e/i18n.spec.ts).
 - [x] Charm accent words are never clipped while headings reveal, and headings with a Charm word have room above and below.

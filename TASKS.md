@@ -61,6 +61,8 @@
 
 - [x] Round 15: nav selected pill dark again in light mode (light in dark mode), hover is a colour change only (nav links and header toggles), Arabic toggle glyph set in Tajawal and optically centred
 
+- [x] Round 16: light mode is the default (dark only by choice); the How it works dotted curve draws right to left on Arabic pages
+
 ## Open
 - [ ] Native review of the Arabic copy
 - [ ] Arabic fields for tours and job postings in the portal (they show in English on /ar today), and Arabic emails
