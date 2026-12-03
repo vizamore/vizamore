@@ -1,0 +1,48 @@
+[
+  {
+    "file": "swoosh/01-light-coral.svg",
+    "label": "Light, coral flight path",
+    "bg": null
+  },
+  {
+    "file": "swoosh/02-light-deepsea.svg",
+    "label": "Light, Deep Sea flight path",
+    "bg": null
+  },
+  {
+    "file": "swoosh/03-light-sky.svg",
+    "label": "Light, sky flight path",
+    "bg": null
+  },
+  {
+    "file": "swoosh/04-dark-white.svg",
+    "label": "Dark, white flight path (reference)",
+    "bg": "#0A1E2B"
+  },
+  {
+    "file": "swoosh/05-dark-coral.svg",
+    "label": "Dark, coral plane",
+    "bg": "#0A1E2B"
+  },
+  {
+    "file": "swoosh/06-dark-coral-path.svg",
+    "label": "Dark, coral flight path",
+    "bg": "#0A1E2B"
+  },
+  {
+    "file": "swoosh/07-on-sky.svg",
+    "label": "On Sky Blue",
+    "bg": "#0593C6"
+  },
+  {
+    "file": "swoosh/08-mono-deepsea.svg",
+    "label": "One colour Deep Sea",
+    "bg": null
+  },
+  {
+    "file": "swoosh/09-lockup.svg",
+    "label": "Lockup with wordmark",
+    "bg": null,
+    "wide": true
+  }
+]

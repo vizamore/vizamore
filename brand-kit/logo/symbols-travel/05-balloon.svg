@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: Hot air balloon">
+  <title>Vizamore mark: Hot air balloon</title>
+  <g id="icon" fill="none">
+    <path id="arc" d="M348.33 116.38A120 120 0 0 0 139.14 233.97L168.62 287.85" stroke="#0593C6" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="v" d="M168.62 287.85L244.41 426.38L337.05 257.06" stroke="#0A1E2B" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <g id="head" transform="translate(362.59 197.21)"><path d="M0 -56C30 -56 44 -34 44 -14C44 6 24 20 13 30H-13C-24 20 -44 6 -44 -14C-44 -34 -30 -56 0 -56ZM0 -56C14 -42 15 10 5 30H-5C-15 10 -14 -42 0 -56ZM-8 38H8Q11 38 11 41V51Q11 54 8 54H-8Q-11 54 -11 51V41Q-11 38 -8 38Z" fill="#FD614B" fill-rule="evenodd"/><path d="M-11 30L-9 38M11 30L9 38" stroke="#FD614B" stroke-width="4"/></g>
+  </g>
+</svg>

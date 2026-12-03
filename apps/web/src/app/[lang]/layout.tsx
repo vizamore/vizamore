@@ -74,7 +74,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       type: "website",
       siteName: "Vizamore",
       locale: lang === "ar" ? "ar_AE" : "en_AE",
-      images: [{ url: "/images/hero/airport-runner.jpg", width: 1672, height: 941 }],
+      images: [{ url: "/images/hero/airport-runner.jpg", width: 3344, height: 1882 }],
     },
     twitter: { card: "summary_large_image" },
   };

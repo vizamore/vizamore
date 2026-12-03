@@ -1,0 +1,87 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Reference measurement</title>
+<!-- Measures flight-reference.png: circle fit for the arc, line fits for the V, conic fit for the
+     swoosh, principal axis for the plane. Saves the numbers to src/reference/measure.json. -->
+<body style="font-size:12px">
+<canvas id="c"></canvas>
+<pre id="out">measuring…</pre>
+<script>
+const out = document.getElementById('out');
+const img = new Image();
+img.src = 'flight-reference.png';
+img.onload = async () => {
+  const W = img.width, H = img.height, c = document.getElementById('c');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
+  const px = ctx.getImageData(0, 0, W, H).data;
+  const at = (x, y) => { const i = (y * W + x) * 4; return [px[i], px[i + 1], px[i + 2]]; };
+  const isBlue = (x, y) => { const [r, g, b] = at(x, y); return b > 140 && b - r > 60; };
+  const isWhite = (x, y) => { const [r, g, b] = at(x, y); return r > 165 && g > 165 && b > 165; };
+
+  // ---------- least squares helpers ----------
+  function solve(A, b) {               // Gaussian elimination, A n×n
+    const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+    for (let i = 0; i < n; i++) {
+      let p = i; for (let k = i + 1; k < n; k++) if (Math.abs(M[k][i]) > Math.abs(M[p][i])) p = k;
+      [M[i], M[p]] = [M[p], M[i]];
+      for (let k = i + 1; k < n; k++) { const f = M[k][i] / M[i][i]; for (let j = i; j <= n; j++) M[k][j] -= f * M[i][j]; }
+    }
+    const x = Array(n).fill(0);
+    for (let i = n - 1; i >= 0; i--) { let s = M[i][n]; for (let j = i + 1; j < n; j++) s -= M[i][j] * x[j]; x[i] = s / M[i][i]; }
+    return x;
+  }
+  function lsq(rows, ys) {             // normal equations
+    const n = rows[0].length, A = Array.from({ length: n }, () => Array(n).fill(0)), b = Array(n).fill(0);
+    rows.forEach((r, k) => { for (let i = 0; i < n; i++) { b[i] += r[i] * ys[k]; for (let j = 0; j < n; j++) A[i][j] += r[i] * r[j]; } });
+    return solve(A, b);
+  }
+  // Kåsa circle fit: x²+y² = 2ax + 2by + c
+  function circleFit(pts) {
+    const [A, B, C] = lsq(pts.map(([x, y]) => [2 * x, 2 * y, 1]), pts.map(([x, y]) => x * x + y * y));
+    return { cx: A, cy: B, r: Math.sqrt(C + A * A + B * B) };
+  }
+  const lineFit = pts => { const [m, k] = lsq(pts.map(([x, y]) => [y, 1]), pts.map(([x]) => x)); return { m, k }; };   // x = m·y + k
+
+  // ---------- 1. arc: boundary pixels of the blue region ----------
+  const blueB = [];
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++)
+    if (isBlue(x, y) && (!isBlue(x + 1, y) || !isBlue(x - 1, y) || !isBlue(x, y + 1) || !isBlue(x, y - 1))) blueB.push([x, y]);
+  let circ = circleFit(blueB);
+  // split into outer / inner edge by distance, refit each, take the mean centre
+  const d = p => Math.hypot(p[0] - circ.cx, p[1] - circ.cy);
+  const outerPts = blueB.filter(p => d(p) > circ.r), innerPts = blueB.filter(p => d(p) < circ.r * 0.92);
+  const co = circleFit(outerPts.filter(p => d(p) > circ.r * 1.08)), ci = circleFit(innerPts);
+  const centre = [(co.cx + ci.cx) / 2, (co.cy + ci.cy) / 2];
+  // angular coverage of the arc (degrees, maths convention: y up)
+  const ang = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (isBlue(x, y)) ang.push(Math.round(Math.atan2(centre[1] - y, x - centre[0]) * 180 / Math.PI));
+  const hist = new Set(ang.map(a => (a + 360) % 360));
+  let gapStart = 0, gapLen = 0;                  // largest uncovered angular run
+  for (let s = 0; s < 360; s++) { let l = 0; while (l < 360 && !hist.has((s + l) % 360)) l++; if (l > gapLen) { gapLen = l; gapStart = s; } }
+  const arcFrom = (gapStart + gapLen) % 360, arcTo = (gapStart + 359) % 360;   // arc runs from arcFrom ccw to arcTo
+
+  // ---------- 2. white connected components ----------
+  const lab = new Int32Array(W * H).fill(-1), comps = [];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    if (lab[y * W + x] >= 0 || !isWhite(x, y)) continue;
+    const id = comps.length, st = [[x, y]], pts = []; lab[y * W + x] = id;
+    while (st.length) {
+      const [a, b] = st.pop(); pts.push([a, b]);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const u = a + dx, v = b + dy;
+        if (u < 0 || v < 0 || u >= W || v >= H || lab[v * W + u] >= 0 || !isWhite(u, v)) continue;
+        lab[v * W + u] = id; st.push([u, v]);
+      }
+    }
+    comps.push(pts);
+  }
+  const big = comps.filter(p => p.length > 300).map(pts => {
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    return { pts, n: pts.length, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+  });
+  const summary = big.map(b => ({ n: b.n, bbox: [b.x0, b.y0, b.x1, b.y1] }));
+
+  out.textContent = JSON.stringify({ size: [W, H], arc: { outer: co, inner: ci, centre, from: arcFrom, to: arcTo }, components: summary }, null, 1);
+  window.__M = { W, H, big, centre, co, ci, arcFrom, arcTo, isWhite, lsq, lineFit, solve };
+};
+</script>

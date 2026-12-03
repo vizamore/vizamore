@@ -1,0 +1,62 @@
+[
+  {
+    "file": "symbols/01-plus.svg",
+    "label": "Plus (current)",
+    "bg": null
+  },
+  {
+    "file": "symbols/02-arrowhead.svg",
+    "label": "Arrowhead",
+    "bg": null
+  },
+  {
+    "file": "symbols/03-star.svg",
+    "label": "Star",
+    "bg": null
+  },
+  {
+    "file": "symbols/04-paper-plane.svg",
+    "label": "Paper plane",
+    "bg": null
+  },
+  {
+    "file": "symbols/05-plane.svg",
+    "label": "Plane (landing)",
+    "bg": null
+  },
+  {
+    "file": "symbols/06-plane-takeoff.svg",
+    "label": "Plane (taking off)",
+    "bg": null
+  },
+  {
+    "file": "symbols/07-heart.svg",
+    "label": "Heart (amore)",
+    "bg": null
+  },
+  {
+    "file": "symbols/08-check.svg",
+    "label": "Check (approved)",
+    "bg": null
+  },
+  {
+    "file": "symbols/09-sparkle.svg",
+    "label": "Sparkle (guiding star)",
+    "bg": null
+  },
+  {
+    "file": "symbols/10-sun.svg",
+    "label": "Sun",
+    "bg": null
+  },
+  {
+    "file": "symbols/11-dot.svg",
+    "label": "Dot (destination)",
+    "bg": null
+  },
+  {
+    "file": "symbols/12-compass.svg",
+    "label": "Compass needle",
+    "bg": null
+  }
+]

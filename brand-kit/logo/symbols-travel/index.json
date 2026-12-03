@@ -1,0 +1,72 @@
+[
+  {
+    "file": "symbols-travel/01-suitcase.svg",
+    "label": "Suitcase",
+    "bg": null
+  },
+  {
+    "file": "symbols-travel/02-passport.svg",
+    "label": "Passport",
+    "bg": null
+  },
+  {
+    "file": "symbols-travel/03-globe.svg",
+    "label": "Globe",
+    "bg": null
+  },
+  {
+    "file": "symbols-travel/04-plane-side.svg",
+    "label": "Plane (side view)",
+    "bg": null
+  },
+  {
+    "file": "symbols-travel/05-balloon.svg",
+    "label": "Hot air balloon",
+    "bg": null
+  },
+  {
+    "file": "symbols-travel/06-sailboat.svg",
+    "label": "Sailboat",
+    "bg": null
+  },
+  {
+    "file": "symbols-travel/07-palm.svg",
+    "label": "Palm tree",
+    "bg": null
+  },
+  {
+    "file": "symbols-travel/08-mountain.svg",
+    "label": "Mountains",
+    "bg": null
+  },
+  {
+    "file": "symbols-travel/09-ticket.svg",
+    "label": "Boarding pass",
+    "bg": null
+  },
+  {
+    "file": "symbols-travel/10-luggage-tag.svg",
+    "label": "Luggage tag",
+    "bg": null
+  },
+  {
+    "file": "symbols-travel/11-camera.svg",
+    "label": "Camera",
+    "bg": null
+  },
+  {
+    "file": "symbols-travel/12-compass-rose.svg",
+    "label": "Compass rose",
+    "bg": null
+  },
+  {
+    "file": "symbols-travel/13-beach.svg",
+    "label": "Sun and sea",
+    "bg": null
+  },
+  {
+    "file": "symbols-travel/14-flag.svg",
+    "label": "Flag (arrived)",
+    "bg": null
+  }
+]

@@ -1,32 +1,36 @@
-// Builds the Vizamore logo kit (marks, wordmark, lockups, app icons) from the final mark
-// geometry in variations.js and the Nunito Bold outlines in wordmark.json.
+// Builds the Vizamore logo kit (marks, wordmark, lockups, app icons) from the flight mark in
+// flight.js and the Nunito Bold outlines in wordmark.json.
 //   node src/build-kit.js            (run from brand-kit/logo)
 const fs = require('fs'), path = require('path');
-const { C, BASE, build, markup, f } = require('./variations.js');
+const { C, f } = require('./variations.js');
+const FLIGHT = require('./flight.js');
 const WM = require('./wordmark.json');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = { svg: ROOT, png: path.join(ROOT, 'png') };
 
 // ---- palettes -------------------------------------------------------------
+const SKY300 = '#82C9E3';
 const PAL = {
-  primary:        { arc: C.sky,    v: C.deep,  plus: C.coral, word: C.deep,  bg: null },
-  reversed:       { arc: C.sky400, v: C.white, plus: C.coral, word: C.white, bg: C.deep },   // on Deep Sea
-  'reversed-sky': { arc: C.white,  v: C.deep,  plus: C.white, word: C.white, bg: C.sky },    // on Sky Blue (no coral on sky)
-  'mono-deepsea': { arc: C.deep,   v: C.deep,  plus: C.deep,  word: C.deep,  bg: null },
-  'mono-white':   { arc: C.white,  v: C.white, plus: C.white, word: C.white, bg: C.deep },
+  primary:        { arc: C.sky,    v: C.deep,  swoosh: C.coral, plane: C.coral, word: C.deep,  bg: null },
+  reversed:       { arc: C.sky, gradient: [C.sky, SKY300], v: C.white, swoosh: C.white, plane: C.coral, word: C.white, bg: C.deep },   // on Deep Sea
+  'reversed-sky': { arc: C.white,  v: C.deep,  swoosh: C.white, plane: C.white, word: C.white, bg: C.sky },    // on Sky Blue (no coral on sky)
+  'mono-deepsea': { arc: C.deep,   v: C.deep,  swoosh: C.deep,  plane: C.deep,  word: C.deep,  bg: null },
+  'mono-white':   { arc: C.white,  v: C.white, swoosh: C.white, plane: C.white, word: C.white, bg: C.deep },
 };
 
-// ---- mark metrics (the mark is drawn centred in a 512 box) ----------------
-const mb = build(BASE).bbox;
-const MW = mb.r - mb.l, MH = mb.b - mb.t;            // mark size in 512 units
-const ML = 256 - MW / 2, MT = 256 - MH / 2;          // its top-left inside the 512 box
+// ---- mark metrics (the flight mark is drawn in a 512 box; MARK_BOX is its bounding box there) ------
+const MB = FLIGHT.MARK_BOX;
+const MW = MB.r - MB.l, MH = MB.b - MB.t;            // mark size in 512 units
+const ML = MB.l, MT = MB.t;                          // its top-left inside the 512 box
 
 // Places the mark so its bounding box sits at (x, y) with height h.
 function markAt(pal, x, y, h, id) {
   const k = h / MH;
-  const { defs, body } = markup({ arc: pal.arc, v: pal.v, plus: pal.plus }, id);
-  return { defs, w: MW * k, g: `<g id="icon" fill="none" transform="translate(${f(x - ML * k)} ${f(y - MT * k)}) scale(${f(k)})">\n    ${body}\n  </g>` };
+  const { defs, g } = FLIGHT.mark(pal, id);
+  return { defs, w: MW * k, g: `<g transform="translate(${f(x - ML * k)} ${f(y - MT * k)}) scale(${f(k)})">
+  ${g}
+  </g>` };
 }
 
 // Wordmark: one path, baseline at (x, y), font size s.
@@ -49,21 +53,21 @@ function write(file, kind, bg, w, h, text) {
 }
 
 // ---- 1. mark (square, transparent) ----------------------------------------
-const PAD = 0.1;   // padding around marks, as a share of mark height
+const PAD = 0.08;  // padding around marks, as a share of the square
 for (const [name, pal] of Object.entries(PAL)) {
-  const h = 400, pad = h * PAD, side = h + 2 * pad;
-  const m = markAt(pal, (side - MW * h / MH) / 2, pad, h, `mark-${name}`);
+  const side = 480, fit = side * (1 - 2 * PAD), h = Math.min(fit, fit * MH / MW);
+  const m = markAt(pal, (side - MW * h / MH) / 2, (side - h) / 2, h, `mark-${name}`);
   write(`vizamore-mark${name === 'primary' ? '' : '-' + name}.svg`, 'mark', pal.bg, side, side,
     doc(side, side, `Vizamore mark${name === 'primary' ? '' : ' (' + name + ')'}`, m.g, m.defs));
 }
 
 // ---- 2. horizontal lockup -------------------------------------------------
-// Mark height H; wordmark x-height = 0.34 H, x-height band centred a little below the mark centre; gap 0.16 H.
+// Mark height H; wordmark x-height = 0.30 H, x-height band centred just below the mark's middle; gap 0.1 H.
 function horizontal(pal, id) {
-  const H = 200, pad = 24, s = 0.34 * H / (WM.xHeight / 1000), wb = wordBox(s);
+  const H = 200, pad = 24, s = 0.30 * H / (WM.xHeight / 1000), wb = wordBox(s);
   const m = markAt(pal, pad, pad, H, id);
-  const gap = 0.16 * H, wx = pad + m.w + gap;
-  const baseline = pad + H * 0.58 + wb.xh / 2;
+  const gap = 0.1 * H, wx = pad + m.w + gap;
+  const baseline = pad + H * 0.6 + wb.xh / 2;
   const W = wx + wb.w + pad, Ht = H + 2 * pad;
   return { W, Ht, defs: m.defs, inner: `${m.g}\n  ${wordAt(pal, wx, baseline, s)}` };
 }
@@ -74,10 +78,10 @@ for (const [name, pal] of Object.entries(PAL)) {
 
 // ---- 3. stacked lockup ----------------------------------------------------
 function stacked(pal, id) {
-  const H = 220, pad = 24, s = 0.24 * H / (WM.xHeight / 1000), wb = wordBox(s);
+  const H = 220, pad = 24, s = 0.22 * H / (WM.xHeight / 1000), wb = wordBox(s);
   const W = Math.max(wb.w, MW * H / MH) + 2 * pad;
   const m = markAt(pal, (W - MW * H / MH) / 2, pad, H, id);
-  const baseline = pad + H + 0.14 * H + wb.asc;
+  const baseline = pad + H + 0.12 * H + wb.asc;
   const Ht = baseline + pad + 4;
   return { W, Ht, defs: m.defs, inner: `${m.g}\n  ${wordAt(pal, (W - wb.w) / 2, baseline, s)}` };
 }
@@ -96,14 +100,14 @@ for (const name of ['primary', 'mono-white']) {
 
 // ---- 5. app icons + favicon ----------------------------------------------
 function tile(file, title, fill, pal, scale) {
-  const mh = 512 * scale * 0.82;
+  const box = 512 * scale * 0.78, mh = Math.min(box, box * MH / MW);
   const m = markAt(pal, (512 - MW * mh / MH) / 2, (512 - mh) / 2, mh, file);
   write(file, 'icon', null, 512, 512, doc(512, 512, title, `<rect id="tile" width="512" height="512" rx="112" fill="${fill}"/>\n  ${m.g}`, m.defs));
 }
 tile('vizamore-app-icon.svg', 'Vizamore app icon', C.deep, PAL.reversed, 0.9);
 tile('vizamore-app-icon-light.svg', 'Vizamore app icon, light', C.white, PAL.primary, 0.9);
-{ // favicon: tight square crop of the primary mark, heavier padding-free fit
-  const side = 512, mh = 472, m = markAt(PAL.primary, (side - MW * mh / MH) / 2, (side - mh) / 2, mh, 'favicon');
+{ // favicon: the primary mark, fitted edge to edge
+  const side = 512, mh = Math.min(500, 500 * MH / MW), m = markAt(PAL.primary, (side - MW * mh / MH) / 2, (side - mh) / 2, mh, 'favicon');
   write('favicon.svg', 'icon', null, side, side, doc(side, side, 'Vizamore', m.g, m.defs));
 }
 

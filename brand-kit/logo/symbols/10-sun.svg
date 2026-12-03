@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: Sun">
+  <title>Vizamore mark: Sun</title>
+  <g id="icon" fill="none">
+    <path id="arc" d="M348.33 116.38A120 120 0 0 0 139.14 233.97L168.62 287.85" stroke="#0593C6" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="v" d="M168.62 287.85L244.41 426.38L337.05 257.06" stroke="#0A1E2B" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <g id="head" transform="translate(362.59 197.21)"><circle r="24" fill="#FD614B"/><path d="M36 0L52 0M25.46 25.46L36.77 36.77M0 36L0 52M-25.46 25.46L-36.77 36.77M-36 0L-52 0M-25.46 -25.46L-36.77 -36.77M0 -36L0 -52M25.46 -25.46L36.77 -36.77" stroke="#FD614B" stroke-width="11" stroke-linecap="round"/></g>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+[
+  {
+    "file": "orbit/01-light-coral.svg",
+    "label": "Light, coral orbit",
+    "bg": null
+  },
+  {
+    "file": "orbit/02-light-deepsea.svg",
+    "label": "Light, Deep Sea orbit, coral plane",
+    "bg": null
+  },
+  {
+    "file": "orbit/03-light-sky.svg",
+    "label": "Light, sky orbit, coral plane",
+    "bg": null
+  },
+  {
+    "file": "orbit/04-dark-white.svg",
+    "label": "Dark, all white (reference)",
+    "bg": "#0A1E2B"
+  },
+  {
+    "file": "orbit/05-dark-coral-plane.svg",
+    "label": "Dark, coral plane",
+    "bg": "#0A1E2B"
+  },
+  {
+    "file": "orbit/06-dark-coral.svg",
+    "label": "Dark, coral orbit",
+    "bg": "#0A1E2B"
+  },
+  {
+    "file": "orbit/07-on-sky.svg",
+    "label": "On Sky Blue",
+    "bg": "#0593C6"
+  },
+  {
+    "file": "orbit/08-mono-deepsea.svg",
+    "label": "One colour Deep Sea",
+    "bg": null
+  },
+  {
+    "file": "orbit/09-lockup.svg",
+    "label": "Lockup",
+    "bg": null,
+    "wide": true
+  },
+  {
+    "file": "orbit/10-lockup-dark.svg",
+    "label": "Lockup on Deep Sea",
+    "bg": "#0A1E2B",
+    "wide": true
+  }
+]

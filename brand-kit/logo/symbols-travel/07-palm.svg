@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: Palm tree">
+  <title>Vizamore mark: Palm tree</title>
+  <g id="icon" fill="none">
+    <path id="arc" d="M348.33 116.38A120 120 0 0 0 139.14 233.97L168.62 287.85" stroke="#0593C6" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="v" d="M168.62 287.85L244.41 426.38L337.05 257.06" stroke="#0A1E2B" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <g id="head" transform="translate(362.59 197.21)"><path d="M8 54Q6 16 -2 -14" stroke="#FD614B" stroke-width="13" stroke-linecap="round"/><path d="M-2 -16Q-24 -50 -56 -30Q-30 -34 -2 -10ZM-2 -16Q24 -52 54 -34Q24 -34 -2 -10ZM-4 -14Q-44 -22 -52 8Q-32 -10 -2 -8ZM0 -14Q40 -22 50 8Q30 -10 0 -8ZM-4 -16Q-8 -46 8 -56Q2 -40 2 -14Z" fill="#FD614B" fill-rule="evenodd"/></g>
+  </g>
+</svg>

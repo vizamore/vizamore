@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: Luggage tag">
+  <title>Vizamore mark: Luggage tag</title>
+  <g id="icon" fill="none">
+    <path id="arc" d="M348.33 116.38A120 120 0 0 0 139.14 233.97L168.62 287.85" stroke="#0593C6" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="v" d="M168.62 287.85L244.41 426.38L337.05 257.06" stroke="#0A1E2B" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <g id="head" transform="translate(362.59 197.21) rotate(-30)"><path d="M-18 -30H44Q52 -30 52 -22V22Q52 30 44 30H-18L-50 6V-6ZM-38 0A8 8 0 1 0 -22 0A8 8 0 1 0 -38 0ZM-1 -12H35Q38 -12 38 -9V-8Q38 -5 35 -5H-1Q-4 -5 -4 -8V-9Q-4 -12 -1 -12ZM-1 4H23Q26 4 26 7V8Q26 11 23 11H-1Q-4 11 -4 8V7Q-4 4 -1 4Z" fill="#FD614B" fill-rule="evenodd"/></g>
+  </g>
+</svg>

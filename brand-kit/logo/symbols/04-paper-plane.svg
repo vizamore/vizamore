@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: Paper plane">
+  <title>Vizamore mark: Paper plane</title>
+  <g id="icon" fill="none">
+    <path id="arc" d="M348.33 116.38A120 120 0 0 0 139.14 233.97L168.62 287.85" stroke="#0593C6" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="v" d="M168.62 287.85L244.41 426.38L337.05 257.06" stroke="#0A1E2B" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <g id="head" transform="translate(348.33 116.38) rotate(60)"><g transform="scale(1.25)"><path d="M96 -4L10 -44L32 2Z" fill="#FD614B"/><path d="M96 -4L32 2L44 40Z" fill="#C34230"/></g></g>
+  </g>
+</svg>

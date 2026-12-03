@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: Passport">
+  <title>Vizamore mark: Passport</title>
+  <g id="icon" fill="none">
+    <path id="arc" d="M348.33 116.38A120 120 0 0 0 139.14 233.97L168.62 287.85" stroke="#0593C6" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="v" d="M168.62 287.85L244.41 426.38L337.05 257.06" stroke="#0A1E2B" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <g id="head" transform="translate(362.59 197.21)"><path d="M-29 -54H29Q38 -54 38 -45V45Q38 54 29 54H-29Q-38 54 -38 45V-45Q-38 -54 -29 -54ZM-22 -10A22 22 0 1 0 22 -10A22 22 0 1 0 -22 -10ZM-13 -10A13 13 0 1 0 13 -10A13 13 0 1 0 -13 -10ZM-17 26H17Q20 26 20 29V30Q20 33 17 33H-17Q-20 33 -20 30V29Q-20 26 -17 26Z" fill="#FD614B" fill-rule="evenodd"/></g>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: Flag (arrived)">
+  <title>Vizamore mark: Flag (arrived)</title>
+  <g id="icon" fill="none">
+    <path id="arc" d="M348.33 116.38A120 120 0 0 0 139.14 233.97L168.62 287.85" stroke="#0593C6" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="v" d="M168.62 287.85L244.41 426.38L337.05 257.06" stroke="#0A1E2B" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <g id="head" transform="translate(362.59 197.21)"><path d="M-27 -54H-24Q-21 -54 -21 -51V39Q-21 42 -24 42H-27Q-30 42 -30 39V-51Q-30 -54 -27 -54ZM-21 -52L48 -32L-21 -10Z" fill="#FD614B" fill-rule="evenodd"/></g>
+  </g>
+</svg>

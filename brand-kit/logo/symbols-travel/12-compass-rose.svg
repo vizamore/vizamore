@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: Compass rose">
+  <title>Vizamore mark: Compass rose</title>
+  <g id="icon" fill="none">
+    <path id="arc" d="M348.33 116.38A120 120 0 0 0 139.14 233.97L168.62 287.85" stroke="#0593C6" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="v" d="M168.62 287.85L244.41 426.38L337.05 257.06" stroke="#0A1E2B" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <g id="head" transform="translate(362.59 197.21)"><path d="M0 -56L9 -9L56 0L9 9L0 56L-9 9L-56 0L-9 -9Z" fill="#FD614B"/><path d="M0 -56L9 -9L0 0ZM56 0L9 9L0 0ZM0 56L-9 9L0 0ZM-56 0L-9 -9L0 0Z" fill="#C34230"/><path d="M24 -24L4 -4L-24 24L-4 4Z M-24 -24L-4 4L24 24L4 -4Z" fill="#FD614B" opacity=".55"/></g>
+  </g>
+</svg>

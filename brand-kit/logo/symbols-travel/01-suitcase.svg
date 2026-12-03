@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: Suitcase">
+  <title>Vizamore mark: Suitcase</title>
+  <g id="icon" fill="none">
+    <path id="arc" d="M348.33 116.38A120 120 0 0 0 139.14 233.97L168.62 287.85" stroke="#0593C6" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="v" d="M168.62 287.85L244.41 426.38L337.05 257.06" stroke="#0A1E2B" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <g id="head" transform="translate(362.59 197.21)"><path d="M-40 -26H40Q50 -26 50 -16V34Q50 44 40 44H-40Q-50 44 -50 34V-16Q-50 -26 -40 -26ZM-28 -26H-21Q-21 -26 -21 -26V44Q-21 44 -21 44H-28Q-28 44 -28 44V-26Q-28 -26 -28 -26ZM21 -26H28Q28 -26 28 -26V44Q28 44 28 44H21Q21 44 21 44V-26Q21 -26 21 -26ZM-14 -48H14Q22 -48 22 -40V-30Q22 -22 14 -22H-14Q-22 -22 -22 -30V-40Q-22 -48 -14 -48ZM-9 -38H9Q12 -38 12 -35V-25Q12 -22 9 -22H-9Q-12 -22 -12 -25V-35Q-12 -38 -9 -38Z" fill="#FD614B" fill-rule="evenodd"/></g>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: Plane (taking off)">
+  <title>Vizamore mark: Plane (taking off)</title>
+  <g id="icon" fill="none">
+    <path id="arc" d="M348.33 116.38A120 120 0 0 0 139.14 233.97L168.62 287.85" stroke="#0593C6" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="v" d="M168.62 287.85L244.41 426.38L337.05 257.06" stroke="#0A1E2B" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <g id="head" transform="translate(362.59 197.21) rotate(-45)"><path transform="scale(1.15)" d="M52 0C52 -5 48 -8 40 -8H8L-12 -50H-26L-14 -8H-34L-44 -24H-52L-46 0L-52 24H-44L-34 8H-14L-26 50H-12L8 8H40C48 8 52 5 52 0Z" fill="#FD614B"/></g>
+  </g>
+</svg>

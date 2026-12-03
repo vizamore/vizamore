@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: Heart (amore)">
+  <title>Vizamore mark: Heart (amore)</title>
+  <g id="icon" fill="none">
+    <path id="arc" d="M348.33 116.38A120 120 0 0 0 139.14 233.97L168.62 287.85" stroke="#0593C6" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="v" d="M168.62 287.85L244.41 426.38L337.05 257.06" stroke="#0A1E2B" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <g id="head" transform="translate(362.59 197.21)"><path d="M0 44C-30 24 -52 4 -52 -18C-52 -36 -38 -48 -24 -48C-12 -48 -4 -41 0 -32C4 -41 12 -48 24 -48C38 -48 52 -36 52 -18C52 4 30 24 0 44Z" fill="#FD614B"/></g>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: Light, Deep Sea flight path">
+  <title>Vizamore mark: Light, Deep Sea flight path</title>
+  <defs>
+    <mask id="02-light-deepsea-k" maskUnits="userSpaceOnUse" x="-100" y="-100" width="712" height="712">
+      <rect x="-100" y="-100" width="712" height="712" fill="#fff"/>
+      <path d="M72 282C150 322 280 304 364 252L367 261C298 326 150 336 72 282Z" fill="#000" stroke="#000" stroke-width="14" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g id="icon" fill="none" transform="translate(-14.74 0)">
+    <g id="pin" mask="url(#02-light-deepsea-k)">
+    <path id="arc" d="M348.33 116.38A120 120 0 0 0 139.14 233.97L168.62 287.85" stroke="#0593C6" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="v" d="M168.62 287.85L244.41 426.38L337.05 257.06" stroke="#0A1E2B" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    </g>
+    <path id="swoosh" d="M72 282C150 322 280 304 364 252L367 261C298 326 150 336 72 282Z" fill="#0A1E2B"/>
+    <path id="plane" d="M52 0C52 -4 47 -6.5 40 -6.5H14L-8 -46H-21L-11 -6.5H-34L-44 -22H-52L-46 -4.5L-49 0L-46 4.5L-52 22H-44L-34 6.5H-11L-21 46H-8L14 6.5H40C47 6.5 52 4 52 0ZM2 -20H12C14 -20 15 -19 15 -17.5C15 -16 14 -15 12 -15H2ZM2 20H12C14 20 15 19 15 17.5C15 16 14 15 12 15H2Z" fill="#FD614B" transform="translate(413.32 221.47) rotate(-31.76) scale(1.08)"/>
+  </g>
+</svg>

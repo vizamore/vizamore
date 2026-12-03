@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: Boarding pass">
+  <title>Vizamore mark: Boarding pass</title>
+  <g id="icon" fill="none">
+    <path id="arc" d="M348.33 116.38A120 120 0 0 0 139.14 233.97L168.62 287.85" stroke="#0593C6" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="v" d="M168.62 287.85L244.41 426.38L337.05 257.06" stroke="#0A1E2B" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <g id="head" transform="translate(362.59 197.21) rotate(-18)"><path d="M-44 -30H44Q52 -30 52 -22V-10A10 10 0 0 0 52 10V22Q52 30 44 30H-44Q-52 30 -52 22V10A10 10 0 0 0 -52 -10V-22Q-52 -30 -44 -30ZM18 -22H19Q21 -22 21 -20V-15Q21 -13 19 -13H18Q16 -13 16 -15V-20Q16 -22 18 -22ZM18 -5H19Q21 -5 21 -3V2Q21 4 19 4H18Q16 4 16 2V-3Q16 -5 18 -5ZM18 12H19Q21 12 21 14V19Q21 21 19 21H18Q16 21 16 19V14Q16 12 18 12ZM-33 -12H-1Q2 -12 2 -9V-8Q2 -5 -1 -5H-33Q-36 -5 -36 -8V-9Q-36 -12 -33 -12ZM-33 4H-13Q-10 4 -10 7V8Q-10 11 -13 11H-33Q-36 11 -36 8V7Q-36 4 -33 4Z" fill="#FD614B" fill-rule="evenodd"/></g>
+  </g>
+</svg>

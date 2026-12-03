@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizamore mark: Camera">
+  <title>Vizamore mark: Camera</title>
+  <g id="icon" fill="none">
+    <path id="arc" d="M348.33 116.38A120 120 0 0 0 139.14 233.97L168.62 287.85" stroke="#0593C6" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <path id="v" d="M168.62 287.85L244.41 426.38L337.05 257.06" stroke="#0A1E2B" stroke-width="54" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    <g id="head" transform="translate(362.59 197.21)"><path d="M-40 -28H40Q52 -28 52 -16V34Q52 46 40 46H-40Q-52 46 -52 34V-16Q-52 -28 -40 -28ZM-22 -28L-14 -42H14L22 -28ZM-24 9A24 24 0 1 0 24 9A24 24 0 1 0 -24 9ZM-14 9A14 14 0 1 0 14 9A14 14 0 1 0 -14 9Z" fill="#FD614B" fill-rule="evenodd"/></g>
+  </g>
+</svg>

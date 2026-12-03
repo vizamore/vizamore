@@ -1,0 +1,26 @@
+[
+  {
+    "file": "temp/vizamore-com.svg",
+    "label": "Temp: vizamore.com",
+    "bg": null,
+    "wide": true
+  },
+  {
+    "file": "temp/vizamore-com-dark.svg",
+    "label": "Temp: vizamore.com on Deep Sea",
+    "bg": "#0A1E2B",
+    "wide": true
+  },
+  {
+    "file": "temp/Vizamore.svg",
+    "label": "Temp: Vizamore",
+    "bg": null,
+    "wide": true
+  },
+  {
+    "file": "temp/Vizamore-dark.svg",
+    "label": "Temp: Vizamore on Deep Sea",
+    "bg": "#0A1E2B",
+    "wide": true
+  }
+]

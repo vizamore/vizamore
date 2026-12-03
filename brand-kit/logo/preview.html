@@ -36,12 +36,13 @@
 <script>
   // Cards come from variations/index.json: [{ file, label, bg }]; bg is set for reversed versions.
   const v = Date.now();
-  fetch('variations/index.json?v=' + v).then(r => r.json()).then(items => {
-    document.querySelector('h1').textContent = 'Vizamore mark: variations';
+  const set = new URLSearchParams(location.search).get('set') || 'variations';
+  fetch(set + '/index.json?v=' + v).then(r => r.json()).then(items => {
+    document.querySelector('h1').textContent = 'Vizamore mark: ' + set;
     const st = i => i.bg ? ` style="background:${i.bg}"` : '';
     document.getElementById('grid').innerHTML = items.map(i =>
-      `<div class="card"><div class="card-img"${st(i)}><img src="${i.file}?v=${v}" alt="${i.label}"></div><div class="card-label">${i.label}</div></div>`).join('');
-    document.getElementById('sizes').innerHTML = items.map(i =>
+      `<div class="card"${i.wide ? ' style="grid-column:span 2"' : ''}><div class="card-img"${st(i)}><img src="${i.file}?v=${v}" alt="${i.label}"${i.wide ? ' style="width:auto;max-width:100%"' : ''}></div><div class="card-label">${i.label}</div></div>`).join('');
+    document.getElementById('sizes').innerHTML = items.filter(i => !i.wide).map(i =>
       `<div class="set"><div style="font-size:.8rem;font-weight:600">${i.label}</div><div class="row"${st(i)}>${[64, 32, 16].map(s =>
         `<div><img src="${i.file}?v=${v}" width="${s}" height="${s}"><small>${s}px</small></div>`).join('')}</div></div>`).join('');
   });
