@@ -62,7 +62,7 @@ export function OthersBand() {
         t("Policy documents for your visa file", "وثائق التأمين لملف تأشيرتك"),
       ],
       image: "/images/visas/visa-boarding.jpg",
-      alt: t("Passport and boarding pass", "جواز سفر وبطاقة صعود"),
+      alt: t("Navy travel bag on a wooden bench by a terminal window", "حقيبة سفر كحلية على مقعد خشبي بجوار نافذة في المطار"),
       icon: ShieldCheck,
     },
   };
@@ -111,7 +111,14 @@ export function OthersBand() {
               className="grid gap-5 sm:grid-cols-[1fr_1.05fr]"
             >
               <div className="relative aspect-[16/10] overflow-hidden rounded-lg sm:aspect-auto sm:min-h-[300px]">
-                <Image src={p.image} alt={p.alt} fill sizes="(min-width: 1024px) 28vw, 90vw" className="object-cover" {...blurProps(p.image)} />
+                <Image
+                  src={p.image}
+                  alt={p.alt}
+                  fill
+                  sizes="(min-width: 1024px) 28vw, 90vw"
+                  className={tab === "insurance" ? "object-cover object-right" : "object-cover"}
+                  {...blurProps(p.image)}
+                />
               </div>
               <div className="flex flex-col p-2 sm:py-4 sm:pe-4">
                 <p.icon aria-hidden className="size-8 text-sky-600" />

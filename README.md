@@ -32,7 +32,7 @@ Tests: `npm test` (Vitest) and `npx playwright test`.
 - Replace or archive the 30 sample tours (flagged in the portal).
 - Legal review of `/privacy`, `/terms`, `/cookies`.
 - A 2560px+ original of the hero photo.
-- Confirm licences for the SGT Tourism photos (Wikimedia Commons, attribution not recorded); HolidayBud photos are Unsplash.
+- Every site photo except the hero is generated from the prompts in `image.md` (no licences to confirm).
 - Service promises written as copy (About principles, service page points) to confirm with the business.
 - A native Arabic speaker to review the Arabic copy (in each component and `apps/web/src/i18n/`).
 - Generate and drop in the site photos listed in `image.md` (prompts, sizes and file paths; no people, no text).

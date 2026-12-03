@@ -45,7 +45,7 @@ export function PackageCard({
   const t = useTr();
   const lang = useLang();
   const en = lang === "ar" ? ({ lang: "en" } as const) : {};
-  const blur = p.heroBlur ? { placeholder: "blur" as const, blurDataURL: p.heroBlur } : blurProps(p.heroImage);
+  const blur = blurProps(p.heroImage, p.heroBlur);
   const price = p.priceFrom ? formatAEDL(p.priceFrom, lang) : null;
   const nights = nightsLabel(p.nights, lang);
   return (

@@ -77,7 +77,7 @@ export default async function AboutPage({ params }: Props) {
           <div className="relative aspect-[16/11] lg:aspect-auto lg:min-h-[520px]">
             <Image
               src="/images/places/intro-planning.jpg"
-              alt={t("Planning a trip with a map and passport", "تخطيط رحلة بخريطة وجواز سفر")}
+              alt={t("Mediterranean cove framed by a limestone arch and olive branches", "خليج على البحر المتوسط يظهر من خلال قوس حجري وأغصان زيتون")}
               fill
               sizes="(min-width: 1024px) 55vw, 100vw"
               className="object-cover"

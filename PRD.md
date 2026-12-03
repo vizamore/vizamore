@@ -114,4 +114,4 @@ Roundcube on iRedMail with the Vizamore skin. The `vizamore` plugin applies port
 Online payment, live airline or hotel inventory, Arabic versions of portal-written content (tours, job postings) and emails, visa content editing in the portal, customer messaging beyond status updates.
 
 ## 8. Open items for the business
-Legal name, licence number, address, phones, WhatsApp, social links, real tour prices, a high-resolution hero photo, SGT photo licences, and the service promises written into copy (About principles, service page points).
+Legal name, licence number, address, phones, WhatsApp, social links, real tour prices, a high-resolution hero photo, and the service promises written into copy (About principles, service page points).

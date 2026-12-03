@@ -67,7 +67,7 @@
 - [ ] Native review of the Arabic copy
 - [ ] Arabic fields for tours and job postings in the portal (they show in English on /ar today), and Arabic emails
 - [ ] Arabic legal pages from a lawyer
-- [ ] Generate the photos in `image.md` and replace the current files (destination photos, section 1, done with their blur placeholders; visas and places still to commit)
+- [x] Generate the photos in `image.md` and replace the current files (destinations, visas and places, with fresh blur placeholders; unused package and places photos removed)
 - [ ] Generate production VAPID keys and test push on real devices
 - [ ] Virus scanning for shared files (ClamAV on the server) before launch
 - [ ] Glass on reading content (documenter drift): careers cards and empty state, About address block, service-page link cards, visa fact panels, account enquiry cards, tour tag chips (home visa plates are gone). CLAUDE.md limits glass to navigation, controls, sheets and the enquiry bar

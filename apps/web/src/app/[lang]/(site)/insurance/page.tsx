@@ -35,7 +35,7 @@ export default async function InsurancePage({ params }: Props) {
       )}
       formTitle={t("Ask about insurance", "اسأل عن التأمين")}
       image="/images/visas/visa-boarding.jpg"
-      imageAlt={t("Passport and boarding pass", "جواز سفر وبطاقة صعود")}
+      imageAlt={t("Navy travel bag on a wooden bench by a terminal window", "حقيبة سفر كحلية على مقعد خشبي بجوار نافذة في المطار")}
       pointsTitle={t("What happens after you ask", "ماذا يحدث بعد طلبك")}
       points={[
         { title: t("We check what your trip needs", "نتحقق مما تحتاجه رحلتك"), body: t("Destinations, dates, ages and any visa that sets a minimum cover.", "الوجهات، والتواريخ، والأعمار، وأي تأشيرة تشترط حدًا أدنى للتغطية.") },

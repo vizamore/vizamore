@@ -37,7 +37,7 @@ export default async function TourPage({ params }: Props) {
   const all = await getPublishedPackages();
   const related = all.filter((x) => x.slug !== p.slug && (x.category === p.category || x.countryCodes.some((c) => p.countryCodes.includes(c)))).slice(0, 3);
   const images = [p.heroImage, ...p.gallery].slice(0, 3);
-  const blur = (src: string) => (src === p.heroImage && p.heroBlur ? { placeholder: "blur" as const, blurDataURL: p.heroBlur } : blurProps(src));
+  const blur = (src: string) => blurProps(src, src === p.heroImage ? p.heroBlur : undefined);
   const length = lang === "ar" ? `${nightsLabel(p.nights, "ar")}، ${p.days} أيام` : `${p.nights} nights, ${p.days} days`;
 
   return (
