@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { latestCode, clearRateLimits, RETURNING_CUSTOMER } from "./helpers";
+import { latestCode, clearRateLimits, openDestinationPicker, RETURNING_CUSTOMER } from "./helpers";
 
 test.beforeAll(async () => {
   await clearRateLimits();
@@ -14,8 +14,7 @@ test("visa enquiry, signup with an emailed code, then tracking in the account", 
   await expect(bar.getByRole("tab", { name: "Visas" })).toHaveAttribute("aria-selected", "true");
 
   // Destination: the popular group lists Schengen first.
-  await bar.getByRole("button", { name: /Destination:/ }).click();
-  const list = page.getByRole("listbox", { name: "Destination" });
+  const list = await openDestinationPicker(page, bar);
   await list.getByRole("option", { name: /Schengen Area/ }).first().click();
   await expect(bar.getByRole("button", { name: /Destination: Schengen Area/ })).toBeVisible();
 

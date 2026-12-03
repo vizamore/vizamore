@@ -89,27 +89,30 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     };
   }, [reduced]);
 
-  if (reduced) return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
-
+  // Lenis runs on the window (root mode), so it sits beside the page rather
+  // than wrapping it. Wrapping meant the tree changed shape once the pointer
+  // check ran after hydration, and React rebuilt the whole page: anything
+  // clicked or typed in the first second was lost.
   return (
     <MotionConfig reducedMotion="user">
-      <ReactLenis
-        root
-        ref={lenisRef}
-        options={{
-          duration: 1.1,
-          easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          smoothWheel: true,
-          syncTouch: false,
-          autoRaf: false,
-          anchors: { offset: -96 },
-          // Let lists, popovers and dialogs scroll natively instead of the page.
-          prevent: (node: HTMLElement) =>
-            !!node.closest?.(".vz-popover, .vz-scroll, [data-lenis-prevent], [role='listbox'], [role='dialog'], [data-rac][data-trigger]"),
-        }}
-      >
-        {children}
-      </ReactLenis>
+      {children}
+      {reduced ? null : (
+        <ReactLenis
+          root
+          ref={lenisRef}
+          options={{
+            duration: 1.1,
+            easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+            syncTouch: false,
+            autoRaf: false,
+            anchors: { offset: -96 },
+            // Let lists, popovers and dialogs scroll natively instead of the page.
+            prevent: (node: HTMLElement) =>
+              !!node.closest?.(".vz-popover, .vz-scroll, [data-lenis-prevent], [role='listbox'], [role='dialog'], [data-rac][data-trigger]"),
+          }}
+        />
+      )}
     </MotionConfig>
   );
 }

@@ -63,6 +63,7 @@
 
 - [x] Round 16: light mode is the default (dark only by choice); the How it works dotted curve draws right to left on Arabic pages
 - [x] Round 17: `image.md` section 4, a restore-and-upscale prompt for the home hero that keeps the shot unchanged; the hero's coral "More" stays fully saturated in dark mode (coral-500); How it works dots sit on the dotted line at varying heights, with the line drawn through them
+- [x] Round 17 fixes: the site no longer remounts the whole page about a second after load (Lenis was wrapping the page and only switched on after the pointer check), which also dropped early clicks; end-to-end tests open the Destination picker through a shared retrying helper, and the password test resets its demo account first so an interrupted run can't lock later runs out
 
 ## Open
 - [ ] Native review of the Arabic copy

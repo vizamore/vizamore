@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { DEMO_PASSWORD, clearRateLimits } from "./helpers";
+import { DEMO_PASSWORD, clearRateLimits, restoreDemoPassword } from "./helpers";
 
 test.beforeAll(async () => {
   await clearRateLimits();
@@ -70,6 +70,8 @@ test("superadmin publishes a tour that appears on the website", async ({ page })
 });
 
 test("staff can change their own password", async ({ page }) => {
+  // Start from the demo password, even if an earlier run stopped half way through.
+  await restoreDemoPassword("marketing@vizamore.com");
   await signIn(page, "marketing@vizamore.com");
   const change = async (from: string, to: string) => {
     await page.goto(`${TEAM}/account`);

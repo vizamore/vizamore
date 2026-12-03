@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { expect, test } from "@playwright/test";
-import { DEMO_PASSWORD, clearRateLimits } from "./helpers";
+import { DEMO_PASSWORD, clearRateLimits, openDestinationPicker } from "./helpers";
 
 const SITE = "http://localhost:3000";
 const TEAM = "http://localhost:3001";
@@ -27,11 +27,8 @@ test("track by reference and phone, then talk to staff with files both ways", as
   // 1. Enquiry without an account.
   await page.goto(SITE);
   const bar = page.locator("[data-hero-bar]");
-  await expect(async () => {
-    await bar.getByRole("button", { name: /Destination/ }).first().click();
-    await expect(page.getByRole("listbox", { name: "Destination" })).toBeVisible({ timeout: 2000 });
-  }).toPass({ timeout: 30_000 });
-  await page.getByRole("listbox", { name: "Destination" }).getByRole("option", { name: /Canada/ }).first().click();
+  const list = await openDestinationPicker(page, bar);
+  await list.getByRole("option", { name: /Canada/ }).first().click();
   await bar.getByLabel("Phone number").fill(phone);
   await page.waitForTimeout(2200);
   await bar.getByRole("button", { name: /Get info/ }).click();

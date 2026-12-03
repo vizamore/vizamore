@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openDestinationPicker } from "./helpers";
 
 const SITE = "http://localhost:3000";
 
@@ -26,8 +27,8 @@ test("a visa page's form shows that visa, not the one picked on another page", a
   await expect(form.getByRole("button", { name: /Destination: Japan/ })).toBeVisible();
 
   // Pick something else, then open another guide from the related links.
-  await form.getByRole("button", { name: /Destination:/ }).click();
-  await page.getByRole("listbox", { name: "Destination" }).getByRole("option", { name: /United Kingdom/ }).first().click();
+  const list = await openDestinationPicker(page, form);
+  await list.getByRole("option", { name: /United Kingdom/ }).first().click();
   await expect(form.getByRole("button", { name: /Destination: United Kingdom/ })).toBeVisible();
 
   await page.getByRole("link", { name: "Schengen Area" }).first().click();

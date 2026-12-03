@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { expect, type Locator, type Page } from "@playwright/test";
 
 // Playwright runs from the repo root.
 const MAILDIR = resolve(process.cwd(), ".dev-mail");
@@ -41,5 +42,34 @@ export async function clearRateLimits() {
   await c.connect();
   await c.query('DELETE FROM "RateLimit"');
   await c.query('DELETE FROM "OtpChallenge" WHERE "email" = $1', [RETURNING_CUSTOMER]);
+  await c.end();
+}
+
+/**
+ * Opens the Destination picker inside `scope` and returns its listbox. A click
+ * that lands before the form has hydrated does nothing, so it retries until
+ * the list actually opens.
+ */
+export async function openDestinationPicker(page: Page, scope: Locator): Promise<Locator> {
+  const list = page.getByRole("listbox", { name: "Destination" });
+  await expect(async () => {
+    await scope.getByRole("button", { name: /Destination:/ }).first().click();
+    await expect(list).toBeVisible({ timeout: 2000 });
+  }).toPass({ timeout: 30_000 });
+  return list;
+}
+
+/**
+ * Puts a demo staff account back on the demo password (copied from the
+ * superadmin), so an interrupted password-change run can't lock later runs out.
+ */
+export async function restoreDemoPassword(email: string) {
+  const { default: pg } = await import("pg");
+  const c = new pg.Client({ connectionString: process.env.DATABASE_URL ?? "postgresql://vizamore:vizamore@127.0.0.1:54329/vizamore" });
+  await c.connect();
+  await c.query(
+    'UPDATE "Employee" SET "passwordHash" = (SELECT "passwordHash" FROM "Employee" WHERE "email" = $2), "mustChangePassword" = false WHERE "email" = $1',
+    [email, "superadmin@vizamore.com"],
+  );
   await c.end();
 }
