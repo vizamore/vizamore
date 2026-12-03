@@ -55,7 +55,7 @@ export function Hero() {
       </span>
       <span className="-mt-[0.2em] block overflow-hidden pb-[0.12em] pt-[0.2em]">
         <span data-hero-line className="block">
-          {t("and", "و")}{ar ? "" : " "}<span className="charm text-coral-700">{t("more", "المزيد")}</span>
+          {t("and", "و")}{ar ? "" : " "}<span className="charm text-coral-700 dark:text-coral-500">{t("more", "المزيد")}</span>
         </span>
       </span>
     </h1>

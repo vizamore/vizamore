@@ -218,7 +218,7 @@ A cool sky palette on near-white, one warm coral accent, and neutrals tinted tow
 - **Label** (Signika 600, 13px, 0.06em, uppercase): status cells, refs, fact labels on visa pages, package meta. Labels sit beside or inside data, never above a heading.
 
 ### Named Rules
-**The Charm Word Rule.** One Charm word per heading, at 24px or larger, set inside a Nunito heading at about 115% of its size, first letter capitalised (`.charm` applies `text-transform: capitalize`; a short accent phrase such as "Boarding pass", "10 years in travel" or "Travel insurance" adds `normal-case` and is capitalised in the source). Sky-700 on light grounds, snow on dark; only the hero's "More" is coral-700. Never body copy.
+**The Charm Word Rule.** One Charm word per heading, at 24px or larger, set inside a Nunito heading at about 115% of its size, first letter capitalised (`.charm` applies `text-transform: capitalize`; a short accent phrase such as "Boarding pass", "10 years in travel" or "Travel insurance" adds `normal-case` and is capitalised in the source). Sky-700 on light grounds, snow on dark; only the hero's "More" is coral: coral-700 in light mode and the full brand coral-500 in dark mode, so it keeps its saturation. Never body copy.
 
 **The Departures Board Rule.** Signika is only for data: references, dates, prices, counts, statuses and tags, always with tabular figures. If it is not something you would read off a departures board, it is Nunito.
 
@@ -261,7 +261,7 @@ Depth is a hybrid of frosted material and soft Deep Sea-tinted shadows. Glass pa
 
 ## Shapes
 
-Pills for everything you press or pick: buttons, chips, the enquiry tabs, glass chips on photography. A clear radius ladder for everything that holds content: 6px for inputs, tags and status cells, 12px for cards, images and enquiry cells, 20px for feature panels, sheets and modals, 32px for bands and 40px for the hero frame. 4px is reserved for tiny inline marks; flags use 2px. Circles mark icon chips. The one recurring line is the dotted flight path: a dotted great-circle arc that draws on scroll through How it works and the account status timeline, with pending legs drawn honestly as gaps.
+Pills for everything you press or pick: buttons, chips, the enquiry tabs, glass chips on photography. A clear radius ladder for everything that holds content: 6px for inputs, tags and status cells, 12px for cards, images and enquiry cells, 20px for feature panels, sheets and modals, 32px for bands and 40px for the hero frame. 4px is reserved for tiny inline marks; flags use 2px. Circles mark icon chips. The one recurring line is the dotted flight path: a dotted great-circle arc that draws on scroll through How it works (on desktop each step's dot is a stop at its own height and the line is drawn through the measured dots, then climbs away past the last one) and the account status timeline, with pending legs drawn honestly as gaps.
 
 ## Components
 

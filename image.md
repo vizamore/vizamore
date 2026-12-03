@@ -1,6 +1,6 @@
 # Website image brief
 
-Every photograph vizamore.com uses, with where it is saved and a prompt to generate a replacement. The home hero (`apps/web/public/images/hero/airport-runner.jpg`) is fixed and not listed.
+Every photograph vizamore.com uses, with where it is saved and a prompt to generate a replacement. The home hero (`apps/web/public/images/hero/airport-runner.jpg`) keeps its photo; section 4 has a prompt to clean it up and upscale it without changing the shot.
 
 ## Rules for every image
 
@@ -602,12 +602,25 @@ Each visa has a landscape card photo and a tall card photo of the same landmark,
 
 The Hotels page and the home page Hotels card use `apps/web/public/images/destinations/switzerland-1.jpg` (section 1).
 
-## Not used on the website
+## 4. Home hero (restore the current photo, don't replace it)
 
-These files are in `apps/web/public/images` but no page shows them. They don't need replacing and can be deleted once the new set is in:
+This one is an edit, not a new image. Give the current file to an image editor or upscaler that takes a reference photo (image-to-image, low "creativity" or "resemblance" set high) and keep the exact framing: the page positions the headline, glass pillars and enquiry bar around this shot. It is the only photo on the site with a person in it, so the no-people rule does not apply here.
+
+#### `apps/web/public/images/hero/airport-runner.jpg`
+
+- Source: the current file, 1672 x 941
+- Size: 3344 x 1882 (the same ratio, twice the size). Upscale 4x to 6688 x 3764, fix, then resize down. Save as JPEG quality 85 under the same name.
+- Used on: the home page hero (desktop and phone; the phone crops to the traveller at about 75% from the left)
+- Prompt: Restore and upscale this exact photograph. Keep the composition, framing, crop, camera angle, pose, timing, colours and lighting exactly as they are. Do not move, add, remove or restyle anything. A woman with long dark wavy hair blown back, dark sunglasses and a warm smile strides right across a bright airport terminal, pulling a coral-red hard-shell suitcase behind her with her right hand, her left arm swinging forward. She wears a long coral-red coat open over a white top, wide-leg cream trousers and white trainers, with a cream leather shoulder bag. Behind her is a wall of tall glass windows with slim steel mullions, a blue sky with soft clouds and a low pink sunrise on the left, two control towers, a terminal building with warm lights and a plane climbing at the upper right. Motion-blurred travellers walk past the windows and a glossy floor reflects the suitcase and the light. Fix imperfections only: natural hands with five correctly shaped fingers, a clean grip on the suitcase handle, the telescopic handle meeting the case straight and seated properly, round wheels that sit on the floor, symmetrical sunglasses, a natural face, eyes and teeth, real hair strands instead of smeared clumps, clean fabric folds and seams on the coat and trousers, matching shoes with real laces and soles, straight window mullions and level horizon lines, a plausible aircraft shape, reflections that line up with what casts them and no stray halos or warped edges. Make it more photorealistic: real skin texture with pores and no plastic smoothing, real fabric weave, a ribbed hard-shell suitcase with fine scuffs, crisp detail on the sharp subject, natural lens depth of field and motion blur kept where it is now, true-to-life colour, gentle contrast and a fine, even film grain. Sharp, high resolution, shot on a full-frame camera with a 50mm lens. No text, no logos, no watermark, no border.
+- Negative prompt: reframing, cropping, zooming, changing the pose, new objects, extra people, extra fingers, fused fingers, warped hands, distorted face, crossed eyes, asymmetric sunglasses, broken suitcase handle, floating wheels, bent window frames, extra planes, changed colours, colour shift, oversharpening, HDR halos, waxy skin, plastic look, painterly, illustration, 3D render, cartoon, text, logo, watermark, border
+- Check after: lay the new file over the old one at 50% opacity. The edges of the woman, the suitcase, the window mullions and the towers should line up. If anything has moved, lower the creativity setting and run it again.
+
+## Removed photos
+
+No page showed these files, so they were deleted when the new photos went in:
 
 - `images/packages/*` (16 files)
 - `images/places/blog-bali.jpg`, `blog-bangkok.jpg`, `blog-thailand.jpg`, `destination-asia.jpg`, `destination-bangkok.jpg`, `destination-banner.jpg`, `destination-europe.jpg`, `destination-maldives.jpg`, `intro-passport.jpg`
 - `images/visas/visa-collage.jpg`
 
-Total to generate: 96 images.
+Total to generate: 96 images, plus the hero fix-up in section 4.

@@ -62,6 +62,7 @@
 - [x] Round 15: nav selected pill dark again in light mode (light in dark mode), hover is a colour change only (nav links and header toggles), Arabic toggle glyph set in Tajawal and optically centred
 
 - [x] Round 16: light mode is the default (dark only by choice); the How it works dotted curve draws right to left on Arabic pages
+- [x] Round 17: `image.md` section 4, a restore-and-upscale prompt for the home hero that keeps the shot unchanged; the hero's coral "More" stays fully saturated in dark mode (coral-500); How it works dots sit on the dotted line at varying heights, with the line drawn through them
 
 ## Open
 - [ ] Native review of the Arabic copy
