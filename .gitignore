@@ -31,3 +31,6 @@ playwright-report/
 
 # personal Claude Code settings
 .claude/settings.local.json
+
+# third-party logo reference used to measure the flight mark; kept locally only
+brand-kit/logo/src/reference/flight-reference.png
