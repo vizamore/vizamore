@@ -29,7 +29,8 @@
   <p class="sub">Every file in brand-kit/logo. Transparent files sit on a checkerboard; reversed files on their intended background.</p>
   <h2>Lockups and wordmark</h2><div class="grid logo" id="logo"></div>
   <h2>Mark</h2><div class="grid mark" id="mark"></div>
-  <h2>App icons and favicon</h2><div class="grid icon" id="icon"></div>
+  <h2>App icons</h2><div class="grid icon" id="icon"></div>
+  <h2>Favicons</h2><div class="grid icon" id="favicon"></div>
   <h2>Small sizes</h2><div class="sizes" id="sizes"></div>
   <h2>In context</h2>
   <div class="inuse">
@@ -40,12 +41,12 @@
 <script>
   const v = Date.now();
   fetch('src/kit.json?v=' + v).then(r => r.json()).then(items => {
-    for (const kind of ['logo', 'mark', 'icon']) {
+    for (const kind of ['logo', 'mark', 'icon', 'favicon']) {
       document.getElementById(kind).innerHTML = items.filter(i => i.kind === kind).map(i =>
         `<div class="card"><div class="card-img${i.bg ? '' : ' checker'}"${i.bg ? ` style="background:${i.bg}"` : ''}><img src="${i.file}?v=${v}" alt="${i.file}"></div><div class="card-label">${i.file}</div></div>`).join('');
     }
     document.getElementById('sizes').innerHTML =
-      ['favicon.svg', 'vizamore-app-icon.svg'].map(fl => [64, 48, 32, 16].map(s => `<div><img src="${fl}?v=${v}" width="${s}" height="${s}"><small>${s}px</small></div>`).join('')).join('<div style="width:1px;align-self:stretch;background:#E3EAEF"></div>') +
+      ['favicon.svg', 'favicon-dark.svg', 'favicon-light.svg', 'favicon-sky.svg'].map(fl => [64, 48, 32, 16].map(s => `<div><img src="${fl}?v=${v}" width="${s}" height="${s}"><small>${s}px</small></div>`).join('')).join('<div style="width:1px;align-self:stretch;background:#E3EAEF"></div>') +
       `<div style="width:1px;align-self:stretch;background:#E3EAEF"></div><div><img src="vizamore-logo-primary.svg?v=${v}" height="24"><small>logo at 24px tall (minimum)</small></div>`;
   });
 </script>

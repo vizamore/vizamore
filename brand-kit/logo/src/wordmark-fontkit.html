@@ -1,0 +1,47 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Wordmark outline builder (woff2)</title>
+<!-- Like wordmark.html, but reads any font format fontkit understands, including .woff2.
+     Default: "Vizamore" in Momo Trust Display → src/wordmark.json (the kit wordmark).
+     Options: ?text=…&font=fonts/…&out=….json  (output saved under src/) -->
+<body>
+<pre id="out">working…</pre>
+<script type="module">
+import * as fontkit from 'https://cdn.jsdelivr.net/npm/fontkit@2.0.4/+esm';
+const out = document.getElementById('out');
+try {
+  const q = new URLSearchParams(location.search);
+  const text = q.get('text') || 'Vizamore';
+  const fontUrl = q.get('font') || 'fonts/momo-trust-display-latin-400-normal.woff2';
+  const outFile = q.get('out') || 'wordmark.json';
+  const size = 1000;                                       // units: 1000 = font size
+  const font = fontkit.create(new Uint8Array(await (await fetch(fontUrl)).arrayBuffer()));
+  const k = size / font.unitsPerEm;
+  const run = font.layout(text);                           // shaped and kerned
+  const f2 = n => Math.round(n * 100) / 100;
+  let pen = 0, x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+  const parts = run.glyphs.map((g, i) => {
+    const pos = run.positions[i], ox = pen + pos.xOffset, oy = pos.yOffset;
+    const P = (x, y) => { const X = (x + ox) * k, Y = -(y + oy) * k; x1 = Math.min(x1, X); x2 = Math.max(x2, X); y1 = Math.min(y1, Y); y2 = Math.max(y2, Y); return `${f2(X)} ${f2(Y)}`; };
+    const d = g.path.commands.map(c => {
+      const a = c.args;
+      switch (c.command) {
+        case 'moveTo': return 'M' + P(a[0], a[1]);
+        case 'lineTo': return 'L' + P(a[0], a[1]);
+        case 'quadraticCurveTo': return 'Q' + P(a[0], a[1]) + ' ' + P(a[2], a[3]);
+        case 'bezierCurveTo': return 'C' + P(a[0], a[1]) + ' ' + P(a[2], a[3]) + ' ' + P(a[4], a[5]);
+        case 'closePath': return 'Z';
+      }
+      return '';
+    }).join('');
+    pen += pos.xAdvance;
+    return { ch: text[i], d };
+  });
+  const xh = font.xHeight || font.getGlyph(font.glyphForCodePoint('x'.codePointAt(0)).id).bbox.maxY;
+  const res = { text, font: fontUrl.split('/').pop(), size, unitsPerEm: font.unitsPerEm,
+    ascender: font.ascent, descender: font.descent, xHeight: xh * k, capHeight: font.capHeight * k,
+    advance: pen * k, bbox: { x1, y1, x2, y2 }, parts };
+  const r = await fetch('/save/src/' + outFile, { method: 'POST', body: JSON.stringify(res, null, 1) });
+  out.textContent = 'saved ' + r.status + '\n' + JSON.stringify({ family: font.familyName, xHeight: res.xHeight, capHeight: res.capHeight, advance: res.advance, bbox: res.bbox }, null, 1);
+} catch (e) { out.textContent = 'ERR ' + e; }
+</script>

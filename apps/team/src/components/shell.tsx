@@ -28,7 +28,7 @@ function Sidebar({ nav, me, onNavigate }: { nav: NavGroup[]; me: Me; onNavigate?
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-5 pb-4 pt-5">
-        <Image src="/brand/vizamore-logo-primary.svg" alt="Vizamore" width={153} height={46} unoptimized priority />
+        <Image src="/brand/vizamore-logo-primary.svg" alt="Vizamore" width={149} height={46} unoptimized priority />
         <span className="rounded-sm bg-deep px-1.5 py-0.5 font-data text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-snow">Team</span>
       </div>
       <nav aria-label="Portal" className="min-h-0 flex-1 space-y-4 overflow-y-auto px-3 pb-2">
@@ -101,7 +101,7 @@ export function Shell({ nav, me, children }: { nav: NavGroup[]; me: Me; children
       </aside>
 
       <header className="glass glass-strong sticky top-0 z-30 flex h-16 items-center justify-between px-4 lg:hidden">
-        <Image src="/brand/vizamore-logo-primary.svg" alt="Vizamore" width={133} height={40} unoptimized />
+        <Image src="/brand/vizamore-logo-primary.svg" alt="Vizamore" width={130} height={40} unoptimized />
         <button type="button" onClick={() => setOpen(true)} className="grid size-11 place-items-center rounded-full hover:bg-white/70" aria-label="Open menu">
           <Menu aria-hidden className="size-6" />
         </button>

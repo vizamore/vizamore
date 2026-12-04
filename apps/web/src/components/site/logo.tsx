@@ -11,7 +11,7 @@ export function Logo({ tone = "dark", className, imgClassName, height = 34 }: { 
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   const primary = `${base}/brand/vizamore-logo-primary.svg`;
   const reversed = `${base}/brand/vizamore-logo-reversed.svg`;
-  const size = { width: Math.round(height * 3.316), height };
+  const size = { width: Math.round(height * 3.246), height };
   return (
     <Link href="/" aria-label={t("Vizamore home", "فيزامور، الصفحة الرئيسية")} className={cn("inline-flex shrink-0 rounded-sm outline-hidden focus-visible:shadow-[var(--focus-ring)]", className)}>
       {tone === "light" ? (

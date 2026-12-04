@@ -133,7 +133,7 @@ export async function downloadEnquiryReceipt(opts: { ref: string; summary: strin
 
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   const logo = await loadImage(`${base}/brand/vizamore-logo-primary.svg`);
-  if (logo) ctx.drawImage(logo, left, y, 252, 76);
+  if (logo) ctx.drawImage(logo, left, y, 247, 76);
   // Coral check
   ctx.fillStyle = C.coral;
   ctx.beginPath();

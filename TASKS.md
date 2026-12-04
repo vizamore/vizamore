@@ -65,6 +65,7 @@
 - [x] Round 17: `image.md` section 4, a restore-and-upscale prompt for the home hero that keeps the shot unchanged; the hero's coral "More" stays fully saturated in dark mode (coral-500); How it works dots sit on the dotted line at varying heights, with the line drawn through them
 - [x] Round 17 fixes: the site no longer remounts the whole page about a second after load (Lenis was wrapping the page and only switched on after the pointer check), which also dropped early clicks; end-to-end tests open the Destination picker through a shared retrying helper, and the password test resets its demo account first so an interrupted run can't lock later runs out
 - [x] Hero photo restored and upscaled to 3344 x 1882 (same shot, new blur placeholder, Open Graph size updated); brand-kit logo work committed (flight, orbit, swoosh and symbol studies, rebuilt kit)
+- [x] Logo wordmark set in Momo Trust Display ("Vizamore", capital V); kit extended with Sky and one-colour versions of every mark and lockup, Sky wordmark, Sky app icon and light, dark and Sky favicons (with .ico files); site, portal and webmail skin updated, logo widths re-measured (3.246:1)
 - [x] Flight reference image taken out of the repository (kept locally, ignored by git)
 
 ## Open

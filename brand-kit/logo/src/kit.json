@@ -35,81 +35,116 @@
   "h": 480
  },
  {
+  "file": "vizamore-mark-mono-sky.svg",
+  "kind": "mark",
+  "bg": null,
+  "w": 480,
+  "h": 480
+ },
+ {
   "file": "vizamore-logo-primary.svg",
   "kind": "logo",
   "bg": null,
-  "w": 822.43,
+  "w": 805.11,
   "h": 248
  },
  {
   "file": "vizamore-logo-reversed.svg",
   "kind": "logo",
   "bg": "#0A1E2B",
-  "w": 822.43,
+  "w": 805.11,
   "h": 248
  },
  {
   "file": "vizamore-logo-reversed-sky.svg",
   "kind": "logo",
   "bg": "#0593C6",
-  "w": 822.43,
+  "w": 805.11,
   "h": 248
  },
  {
   "file": "vizamore-logo-mono-deepsea.svg",
   "kind": "logo",
   "bg": null,
-  "w": 822.43,
+  "w": 805.11,
   "h": 248
  },
  {
   "file": "vizamore-logo-mono-white.svg",
   "kind": "logo",
   "bg": "#0A1E2B",
-  "w": 822.43,
+  "w": 805.11,
+  "h": 248
+ },
+ {
+  "file": "vizamore-logo-mono-sky.svg",
+  "kind": "logo",
+  "bg": null,
+  "w": 805.11,
   "h": 248
  },
  {
   "file": "vizamore-logo-stacked.svg",
   "kind": "logo",
   "bg": null,
-  "w": 467.86,
-  "h": 368.47
+  "w": 453.88,
+  "h": 366.08
  },
  {
   "file": "vizamore-logo-stacked-reversed.svg",
   "kind": "logo",
   "bg": "#0A1E2B",
-  "w": 467.86,
-  "h": 368.47
+  "w": 453.88,
+  "h": 366.08
+ },
+ {
+  "file": "vizamore-logo-stacked-reversed-sky.svg",
+  "kind": "logo",
+  "bg": "#0593C6",
+  "w": 453.88,
+  "h": 366.08
  },
  {
   "file": "vizamore-logo-stacked-mono-deepsea.svg",
   "kind": "logo",
   "bg": null,
-  "w": 467.86,
-  "h": 368.47
+  "w": 453.88,
+  "h": 366.08
  },
  {
   "file": "vizamore-logo-stacked-mono-white.svg",
   "kind": "logo",
   "bg": "#0A1E2B",
-  "w": 467.86,
-  "h": 368.47
+  "w": 453.88,
+  "h": 366.08
+ },
+ {
+  "file": "vizamore-logo-stacked-mono-sky.svg",
+  "kind": "logo",
+  "bg": null,
+  "w": 453.88,
+  "h": 366.08
  },
  {
   "file": "vizamore-wordmark.svg",
   "kind": "logo",
   "bg": null,
-  "w": 904,
-  "h": 188.2
+  "w": 996,
+  "h": 203.4
  },
  {
   "file": "vizamore-wordmark-white.svg",
   "kind": "logo",
   "bg": "#0A1E2B",
-  "w": 904,
-  "h": 188.2
+  "w": 996,
+  "h": 203.4
+ },
+ {
+  "file": "vizamore-wordmark-sky.svg",
+  "kind": "logo",
+  "bg": null,
+  "w": 996,
+  "h": 203.4
  },
  {
   "file": "vizamore-app-icon.svg",
@@ -126,8 +161,36 @@
   "h": 512
  },
  {
-  "file": "favicon.svg",
+  "file": "vizamore-app-icon-sky.svg",
   "kind": "icon",
+  "bg": null,
+  "w": 512,
+  "h": 512
+ },
+ {
+  "file": "favicon-dark.svg",
+  "kind": "favicon",
+  "bg": null,
+  "w": 512,
+  "h": 512
+ },
+ {
+  "file": "favicon-light.svg",
+  "kind": "favicon",
+  "bg": null,
+  "w": 512,
+  "h": 512
+ },
+ {
+  "file": "favicon-sky.svg",
+  "kind": "favicon",
+  "bg": null,
+  "w": 512,
+  "h": 512
+ },
+ {
+  "file": "favicon.svg",
+  "kind": "favicon",
   "bg": null,
   "w": 512,
   "h": 512

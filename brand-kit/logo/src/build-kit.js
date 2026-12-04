@@ -17,7 +17,9 @@ const PAL = {
   'reversed-sky': { arc: C.white,  v: C.deep,  swoosh: C.white, plane: C.white, word: C.white, bg: C.sky },    // on Sky Blue (no coral on sky)
   'mono-deepsea': { arc: C.deep,   v: C.deep,  swoosh: C.deep,  plane: C.deep,  word: C.deep,  bg: null },
   'mono-white':   { arc: C.white,  v: C.white, swoosh: C.white, plane: C.white, word: C.white, bg: C.deep },
+  'mono-sky':     { arc: C.sky,    v: C.sky,   swoosh: C.sky,   plane: C.sky,   word: C.sky,   bg: null },     // one colour, brand blue
 };
+const label = name => name === 'primary' ? '' : ' (' + name + ')';
 
 // ---- mark metrics (the flight mark is drawn in a 512 box; MARK_BOX is its bounding box there) ------
 const MB = FLIGHT.MARK_BOX;
@@ -85,30 +87,37 @@ function stacked(pal, id) {
   const Ht = baseline + pad + 4;
   return { W, Ht, defs: m.defs, inner: `${m.g}\n  ${wordAt(pal, (W - wb.w) / 2, baseline, s)}` };
 }
-for (const name of ['primary', 'reversed', 'mono-deepsea', 'mono-white']) {
+for (const name of Object.keys(PAL)) {
   const L = stacked(PAL[name], `stacked-${name}`);
   write(`vizamore-logo-stacked${name === 'primary' ? '' : '-' + name}.svg`, 'logo', PAL[name].bg, L.W, L.Ht,
     doc(L.W, L.Ht, `Vizamore logo, stacked${name === 'primary' ? '' : ' (' + name + ')'}`, L.inner, L.defs));
 }
 
-// ---- 4. wordmark only -----------------------------------------------------
-for (const name of ['primary', 'mono-white']) {
+// ---- 4. wordmark only (Deep Sea for light grounds, white for dark, Sky as a one-colour brand option) --
+for (const [suffix, fill, bg] of [['', C.deep, null], ['-white', C.white, C.deep], ['-sky', C.sky, null]]) {
   const s = 200, wb = wordBox(s), pad = 20, W = wb.w + 2 * pad, Ht = wb.asc + 2 * pad + 4;
-  write(`vizamore-wordmark${name === 'primary' ? '' : '-white'}.svg`, 'logo', PAL[name].bg, W, Ht,
-    doc(W, Ht, 'Vizamore wordmark', wordAt(PAL[name], pad, pad + wb.asc, s)));
+  write(`vizamore-wordmark${suffix}.svg`, 'logo', bg, W, Ht,
+    doc(W, Ht, `Vizamore wordmark${suffix ? ' (' + suffix.slice(1) + ')' : ''}`, wordAt({ word: fill }, pad, pad + wb.asc, s)));
 }
 
-// ---- 5. app icons + favicon ----------------------------------------------
-function tile(file, title, fill, pal, scale) {
-  const box = 512 * scale * 0.78, mh = Math.min(box, box * MH / MW);
-  const m = markAt(pal, (512 - MW * mh / MH) / 2, (512 - mh) / 2, mh, file);
-  write(file, 'icon', null, 512, 512, doc(512, 512, title, `<rect id="tile" width="512" height="512" rx="112" fill="${fill}"/>\n  ${m.g}`, m.defs));
+// ---- 5. app icons and favicons ----------------------------------------------
+// Rounded tiles. App icons keep store-safe margins; favicon tiles crop tighter so the pin holds at 16px.
+function tile(file, title, fill, pal, fitShare, rx) {
+  const box = 512 * fitShare, mh = Math.min(box, box * MH / MW);
+  const m = markAt(pal, (512 - MW * mh / MH) / 2, (512 - mh) / 2, mh, file.replace(/.svg$/, ''));
+  write(file, file.startsWith('favicon') ? 'favicon' : 'icon', null, 512, 512,
+    doc(512, 512, title, `<rect id="tile" width="512" height="512" rx="${rx}" fill="${fill}"/>
+  ${m.g}`, m.defs));
 }
-tile('vizamore-app-icon.svg', 'Vizamore app icon', C.deep, PAL.reversed, 0.9);
-tile('vizamore-app-icon-light.svg', 'Vizamore app icon, light', C.white, PAL.primary, 0.9);
-{ // favicon: the primary mark, fitted edge to edge
+tile('vizamore-app-icon.svg', 'Vizamore app icon', C.deep, PAL.reversed, 0.70, 112);
+tile('vizamore-app-icon-light.svg', 'Vizamore app icon, light', C.white, PAL.primary, 0.70, 112);
+tile('vizamore-app-icon-sky.svg', 'Vizamore app icon, sky', C.sky, PAL['reversed-sky'], 0.70, 112);
+tile('favicon-dark.svg', 'Vizamore', C.deep, PAL.reversed, 0.86, 116);
+tile('favicon-light.svg', 'Vizamore', C.white, PAL.primary, 0.86, 116);
+tile('favicon-sky.svg', 'Vizamore', C.sky, PAL['reversed-sky'], 0.86, 116);
+{ // favicon: the primary mark on no tile, fitted edge to edge (for light browser chrome)
   const side = 512, mh = Math.min(500, 500 * MH / MW), m = markAt(PAL.primary, (side - MW * mh / MH) / 2, (side - mh) / 2, mh, 'favicon');
-  write('favicon.svg', 'icon', null, side, side, doc(side, side, 'Vizamore', m.g, m.defs));
+  write('favicon.svg', 'favicon', null, side, side, doc(side, side, 'Vizamore', m.g, m.defs));
 }
 
 fs.writeFileSync(path.join(__dirname, 'kit.json'), JSON.stringify(files, null, 1));
