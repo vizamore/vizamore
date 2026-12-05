@@ -118,10 +118,7 @@
   .icon-row .chip { width: 64px; height: 64px; color: var(--vz-sky-700); }
   .icon-row .chip svg { width: 32px; height: 32px; }
   .chibis { display: flex; flex-wrap: wrap; gap: var(--vz-space-6); align-items: flex-end; margin-top: var(--vz-space-6); }
-  .vz-sprite { overflow: hidden; }
-  .vz-sprite img { display: block; width: 1600%; max-width: none; height: auto; animation: vz-play 2s steps(16) infinite; }
-  @keyframes vz-play { to { transform: translateX(-100%); } }
-  @media (prefers-reduced-motion: reduce) { .vz-sprite img { animation: none; } }
+  .chibis img { display: block; height: auto; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--vz-space-7); align-items: start; }
 
   /* Do / Don't */
@@ -393,7 +390,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Filled icons, friendly <span class="vz-accent">Travellers</span></h2>
-        <p class="vz-lead">Phosphor icons in the fill weight, always Sky. The chibi travellers are small, decorative and one per view.</p>
+        <p class="vz-lead">Phosphor icons in the fill weight, always Sky. The chibi travellers are for marketing and print; the website and portal don't use them.</p>
       </div>
       <div class="two">
         <div>
@@ -413,14 +410,15 @@
         <div>
           <h3>Chibi travellers</h3>
           <div class="chibis">
-            <div class="vz-sprite" style="width:105px"><img src="illustrations/chibi-travelers-3d/sprites/006.webp" alt="" aria-hidden="true" loading="lazy"></div>
-            <div class="vz-sprite" style="width:109px"><img src="illustrations/chibi-travelers-3d/sprites/032.webp" alt="" aria-hidden="true" loading="lazy" style="animation-delay:-.7s"></div>
-            <div class="vz-sprite" style="width:144px"><img src="illustrations/chibi-travelers-3d/sprites/096.webp" alt="" aria-hidden="true" loading="lazy" style="animation-delay:-1.3s"></div>
+            <img src="illustrations/chibi-travelers-3d/png/006.png" alt="" aria-hidden="true" loading="lazy" width="105" height="157">
+            <img src="illustrations/chibi-travelers-3d/png/032.png" alt="" aria-hidden="true" loading="lazy" width="109" height="160">
+            <img src="illustrations/chibi-travelers-3d/png/096.png" alt="" aria-hidden="true" loading="lazy" width="144" height="166">
           </div>
           <ul class="rules">
-            <li>About 90 to 150px, beside content: empty states, confirmations, 404</li>
-            <li>Hidden from screen readers; still under reduced motion</li>
-            <li class="x">Never on photos, over text or inside the enquiry bar</li>
+            <li>Social posts, campaign graphics, email, print and presentations</li>
+            <li>Beside a message, one per composition, never the lead</li>
+            <li class="x">Never in the website or portal interface: empty states, 404 and receipts are text only</li>
+            <li class="x">Never on top of photos or text</li>
           </ul>
         </div>
       </div>

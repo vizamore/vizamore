@@ -1,6 +1,8 @@
 # Vizamore chibi travellers
 
-100 animated chibi characters for website backgrounds, drawn in the Vizamore palette (Sky, Snowy White, Coral spark, Deep Sea ink).
+100 animated chibi characters for marketing, print and presentations, drawn in the Vizamore palette (Sky, Snowy White, Coral spark, Deep Sea ink).
+
+The website and staff portal don't use them (since December 2026); see `../../guidelines/05-imagery-icons-illustration.md` for where they do belong.
 
 - `svg/`: one self-contained SVG per character (`vz-chibi-<no>-<activity>.svg`), transparent background, soft ground shadow.
 - `manifest.json`: number, file, label and group for every character.

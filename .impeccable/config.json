@@ -47,15 +47,6 @@
         ],
         "createdAt": "2026-12-04T23:47:45.184Z",
         "reason": "Claude: only hit is the glass enquiry bar straddling the demo hero frame, the site's signature layout (DESIGN.md Enquiry Bar / Hero Frame)"
-      },
-      {
-        "rule": "marquee",
-        "value": "*",
-        "files": [
-          "brand-kit/vizamore-brand-guidelines.html"
-        ],
-        "createdAt": "2026-12-04T23:47:45.489Z",
-        "reason": "Claude: steps(16) sprite-strip playback of the chibi travellers (same technique as apps/web Chibi), not a scrolling marquee; stops under reduced motion"
       }
     ]
   }

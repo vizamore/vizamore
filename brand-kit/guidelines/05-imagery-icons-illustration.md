@@ -25,21 +25,24 @@
 
 ## Illustration: the chibi travellers
 
-Two sets of 100 friendly travellers in the Vizamore palette (Sky, Snowy White, a coral spark, Deep Sea), in `../illustrations/`:
+Two sets of 100 friendly travellers in the Vizamore palette (Sky, Snowy White, a coral spark, Deep Sea), in `../illustrations/`.
+
+**Not on the website or the staff portal.** The site and portal dropped them in December 2026: empty states, the 404 page and the enquiry receipt are text only, and the interface carries itself with type, icons and photography. The kit keeps the originals for marketing and offline use.
 
 | Set | Folder | Format | Use |
 |---|---|---|---|
-| **3D** (the website's set) | `illustrations/chibi-travelers-3d/` | Lit 3D renders: still PNGs, 16-frame animated WebP sprites, plus one isometric hero scene | The website |
-| **2D** | `illustrations/chibi-travelers/` | Self-contained animated SVGs | Vector uses: print, presentations, signage (many email clients don't show SVG, so use a PNG from the 3D set in email) |
+| **3D** | `illustrations/chibi-travelers-3d/` | Lit 3D renders: still PNGs, 16-frame animated WebP sprites, plus one isometric scene | Social posts, short videos and stories, email (use a still PNG) |
+| **2D** | `illustrations/chibi-travelers/` | Self-contained animated SVGs | Vector uses: print, presentations, signage, merchandise |
 
 Groups (both sets): blonde traveller, hijabi traveller, Emirati traveller (kandoora, ghutra and agal), business traveller, families with kids, couples, world travellers. Each set's README lists every character and how to re-render.
 
 **How to use them**
-- **Small and decorative:** about 90 to 150px wide, beside content, never the content itself. They mark empty states, confirmations, the 404 page, the account page and the margins of About and Careers.
-- **One per view.** A crowd only in a deliberate scene (the isometric hero scene).
-- **Hidden from assistive tech:** `alt=""` and `aria-hidden="true"`; they never carry information.
-- **Never on photography,** never over text, never inside the enquiry bar or on a button.
-- **Animation is gentle and stops under reduced motion.** When several appear together, offset their `animation-delay` so they never move in sync.
+- **Marketing and offline only:** social posts, campaign graphics, printed material, presentations, merchandise. Never in the website or portal interface (empty states, error pages, confirmations, forms).
+- **Supporting, not leading:** a character sits beside a message, never replaces the photo, the logo or the headline.
+- **One per composition.** A crowd only in a deliberate scene (the isometric scene).
+- **Decorative:** they never carry information on their own. On the web, give them `alt=""` and `aria-hidden="true"`.
+- **Never on top of photography or text.**
+- **Animation is gentle.** In web pages it stops under reduced motion; when several appear together, offset their `animation-delay` so they never move in sync.
 - Match the set to the medium: don't mix 2D and 3D characters on the same page.
 
 ## Background light

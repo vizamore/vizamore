@@ -1,6 +1,8 @@
 # Vizamore chibi travellers: 3D
 
-100 travellers built as lit 3D models (Three.js) in a Pixar-style cartoon look and rendered at an isometric angle, plus one continuous isometric hero scene. They use the Vizamore palette: Sky, Snowy White, a Coral spark and Deep Sea.
+100 travellers built as lit 3D models (Three.js) in a Pixar-style cartoon look and rendered at an isometric angle, plus one continuous isometric scene. They use the Vizamore palette: Sky, Snowy White, a Coral spark and Deep Sea.
+
+The website and staff portal don't use them (since December 2026); they are kept for social posts, campaign graphics, email and print. See `../../guidelines/05-imagery-icons-illustration.md`.
 
 Proportions are stylised but believable. Adults are about four heads tall, and children have bigger heads. The heads are sculpted with a nose, cheekbones, chin and eye sockets. Eyeballs sit in the sockets under moving lids, and hair is modelled as tapered clumps. Bodies, limbs, clothes and shoes are lofted from shaped cross-sections, and the hands have fingers and a thumb. The earlier round chibi rig is kept in `src/legacy/chibi3d-round.js`.
 
@@ -8,7 +10,7 @@ Proportions are stylised but believable. Adults are about four heads tall, and c
 |---|---|
 | `png/NNN.png` | Still render, transparent, 2x (about 610 px wide for one person, wider for groups) |
 | `sprites/NNN.webp` | Animated loop: one strip of 16 frames, transparent, about 130 KB |
-| `png/hero-scene.png`, `sprites/hero-scene.webp` | The continuous isometric diorama for the homepage hero |
+| `png/hero-scene.png`, `sprites/hero-scene.webp` | The continuous isometric diorama (made for a homepage hero; usable as a campaign banner) |
 | `manifest.json` | Number, label, group, frame size and file size for every render |
 | `contact-sheet.html` | All 100 animating on one page (open it through a local server) |
 | `src/` | Model and render source, for re-rendering or adding poses |
@@ -23,7 +25,7 @@ Proportions are stylised but believable. Adults are about four heads tall, and c
 | 065–078 | Couples |
 | 079–100 | World travellers |
 
-## Animated sprites on the website
+## Animated sprites in a web page
 Each sprite loops for 2 seconds: breathing, a blink, a gentle head sway, waving or lifted arms, and prop effects such as steam, confetti, a floating plane and twinkles. Offset `animation-delay` per instance so a crowd never moves in sync.
 
 ```html

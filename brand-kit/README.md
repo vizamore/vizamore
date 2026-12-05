@@ -18,7 +18,7 @@ Colour, type, logo, imagery and style rules for **Vizamore**, the Dubai travel c
 | **Arabic** | Tajawal for text, Aref Ruqaa for the accent word |
 | **Logo** | A location pin (Sky arc, Deep Sea V) with a coral flight path and plane; wordmark in Momo Trust Display |
 | **Icons** | Phosphor, filled, in Sky |
-| **Illustration** | 100 chibi travellers (3D for the website, 2D vector set) |
+| **Illustration** | 100 chibi travellers (3D and 2D sets) for marketing and print; not used on the website or portal |
 
 ## Folder contents
 
@@ -43,8 +43,8 @@ brand-kit/
 │   └── vizamore-palette.svg           ← palette sheet for decks and design tools
 ├── logo/                              ← marks, lockups, wordmarks, app icons, favicons, PNGs (see its README)
 └── illustrations/
-    ├── chibi-travelers-3d/            ← the website's set: PNG stills, WebP sprites, hero scene
-    └── chibi-travelers/               ← animated SVG set
+    ├── chibi-travelers-3d/            ← PNG stills, WebP sprites, isometric scene (marketing)
+    └── chibi-travelers/               ← animated SVG set (print, presentations)
 ```
 
 ## Quick start (web)
