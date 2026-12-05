@@ -4,7 +4,6 @@ import Link from "@/components/site/link";
 import { MapPin } from "@vizamore/ui/icons";
 import { Reveal, RevealText, buttonClass } from "@vizamore/ui";
 import { PageIntro } from "@/components/site/page-intro";
-import { Chibi } from "@/components/chibi";
 import { site, siteAr } from "@/config/site";
 import { langOf, tr } from "@/i18n/lang";
 import { blurProps } from "@/lib/blur";
@@ -108,7 +107,6 @@ export default async function AboutPage({ params }: Props) {
                 {t("How we", "كيف")} <span className="charm text-sky-700">{t("work", "نعمل")}</span>
               </span>
             </RevealText>
-            <Chibi n="032" width={150} className="mt-10 hidden lg:block" />
           </div>
           <Reveal as="ol" effect="rise" stagger={0.07} className="divide-y divide-ink-200">
             {principles.map((p) => (

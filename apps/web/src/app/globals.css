@@ -128,11 +128,6 @@ html:lang(ar) {
 :lang(ar) .charm { font-weight: 700; font-size: 1.12em; line-height: 1.25; text-transform: none; padding-inline: 0.06em; }
 :lang(ar) .lead { line-height: 1.8; }
 
-/* Chibi sprite strips: 16 frames over 2 seconds (brand-kit/illustrations/chibi-travelers-3d/README.md) */
-.vz-sprite img { display: block; width: 1600%; max-width: none; height: auto; animation: vz-play 2s steps(16) infinite; }
-@keyframes vz-play { to { transform: translateX(-100%); } }
-@media (prefers-reduced-motion: reduce) { .vz-sprite img { animation: none; } }
-
 /* ------------------------------------------------------------ liquid ripple
    Theme and language changes (src/lib/ripple.ts): the new page spreads out
    from the toggle's centre (--vt-x, --vt-y) in a circle with a soft, feathered

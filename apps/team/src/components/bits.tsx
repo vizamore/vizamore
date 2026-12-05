@@ -34,11 +34,7 @@ export function Card({ children, className, title, actions }: { children: ReactN
 export function EmptyState({ title, body, action }: { title: string; body?: string; action?: ReactNode }) {
   return (
     <div className="card flex flex-col items-center px-6 py-14 text-center">
-      <div className="overflow-hidden" style={{ width: 110, height: 127 }} aria-hidden>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/illustrations/chibi-096.webp" alt="" style={{ width: "1600%", maxWidth: "none", height: "auto" }} />
-      </div>
-      <h2 className="mt-4 text-xl font-extrabold">{title}</h2>
+      <h2 className="text-xl font-extrabold">{title}</h2>
       {body ? <p className="mt-1.5 max-w-md text-ink-600">{body}</p> : null}
       {action ? <div className="mt-5">{action}</div> : null}
     </div>

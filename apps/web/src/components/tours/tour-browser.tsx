@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { Heart, X } from "@vizamore/ui/icons";
 import { COUNTRIES } from "@vizamore/core";
 import { NativeSelect, cn, LiquidPill } from "@vizamore/ui";
-import { Chibi } from "@/components/chibi";
 import { PackageCard, type PackageCardData } from "@/components/cards/package-card";
 import { useSaved } from "@/components/cards/save-button";
 import { useLang, useTr } from "@/i18n/client";
@@ -131,8 +130,7 @@ export function TourBrowser({ packages, categories }: { packages: Row[]; categor
         </motion.div>
       ) : (
         <div className="glass mt-8 flex flex-col items-center rounded-xl px-6 py-14 text-center">
-          <Chibi n="096" width={120} />
-          <h3 className="mt-4 text-2xl font-extrabold">{onlySaved ? t("No saved tours yet", "لا رحلات محفوظة بعد") : t("Nothing matches those filters", "لا شيء يطابق هذه الفلاتر")}</h3>
+          <h3 className="text-2xl font-extrabold">{onlySaved ? t("No saved tours yet", "لا رحلات محفوظة بعد") : t("Nothing matches those filters", "لا شيء يطابق هذه الفلاتر")}</h3>
           <p className="mt-2 max-w-md text-ink-600">
             {onlySaved
               ? t("Tap the heart on any tour to keep it here. Saved tours stay in this browser.", "اضغط على القلب في أي رحلة لتحفظها هنا. تبقى الرحلات المحفوظة في هذا المتصفح.")

@@ -14,7 +14,6 @@ import { CustomerConversation } from "@/components/conversation/customer-convers
 import { boardInclude, toBoardLead } from "@/lib/board";
 import { DemoAccount } from "@/demo/views";
 import { ProfileForm } from "@/components/account/profile-form";
-import { Chibi } from "@/components/chibi";
 import { countryLabel } from "@/i18n/data";
 import { langOf, localePath, tr, type Lang } from "@/i18n/lang";
 
@@ -79,8 +78,7 @@ export default async function AccountPage({ params }: Props) {
             <EnquiryBoard leads={board} />
           ) : (
             <div className="glass flex flex-col items-center rounded-xl px-6 py-16 text-center">
-              <Chibi n="096" width={130} />
-              <h2 className="mt-4 text-2xl font-extrabold">{t("No enquiries yet", "لا طلبات بعد")}</h2>
+              <h2 className="text-2xl font-extrabold">{t("No enquiries yet", "لا طلبات بعد")}</h2>
               <p className="mt-2 max-w-md text-ink-600">
                 {t(
                   "Send one from the home page and it will appear here with every update from your consultant.",

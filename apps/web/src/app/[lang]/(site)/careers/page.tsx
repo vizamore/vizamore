@@ -3,7 +3,6 @@ import Link from "@/components/site/link";
 import { Briefcase, MapPin } from "@vizamore/ui/icons";
 import { Reveal, RevealText } from "@vizamore/ui";
 import { PageIntro } from "@/components/site/page-intro";
-import { Chibi } from "@/components/chibi";
 import { getOpenPostings } from "@/lib/data";
 import { site } from "@/config/site";
 import { langOf, tr } from "@/i18n/lang";
@@ -68,8 +67,7 @@ export default async function CareersPage({ params }: Props) {
           </Reveal>
         ) : (
           <div className="glass mt-8 flex flex-col items-center rounded-xl px-6 py-14 text-center">
-            <Chibi n="085" width={120} />
-            <h3 className="mt-4 text-2xl font-extrabold">{t("No open roles right now", "لا وظائف متاحة حاليًا")}</h3>
+            <h3 className="text-2xl font-extrabold">{t("No open roles right now", "لا وظائف متاحة حاليًا")}</h3>
             <p className="mt-2 max-w-md text-ink-600">
               {t("We still like hearing from good people. Send your CV to", "يسعدنا دائمًا أن نسمع من الأكفاء. أرسل سيرتك الذاتية إلى")} {cvLink}.
             </p>

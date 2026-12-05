@@ -19,7 +19,7 @@ export function tr<T>(lang: Lang, en: T, ar: T): T {
 }
 
 const DEMO = process.env.NEXT_PUBLIC_DEMO === "1";
-const NOT_PAGES = /^\/(images|brand|chibi|files|uploads|fonts|_next)(\/|$)|\.[a-z0-9]{2,5}$/i;
+const NOT_PAGES = /^\/(images|brand|files|uploads|fonts|_next)(\/|$)|\.[a-z0-9]{2,5}$/i;
 
 /** A path without its language prefix: /ar/visas -> /visas. */
 export function stripLang(path: string): string {

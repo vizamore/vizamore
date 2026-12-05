@@ -8,7 +8,6 @@ import { Button, GlassDialog, OtpInput, SearchSelect, SplitFlap, TextField, butt
 import { resendCode, startSignup, verifyCode } from "@/lib/actions/account";
 import type { EnquiryResult } from "@/lib/actions/enquiry";
 import { nationalitySections } from "@/lib/options";
-import { Chibi } from "@/components/chibi";
 import { site } from "@/config/site";
 import { useLang, useTr } from "@/i18n/client";
 import { msg } from "@/i18n/data";
@@ -135,7 +134,6 @@ export function EnquiryFlowDialog({ result, phone, rows, onClose }: { result: Ok
         <SplitFlap text={result.ref} className="mt-1 text-xl font-semibold tracking-[0.08em]" />
       </div>
       {result.summary ? <p className="mt-2.5 text-sm text-ink-700">{result.summary}</p> : null}
-      <Chibi n="006" width={92} className="mt-auto hidden self-end pt-4 sm:block" />
     </div>
   ) : null;
 
