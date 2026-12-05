@@ -1,96 +1,128 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vizamore Brand Guidelines</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="logo/favicon-dark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="tokens/vizamore-tokens.css">
 <link rel="stylesheet" href="tokens/vizamore-base.css">
 <style>
   * { box-sizing: border-box; }
-  .wrap { max-width: var(--vz-container-max); margin: 0 auto; padding: 0 var(--vz-space-5); }
+  body { background: var(--vz-color-ground-public); }
+  img { max-width: 100%; }
+  .wrap { max-width: var(--vz-container-max); margin: 0 auto; padding: 0 var(--vz-gutter); }
   section { padding: var(--vz-space-9) 0; }
-  section + section { border-top: 1px solid var(--vz-color-border); }
-  /* Alternating bands keep white and blue roughly equal (45 / 45) */
-  .band-tint { background: var(--vz-sky-100); border-top: 0 !important; }
-  .band-tint + section { border-top: 0; }
-  .band-sky { background: var(--vz-sky-600); border-top: 0 !important; }
-  .band-sky + section { border-top: 0; }
-  .band-sky .sec-head h2,
-  .band-sky .sec-head .vz-lead { color: var(--vz-snowy-white); }
-  .band-tint .demo { background: transparent; padding: 0; }
-  .band-tint .vz-accent--sky { color: var(--vz-sky-600); } /* sky-500 is 2.95:1 on sky-100; sky-600 passes */
   .sec-head { margin-bottom: var(--vz-space-7); }
-  .sec-head h2 { margin-top: var(--vz-space-2); }
+  .sec-head h2 { margin-bottom: var(--vz-space-3); }
+  .band-white { background: var(--vz-color-surface); }
+  .band-sky { background: var(--vz-sky-600); color: var(--vz-snowy-white); }
+  .band-sky h2, .band-sky h3, .band-sky .vz-lead { color: var(--vz-snowy-white); }
+  .band-sky .vz-accent { color: var(--vz-snowy-white); }
 
   /* Hero */
-  /* Hero uses sky-600 so the 14–20px white text passes AA (white on sky-500 is large-text only) */
-  .hero { background: var(--vz-sky-600); color: var(--vz-snowy-white); padding: var(--vz-space-10) 0 var(--vz-space-9); position: relative; overflow: hidden; }
-  .hero::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -120px; height: 220px; background: var(--vz-snowy-white); border-radius: 50% 50% 0 0; }
-  .hero + main { margin-top: -1px; position: relative; background: var(--vz-color-bg); }
-  .hero h1 { color: var(--vz-snowy-white); font-size: clamp(2.5rem, 6vw, var(--vz-text-6xl)); margin-bottom: var(--vz-space-5); }
-  .hero .vz-accent { color: var(--vz-snowy-white); }
-  .hero p { font-size: var(--vz-text-lg); line-height: var(--vz-leading-normal); color: var(--vz-snowy-white); max-width: 52ch; }
-  .hero .plane { position: absolute; right: 6%; top: 18%; width: 340px; opacity: .9; z-index: 0; }
+  .hero { background: var(--vz-sky-600); color: var(--vz-snowy-white); padding: var(--vz-space-6) 0 var(--vz-space-10); position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -120px; height: 220px; background: var(--vz-color-ground-public); border-radius: 50% 50% 0 0; }
   .hero .wrap { position: relative; z-index: 1; }
-
+  .hero + main { margin-top: -1px; position: relative; }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: var(--vz-space-4); margin-bottom: var(--vz-space-9); }
+  .hero-top img { height: 42px; width: auto; display: block; }
+  .hero h1 { color: var(--vz-snowy-white); font-size: var(--vz-type-display); line-height: 1.12; letter-spacing: var(--vz-tracking-display); max-width: 14ch; margin-bottom: var(--vz-space-5); }
+  .hero h1 .vz-accent { color: var(--vz-snowy-white); }
+  .hero p { font-size: var(--vz-type-lead); line-height: 1.65; color: var(--vz-snowy-white); max-width: 54ch; }
+  .hero .route { position: absolute; right: 4%; top: 130px; width: 360px; z-index: 0; opacity: .9; }
   nav.toc { display: flex; flex-wrap: wrap; gap: var(--vz-space-2); margin-top: var(--vz-space-6); }
-  nav.toc a { color: var(--vz-snowy-white); text-decoration: none; font-weight: 700; padding: var(--vz-space-2) var(--vz-space-4); border: 2px solid rgba(254,253,254,.55); border-radius: var(--vz-radius-pill); }
-  nav.toc a:hover { background: rgba(254,253,254,.15); color: var(--vz-snowy-white); }
+  nav.toc a { color: var(--vz-snowy-white); text-decoration: none; font-weight: 700; padding: var(--vz-space-2) var(--vz-space-4); border: 2px solid rgba(254,253,254,.6); border-radius: var(--vz-radius-pill); }
+  nav.toc a:hover { background: rgba(254,253,254,.14); color: var(--vz-snowy-white); }
+  .theme-btn { font: inherit; font-weight: 700; color: var(--vz-deep-sea); background: var(--vz-snowy-white); border: 0; border-radius: var(--vz-radius-pill); height: 44px; padding: 0 var(--vz-space-4); cursor: pointer; }
+
+  /* Logo */
+  .logo-hero { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--vz-space-7); align-items: center; }
+  .logo-stage { background: var(--vz-color-surface); border: 1px solid var(--vz-color-border); border-radius: var(--vz-radius-lg); padding: var(--vz-space-7); display: grid; place-items: center; }
+  .logo-stage img { width: min(280px, 100%); }
+  .idea { display: grid; gap: var(--vz-space-4); }
+  .idea div { display: grid; grid-template-columns: 110px 1fr; gap: var(--vz-space-4); padding-bottom: var(--vz-space-4); border-bottom: 1px solid var(--vz-color-border); }
+  .idea div:last-child { border-bottom: 0; }
+  .idea dt { font-weight: 800; }
+  .idea dd { margin: 0; color: var(--vz-color-text-muted); }
+  .lockup { margin-top: var(--vz-space-7); background: var(--vz-color-surface); border: 1px solid var(--vz-color-border); border-radius: var(--vz-radius-lg); padding: var(--vz-space-7); display: grid; place-items: center; }
+  .lockup img { width: min(520px, 100%); }
+  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--vz-space-4); margin-top: var(--vz-space-4); }
+  .way { border-radius: var(--vz-radius-md); padding: var(--vz-space-5); display: grid; gap: var(--vz-space-3); justify-items: center; text-align: center; }
+  .way img { width: 96px; height: 96px; }
+  .way span { font-weight: 700; font-size: var(--vz-text-sm); }
 
   /* Brand blocks */
   .brand-grid { display: grid; grid-template-columns: 3fr 3fr 1.4fr; gap: var(--vz-space-4); }
-  .brand-block { border-radius: var(--vz-radius-lg); padding: var(--vz-space-5); min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; border: 1px solid transparent; transition: transform var(--vz-duration-fast) var(--vz-ease-out); }
+  .brand-block { border-radius: var(--vz-radius-lg); padding: var(--vz-space-5); min-height: 240px; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; border: 1px solid transparent; transition: transform var(--vz-duration-fast) var(--vz-ease-out); }
   .brand-block:hover { transform: translateY(-3px); }
-  .brand-block .role { font-family: var(--vz-font-meta); font-weight: 600; font-size: var(--vz-text-xs); letter-spacing: var(--vz-tracking-wide); text-transform: uppercase; }
+  .brand-block .role { font-family: var(--vz-font-meta); font-weight: 600; font-size: var(--vz-type-label); letter-spacing: var(--vz-tracking-wide); text-transform: uppercase; }
   .brand-block .name { font-size: var(--vz-text-2xl); font-weight: 800; margin: var(--vz-space-1) 0; }
   .brand-block .codes { font-family: var(--vz-font-meta); font-size: var(--vz-text-sm); }
   .ratio-bar { display: flex; border-radius: var(--vz-radius-md); overflow: hidden; margin-top: var(--vz-space-6); }
   .ratio-bar div { display: flex; align-items: center; min-height: 56px; padding: var(--vz-space-3) var(--vz-space-4); font-family: var(--vz-font-meta); font-weight: 600; font-size: var(--vz-text-sm); }
-  .ratio-bar div:first-child { box-shadow: inset 0 0 0 1px var(--vz-color-border); border-radius: var(--vz-radius-md) 0 0 var(--vz-radius-md); }
-
-  /* Scales */
+  .ratio-bar div:first-child { box-shadow: inset 0 0 0 1px #E3EAEF; border-radius: var(--vz-radius-md) 0 0 var(--vz-radius-md); }
   .scale { margin-top: var(--vz-space-6); }
   .scale h3 { font-size: var(--vz-text-lg); margin-bottom: var(--vz-space-3); }
   .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px; }
   .sw { border-radius: var(--vz-radius-sm); padding: var(--vz-space-3); min-height: 92px; display: flex; flex-direction: column; justify-content: flex-end; font-family: var(--vz-font-meta); font-size: var(--vz-text-xs); cursor: pointer; border: 1px solid rgba(10,30,43,.06); }
   .sw b { font-size: var(--vz-text-sm); }
-  .sw.base { outline: 3px solid var(--vz-deep-sea); outline-offset: 2px; }
+  .sw.base { outline: 3px solid var(--vz-color-text); outline-offset: 2px; }
+  .rule-box { margin-top: var(--vz-space-7); display: grid; grid-template-columns: auto 1fr; gap: var(--vz-space-6); align-items: center; background: var(--vz-color-surface); border: 1px solid var(--vz-color-border); border-radius: var(--vz-radius-lg); padding: var(--vz-space-6); }
+  .rule-box h3 { margin-bottom: var(--vz-space-2); }
+  .rule-box p { margin: 0; color: var(--vz-color-text-muted); }
 
   /* Pairings */
   .pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--vz-space-4); }
-  .pair { border-radius: var(--vz-radius-md); padding: var(--vz-space-5); border: 1px solid var(--vz-color-border); }
+  .pair { border-radius: var(--vz-radius-md); padding: var(--vz-space-5); border: 1px solid #E3EAEF; }
   .pair .big { font-size: var(--vz-text-xl); font-weight: 800; line-height: 1.3; }
   .pair .small { font-size: var(--vz-text-sm); margin-top: var(--vz-space-2); }
-  .pair .verdict { margin-top: var(--vz-space-4); display: inline-block; font-family: var(--vz-font-meta); font-weight: 600; font-size: var(--vz-text-xs); letter-spacing: .04em; text-transform: uppercase; padding: 4px 10px; border-radius: var(--vz-radius-pill); background: var(--vz-snowy-white); color: var(--vz-deep-sea); }
-  .pair .verdict.no { background: var(--vz-error-bg); color: var(--vz-error); }
+  .pair .verdict { margin-top: var(--vz-space-4); display: inline-block; font-family: var(--vz-font-meta); font-weight: 600; font-size: var(--vz-text-xs); letter-spacing: .04em; text-transform: uppercase; padding: 4px 10px; border-radius: var(--vz-radius-pill); background: #FEFDFE; color: #0A1E2B; }
+  .pair .verdict.no { background: #FDECEA; color: #B3261E; }
 
   /* Type */
   .type-tier { display: grid; grid-template-columns: 260px 1fr; gap: var(--vz-space-6); padding: var(--vz-space-6) 0; border-bottom: 1px solid var(--vz-color-border); }
   .type-tier:last-child { border-bottom: 0; }
   .type-tier .meta-col p { font-size: var(--vz-text-sm); color: var(--vz-color-text-muted); }
-  .specimen-xl { font-size: var(--vz-text-5xl); line-height: 1.05; margin-bottom: var(--vz-space-4); }
+  .specimen-xl { font-size: var(--vz-text-5xl); line-height: 1.1; margin-bottom: var(--vz-space-4); }
   .rules { list-style: none; padding: 0; margin: var(--vz-space-4) 0 0; display: grid; gap: var(--vz-space-2); }
-  .rules li { padding-left: 28px; position: relative; font-size: var(--vz-text-base); }
-  .rules li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--vz-success); font-weight: 800; }
+  .rules li { padding-inline-start: 28px; position: relative; }
+  .rules li::before { content: "✓"; position: absolute; inset-inline-start: 0; top: 0; color: var(--vz-success); font-weight: 800; }
   .rules li.x::before { content: "✕"; color: var(--vz-error); }
   .scale-table { width: 100%; border-collapse: collapse; margin-top: var(--vz-space-5); }
   .scale-table td { padding: var(--vz-space-3) var(--vz-space-2); border-bottom: 1px solid var(--vz-color-border); vertical-align: baseline; }
-  .scale-table td:first-child { width: 120px; }
+  .scale-table td:first-child { width: 110px; }
+  .ar { font-family: var(--vz-font-primary-ar); }
+  .ar h3 { letter-spacing: 0; line-height: 1.38; font-size: var(--vz-text-3xl); }
 
   /* Components */
-  .demo { background: var(--vz-sky-50); border-radius: var(--vz-radius-lg); padding: var(--vz-space-7); display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--vz-space-7); align-items: center; }
-  .demo h3 { font-size: var(--vz-text-4xl); font-weight: 800; letter-spacing: var(--vz-tracking-tight); line-height: var(--vz-leading-tight); }
-  .btn-row { display: flex; flex-wrap: wrap; gap: var(--vz-space-3); margin-top: var(--vz-space-5); }
-  .trip-card { padding: 0; overflow: hidden; }
-  .trip-card .img { height: 170px; background: linear-gradient(160deg, var(--vz-sky-300), var(--vz-sky-600)); position: relative; }
-  .trip-card .img svg { position: absolute; inset: auto 0 0 0; width: 100%; }
-  .trip-card .body { padding: var(--vz-space-5); }
-  .trip-card h4 { margin-bottom: var(--vz-space-1); }
-  .price-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: var(--vz-space-4); }
-  .price { font-size: var(--vz-text-xl); color: var(--vz-deep-sea); }
+  .demo-photo { position: relative; border-radius: var(--vz-radius-frame); overflow: hidden; min-height: 420px; background: linear-gradient(170deg, #EEF7FB 0%, #DAEFF6 40%, #82C9E3 80%, #44AED4 100%); padding: var(--vz-space-6); display: flex; flex-direction: column; justify-content: space-between; border: 6px solid #FEFDFE; box-shadow: var(--vz-shadow-xl); }
+  .demo-photo svg.hills { position: absolute; inset: auto 0 0 0; width: 100%; height: 55%; }
+  .demo-photo h3 { position: relative; color: #0A1E2B; font-size: var(--vz-type-headline); max-width: 12ch; margin: 0; }
+  .demo-photo h3 .vz-accent { color: #C34230; }
+  .enquiry-bar { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--vz-space-2); border-radius: var(--vz-radius-pill); padding: var(--vz-space-2); }
+  .enquiry-bar .cell { flex: 1 1 160px; display: flex; align-items: center; gap: var(--vz-space-3); padding: var(--vz-space-2) var(--vz-space-3); }
+  .chip { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--vz-sky-50); color: var(--vz-sky-700); flex: none; }
+  .chip svg { width: 22px; height: 22px; }
+  .cell small { display: block; font-size: var(--vz-type-label); color: var(--vz-color-text-muted); }
+  .cell strong { display: block; color: var(--vz-color-text); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: var(--vz-space-3); margin-top: var(--vz-space-6); }
+  .status-row { display: flex; flex-wrap: wrap; gap: var(--vz-space-2); margin-top: var(--vz-space-5); }
+  .band-sky .btn-panel { margin-top: var(--vz-space-6); background: #FFFFFF; color: #0A1E2B; border-radius: var(--vz-radius-lg); padding: var(--vz-space-6); }
+  .band-sky .btn-panel h3 { color: #0A1E2B; font-size: var(--vz-text-xl); margin-bottom: 0; }
+  .btn-panel .btn-row { margin-top: var(--vz-space-4); }
+  .icon-row .chip { background: var(--vz-color-surface); box-shadow: var(--vz-shadow-sm); }
+
+  /* Icons and illustration */
+  .icon-row { display: flex; flex-wrap: wrap; gap: var(--vz-space-4); }
+  .icon-row .chip { width: 64px; height: 64px; color: var(--vz-sky-700); }
+  .icon-row .chip svg { width: 32px; height: 32px; }
+  .chibis { display: flex; flex-wrap: wrap; gap: var(--vz-space-6); align-items: flex-end; margin-top: var(--vz-space-6); }
+  .vz-sprite { overflow: hidden; }
+  .vz-sprite img { display: block; width: 1600%; max-width: none; height: auto; animation: vz-play 2s steps(16) infinite; }
+  @keyframes vz-play { to { transform: translateX(-100%); } }
+  @media (prefers-reduced-motion: reduce) { .vz-sprite img { animation: none; } }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--vz-space-7); align-items: start; }
 
   /* Do / Don't */
   .dd { display: grid; grid-template-columns: 1fr 1fr; gap: var(--vz-space-4); }
@@ -99,62 +131,100 @@
   .dd .dont { background: var(--vz-error-bg); }
   .dd h3 { font-size: var(--vz-text-lg); }
 
-  footer { padding: var(--vz-space-8) 0; }
-  footer .vz-accent { display: block; font-size: var(--vz-text-4xl); line-height: 1.35; color: var(--vz-sky-300); }
+  footer { background: #0A1E2B; color: #FEFDFE; padding: var(--vz-space-8) 0; }
+  footer img { height: 46px; width: auto; display: block; margin-bottom: var(--vz-space-5); }
+  footer p { color: #C9D4DC; }
+  footer a { color: #82C9E3; }
 
-  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--vz-deep-sea); color: var(--vz-snowy-white); padding: 10px 18px; border-radius: var(--vz-radius-pill); font-weight: 700; opacity: 0; transition: all var(--vz-duration-base) var(--vz-ease-out); pointer-events: none; }
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: #0A1E2B; color: #FEFDFE; padding: 10px 18px; border-radius: var(--vz-radius-pill); font-weight: 700; opacity: 0; transition: all var(--vz-duration-base) var(--vz-ease-out); pointer-events: none; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  @media (max-width: 820px) {
+  [data-theme="dark"] .logo-light { display: none; }
+  .logo-dark { display: none; }
+  [data-theme="dark"] .logo-dark { display: block; }
+
+  @media (max-width: 860px) {
     section { padding: var(--vz-space-8) 0; }
-    .wrap { padding: 0 var(--vz-space-4); }
-    .brand-grid, .demo, .dd, .type-tier { grid-template-columns: 1fr; }
-    .demo { padding: var(--vz-space-5); }
-    .demo h3 { font-size: var(--vz-text-2xl); }
-    .hero .plane { display: none; }
-    .hero { padding: var(--vz-space-8) 0 var(--vz-space-9); }
+    .brand-grid, .dd, .type-tier, .logo-hero, .two, .rule-box { grid-template-columns: 1fr; }
+    .ways { grid-template-columns: repeat(2, 1fr); }
+    .hero .route { display: none; }
+    .hero-top { margin-bottom: var(--vz-space-7); }
     .hero::after { height: 90px; bottom: -60px; }
     .specimen-xl { font-size: var(--vz-text-4xl); }
-    .brand-block { min-height: 180px; }
+    .brand-block { min-height: 170px; }
+    .idea div { grid-template-columns: 1fr; gap: var(--vz-space-1); }
+    .enquiry-bar { border-radius: var(--vz-radius-lg); }
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <svg class="plane" viewBox="0 0 340 200" fill="none" aria-hidden="true">
-    <path d="M10 180 C 90 60, 210 40, 300 70" stroke="#FEFDFE" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round"/>
-    <g transform="translate(296 66) rotate(18)">
-      <path d="M-26 0 L22 0 Q30 0 30 4 Q30 8 22 8 L-26 8 Z" fill="#FEFDFE"/>
-      <path d="M-4 4 L-18 -20 L-8 -20 L12 4 Z" fill="#FEFDFE"/>
-      <path d="M-4 6 L-18 30 L-8 30 L12 6 Z" fill="#FEFDFE"/>
-      <path d="M-24 4 L-30 -8 L-24 -8 L-16 4 Z" fill="#FD614B"/>
-    </g>
-    <circle cx="10" cy="180" r="6" fill="#FD614B"/>
+<header class="hero vz-tone-keep">
+  <svg class="route" viewBox="0 0 360 220" fill="none" aria-hidden="true">
+    <path d="M12 200 C 100 70, 230 40, 330 80" stroke="#FEFDFE" stroke-width="3" stroke-dasharray="1 11" stroke-linecap="round"/>
+    <circle cx="12" cy="200" r="7" fill="#FEFDFE"/><circle cx="170" cy="76" r="6" fill="#FEFDFE"/><circle cx="330" cy="80" r="7" fill="#FEFDFE"/>
   </svg>
   <div class="wrap">
-    <h1>Vizamore, travel <span class="vz-accent">beautifully</span> planned</h1>
-    <p>The colors, type and style rules behind every Vizamore touchpoint: website, social, print and proposals.</p>
+    <div class="hero-top">
+      <img src="logo/vizamore-logo-reversed-sky.svg" alt="Vizamore">
+      <button class="theme-btn vz-press" id="theme" type="button" aria-pressed="false">Dark mode</button>
+    </div>
+    <h1>Vizamore, seen through the <span class="vz-accent">Glass</span> wall</h1>
+    <p>The colours, type, logo and style rules behind the website, the staff portal, webmail and everything Vizamore prints or posts.</p>
     <nav class="toc" aria-label="Sections">
-      <a href="#color">Color</a><a href="#pairings">Pairings</a><a href="#type">Typography</a><a href="#components">Components</a><a href="#rules">Do &amp; don't</a>
+      <a href="#logo">Logo</a><a href="#color">Colour</a><a href="#pairings">Pairings</a><a href="#type">Typography</a><a href="#components">Components</a><a href="#icons">Icons &amp; illustration</a><a href="#rules">Do &amp; don't</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <!-- COLOR -->
-  <section id="color">
+  <!-- LOGO -->
+  <section id="logo">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Two primaries, one spark</h2>
-        <p class="vz-lead">Snowy White and Sky Blue share the page equally: white keeps it open and airy, blue makes it recognisable. Coral Red is kept for the one thing we most want people to do. Click any swatch to copy its HEX.</p>
+        <h2>A pin, a flight <span class="vz-accent">Path</span>, a plane</h2>
+        <p class="vz-lead">Where you're going, and the journey that gets you there. The flight path in the mark is the same line that runs through the website.</p>
+      </div>
+      <div class="logo-hero">
+        <div class="logo-stage">
+          <img class="logo-light" src="logo/vizamore-mark.svg" alt="Vizamore mark">
+          <img class="logo-dark" src="logo/vizamore-mark-reversed.svg" alt="Vizamore mark, reversed">
+        </div>
+        <dl class="idea">
+          <div><dt>The pin</dt><dd>A Sky Blue arc over a Deep Sea V. The arc is the sky; the V is the first letter of the name and the visa at the heart of the business.</dd></div>
+          <div><dt>The path</dt><dd>A coral swoosh crosses in front of the pin and climbs away. Coral is the suitcase colour: the traveller's colour.</dd></div>
+          <div><dt>The plane</dt><dd>A minimal airliner on the path's heading. The trip is already under way.</dd></div>
+          <div><dt>The wordmark</dt><dd>"Vizamore" in Momo Trust Display, the same face as the accent word in every heading, so the logo and the headlines share a voice.</dd></div>
+        </dl>
+      </div>
+      <div class="lockup">
+        <img class="logo-light" src="logo/vizamore-logo-primary.svg" alt="Vizamore horizontal lockup">
+        <img class="logo-dark" src="logo/vizamore-logo-reversed.svg" alt="Vizamore horizontal lockup, reversed">
+      </div>
+      <div class="ways">
+        <div class="way" style="background:#FEFDFE;color:#0A1E2B;box-shadow:inset 0 0 0 1px #E3EAEF"><img src="logo/vizamore-mark.svg" alt=""><span>Primary</span></div>
+        <div class="way" style="background:#0A1E2B;color:#FEFDFE"><img src="logo/vizamore-mark-reversed.svg" alt=""><span>Reversed</span></div>
+        <div class="way" style="background:#0593C6;color:#0A1E2B"><img src="logo/vizamore-mark-reversed-sky.svg" alt=""><span>Reversed sky</span></div>
+        <div class="way" style="background:#FEFDFE;color:#0A1E2B;box-shadow:inset 0 0 0 1px #E3EAEF"><img src="logo/vizamore-mark-mono-deepsea.svg" alt=""><span>Mono Deep Sea</span></div>
+        <div class="way" style="background:#36454F;color:#FEFDFE"><img src="logo/vizamore-mark-mono-white.svg" alt=""><span>Mono white</span></div>
+        <div class="way" style="background:#FEFDFE;color:#0A1E2B;box-shadow:inset 0 0 0 1px #E3EAEF"><img src="logo/vizamore-mark-mono-sky.svg" alt=""><span>Mono sky</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR -->
+  <section id="color" class="band-white">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Sky outside, one <span class="vz-accent">Suitcase</span></h2>
+        <p class="vz-lead">Sky and Snowy White share the page equally: the website sits on a sky ground with white cards and frames in front. Coral is kept for the way to enquire. Click any swatch to copy its HEX.</p>
       </div>
 
       <div class="brand-grid">
         <div class="brand-block" data-hex="#0593C6" style="background:#0593C6;color:#0A1E2B">
           <span class="role">Primary</span><span class="name">Sky Blue</span><span class="codes">#0593C6 · RGB 5 147 198</span>
         </div>
-        <div class="brand-block" data-hex="#FEFDFE" style="background:#FEFDFE;color:#0A1E2B;border-color:var(--vz-color-border)">
+        <div class="brand-block" data-hex="#FEFDFE" style="background:#FEFDFE;color:#0A1E2B;border-color:#E3EAEF">
           <span class="role">Primary</span><span class="name">Snowy White</span><span class="codes">#FEFDFE · RGB 254 253 254</span>
         </div>
         <div class="brand-block" data-hex="#FD614B" style="background:#FD614B;color:#0A1E2B">
@@ -162,13 +232,21 @@
         </div>
       </div>
       <div class="brand-block" data-hex="#0A1E2B" style="background:#0A1E2B;color:#FEFDFE;min-height:110px;margin-top:var(--vz-space-4)">
-        <span class="role">Ink (derived)</span><span class="name" style="font-size:var(--vz-text-xl)">Deep Sea, used for text in place of black</span><span class="codes">#0A1E2B · RGB 10 30 43</span>
+        <span class="role">Ink</span><span class="name" style="font-size:var(--vz-text-xl)">Deep Sea, used for text in place of black</span><span class="codes">#0A1E2B · RGB 10 30 43</span>
       </div>
 
       <div class="ratio-bar" aria-label="45 45 10 color proportion">
         <div style="flex:45;background:#FEFDFE;color:#0A1E2B">45% Snowy White</div>
         <div style="flex:45;background:#0593C6;color:#0A1E2B">45% Sky Blue</div>
         <div style="flex:10;background:#FD614B;color:#0A1E2B">≤10%</div>
+      </div>
+
+      <div class="rule-box">
+        <a class="vz-btn vz-btn--enquiry" href="#color">Get visa info</a>
+        <div>
+          <h3>The Suitcase Rule</h3>
+          <p>Filled coral is for enquiry buttons only, always with Deep Sea text. Beyond that, coral marks only the hero's accent word, unread counts and the saved heart. Icons, chips, dots and accent words are Sky.</p>
+        </div>
       </div>
 
       <div class="scale"><h3>Sky</h3><div class="swatches" data-scale="sky"></div></div>
@@ -178,18 +256,18 @@
   </section>
 
   <!-- PAIRINGS -->
-  <section id="pairings" class="band-tint">
+  <section id="pairings">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Approved pairings</h2>
-        <p class="vz-lead">Every Vizamore text color meets WCAG AA. Sky Blue and Coral Red are bright, which is why they're used for fills and large type rather than paragraphs.</p>
+        <h2>Approved <span class="vz-accent">Pairings</span></h2>
+        <p class="vz-lead">Every Vizamore text colour meets WCAG AA, on glass too. Sky Blue and Coral Red are bright, which is why they're fills and large shapes rather than paragraphs.</p>
       </div>
       <div class="pairs">
         <div class="pair" style="background:#FEFDFE;color:#0A1E2B"><div class="big">Deep Sea on Snowy White</div><div class="small">Body, headings, everything.</div><span class="verdict">16.8 : 1 · AAA</span></div>
-        <div class="pair" style="background:#FEFDFE;color:#07698E"><div class="big">Sky-700 on Snowy White</div><div class="small">Links and brand-colored text.</div><span class="verdict" style="background:var(--vz-sky-50)">6.1 : 1 · AA</span></div>
+        <div class="pair" style="background:#FEFDFE;color:#07698E"><div class="big">Sky-700 on Snowy White</div><div class="small">Links and accent words.</div><span class="verdict" style="background:#EEF7FB">6.1 : 1 · AA</span></div>
         <div class="pair" style="background:#067EAA;color:#FEFDFE;border:0"><div class="big">White on Sky-600</div><div class="small">Primary buttons, body text OK.</div><span class="verdict">4.6 : 1 · AA</span></div>
-        <div class="pair" style="background:#0593C6;color:#FEFDFE;border:0"><div class="big">White on Sky Blue</div><div class="small" style="font-size:var(--vz-text-xl);font-weight:700">Headlines 24px+ only.</div><span class="verdict">3.5 : 1 · Large text</span></div>
-        <div class="pair" style="background:#FD614B;color:#0A1E2B;border:0"><div class="big">Deep Sea on Coral</div><div class="small">Coral CTA buttons and badges.</div><span class="verdict">5.7 : 1 · AA</span></div>
+        <div class="pair" style="background:#FD614B;color:#0A1E2B;border:0"><div class="big">Deep Sea on Coral</div><div class="small">Enquiry buttons.</div><span class="verdict">5.7 : 1 · AA</span></div>
+        <div class="pair" style="background:#EEF7FB;color:#C34230"><div class="big">Coral-700 on the sky ground</div><div class="small">Only the hero's accent word.</div><span class="verdict">4.9 : 1 · AA</span></div>
         <div class="pair" style="background:#0A1E2B;color:#82C9E3;border:0"><div class="big">Sky-300 on Deep Sea</div><div class="small">Links on dark sections.</div><span class="verdict">9.3 : 1 · AAA</span></div>
         <div class="pair" style="background:#FD614B;color:#FFFFFF;border:0"><div class="big">White on Coral</div><div class="small">Fails for normal text.</div><span class="verdict no">3.0 : 1 · Avoid</span></div>
         <div class="pair" style="background:#0593C6;color:#FD614B;border:0"><div class="big">Coral on Sky Blue</div><div class="small">The hues clash.</div><span class="verdict no">1.2 : 1 · Never</span></div>
@@ -198,134 +276,186 @@
   </section>
 
   <!-- TYPE -->
-  <section id="type">
+  <section id="type" class="band-white">
     <div class="wrap">
       <div class="sec-head">
-        <h2>One workhorse, two specialists</h2>
+        <h2>One voice, one <span class="vz-accent">Accent</span></h2>
+        <p class="vz-lead">Nunito does the talking, one Momo Trust Display word lifts each heading, and Signika reads like a departures board. Charm is retired.</p>
       </div>
 
       <div class="type-tier">
         <div class="meta-col">
-          <span class="vz-tag">Tier 1 · System</span>
-          <h3 style="margin-top:var(--vz-space-3)">Nunito</h3>
-          <p>Headings, body, UI, buttons, navigation, forms. About 90% of all text.<br>Weights 400 · 600 · 700 · 800</p>
+          <span class="vz-tag">Nunito</span>
+          <h3 style="margin-top:var(--vz-space-3)">Everything</h3>
+          <p>Headings at 800, body at 400, buttons at 700. About 90% of all text.</p>
         </div>
         <div>
           <div class="specimen-xl" style="font-weight:800;letter-spacing:var(--vz-tracking-tight)">Aa Bb Cc 0123</div>
           <table class="scale-table">
-            <tr><td class="vz-meta">Display 60</td><td style="font-size:var(--vz-text-5xl);font-weight:800;line-height:1.05;letter-spacing:-.015em">Where to next?</td></tr>
-            <tr><td class="vz-meta">H1 48</td><td style="font-size:var(--vz-text-4xl);font-weight:800;line-height:1.15;letter-spacing:-.015em">Plan less, travel more</td></tr>
-            <tr><td class="vz-meta">H2 36</td><td style="font-size:var(--vz-text-3xl);font-weight:800">Curated journeys</td></tr>
-            <tr><td class="vz-meta">H3 30</td><td style="font-size:var(--vz-text-2xl);font-weight:700">Honeymoon in the Maldives</td></tr>
-            <tr><td class="vz-meta">H4 24</td><td style="font-size:var(--vz-text-xl);font-weight:700">What's included</td></tr>
-            <tr><td class="vz-meta">Body 16</td><td>We take care of flights, stays and documents, so the only thing left for you is deciding which window seat you want.</td></tr>
-            <tr><td class="vz-meta">Small 14</td><td style="font-size:var(--vz-text-sm);color:var(--vz-color-text-muted)">Prices are per person, based on two travelling together.</td></tr>
+            <tr><td class="vz-meta">Display</td><td class="vz-display" style="font-weight:800">Where to next?</td></tr>
+            <tr><td class="vz-meta">Headline</td><td class="vz-headline" style="font-weight:800">Visas made simple</td></tr>
+            <tr><td class="vz-meta">Title</td><td style="font-size:var(--vz-type-title);font-weight:800;line-height:1.2">Schengen visit visa</td></tr>
+            <tr><td class="vz-meta">Lead</td><td style="font-size:var(--vz-type-lead);line-height:1.65;color:var(--vz-color-text-muted)">Tell us where you're going. We'll handle the paperwork.</td></tr>
+            <tr><td class="vz-meta">Body 16</td><td>We take care of the forms, the appointments and the documents, then call you back with what happens next.</td></tr>
           </table>
         </div>
       </div>
 
       <div class="type-tier">
         <div class="meta-col">
-          <span class="vz-tag vz-tag--coral">Tier 2 · Accent</span>
-          <h3 style="margin-top:var(--vz-space-3)">Charm</h3>
-          <p>A handwritten flourish. One moment per view, 6 words max, 24px minimum.<br>Weights 400 · 700 (prefer 700)</p>
+          <span class="vz-tag">Momo Trust Display</span>
+          <h3 style="margin-top:var(--vz-space-3)">The accent</h3>
+          <p>One word per heading of 24px+, at 1.04em, weight 400, capitalised, sky-700. Also the logo's wordmark.</p>
         </div>
         <div>
-          <div class="specimen-xl" style="font-family:var(--vz-font-accent);font-weight:700;color:var(--vz-sky-500)">Bon voyage!</div>
-          <h3 style="font-size:var(--vz-text-3xl);font-weight:800">Your next <span class="vz-accent vz-accent--coral">adventure</span> starts here</h3>
+          <div class="specimen-xl" style="font-family:var(--vz-font-accent);color:var(--vz-color-accent-word)">Aa Bb Vizamore</div>
+          <h3 style="font-size:var(--vz-type-headline);line-height:1.2;letter-spacing:-.02em">Visas, tours and <span class="vz-accent">More</span></h3>
           <ul class="rules">
-            <li>Swap one word inside a Nunito headline</li>
-            <li>Taglines, sign-offs, destination names on campaign art</li>
-            <li class="x">Never in paragraphs, buttons, navigation, forms or prices</li>
-            <li class="x">Never in ALL CAPS, never letter-spaced, never below 24px</li>
+            <li>One word or a short phrase that names one thing</li>
+            <li>Its capitals rise about a tenth above Nunito: that lift is the accent</li>
+            <li class="x">Never in body copy, buttons, navigation, labels or prices</li>
+            <li class="x">Never bolded, letter-spaced or below 24px</li>
           </ul>
         </div>
       </div>
 
       <div class="type-tier">
         <div class="meta-col">
-          <span class="vz-tag" style="background:var(--vz-neutral-100);color:var(--vz-neutral-700)">Tier 3 · Used cautiously</span>
-          <h3 style="margin-top:var(--vz-space-3)">Signika</h3>
-          <p>Compact and legible. Labels, data, figures, tags. No more than 10% of text.<br>Weights 400 · 600</p>
+          <span class="vz-tag">Signika</span>
+          <h3 style="margin-top:var(--vz-space-3)">The departures board</h3>
+          <p>Refs, dates, prices, counts, statuses and tags. Tabular figures, never more than 10% of text.</p>
         </div>
         <div>
-          <div class="specimen-xl" style="font-family:var(--vz-font-meta);font-weight:600">MAR 12–19 · $2,450</div>
-          <p class="vz-meta">DXB → NRT · 9h 40m · Ref VZ-20931</p>
+          <div class="specimen-xl" style="font-family:var(--vz-font-meta);font-weight:600;font-variant-numeric:tabular-nums">VZ-20931 · 12 MAR</div>
+          <p class="vz-meta">DXB → CDG · 7h 20m · 2 travellers</p>
           <ul class="rules">
-            <li>Tags, itinerary details, prices, stats, chart labels</li>
-            <li class="x">Never headlines above H5, body paragraphs, buttons or navigation</li>
-            <li class="x">Never in the same component as Charm</li>
+            <li>Labels: 600, 13px, uppercase, 0.06em</li>
+            <li class="x">Never headlines, paragraphs, buttons or navigation</li>
             <li class="x">Never as a small uppercase label above a heading</li>
           </ul>
+        </div>
+      </div>
+
+      <div class="type-tier">
+        <div class="meta-col">
+          <span class="vz-tag">Tajawal + Aref Ruqaa</span>
+          <h3 style="margin-top:var(--vz-space-3)">Arabic</h3>
+          <p>Tajawal for text with no tracking; Aref Ruqaa 700 for the accent word; Western digits.</p>
+        </div>
+        <div class="ar" lang="ar" dir="rtl">
+          <h3>تأشيرات ورحلات <span class="vz-accent">والمزيد</span></h3>
+          <p style="line-height:1.75">نهتم بالأوراق والمواعيد، ثم نتصل بك لنخبرك بالخطوة التالية.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- COMPONENTS -->
-  <section id="components" class="band-tint">
+  <section id="components" class="band-sky vz-tone-keep">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Putting it together</h2>
-        <p class="vz-lead">Pill buttons, 12px cards, soft Deep Sea shadows and one coral call to action per screen.</p>
+        <h2>Glass for <span class="vz-accent">Touching</span></h2>
+        <p class="vz-lead">Frosted glass only on what you act on: navigation, controls, sheets and the enquiry bar. Reading content stays opaque.</p>
       </div>
-      <div class="demo">
-        <div>
-          <h3>Your next <span class="vz-accent vz-accent--sky">adventure</span> starts here</h3>
-          <p class="vz-lead">Tell us where you dream of going. We'll handle every detail in between.</p>
-          <div class="btn-row">
-            <a class="vz-btn vz-btn--accent" href="#components">Book a consultation</a>
-            <a class="vz-btn vz-btn--primary" href="#components">View trips</a>
-            <a class="vz-btn vz-btn--secondary" href="#components">Learn more</a>
-          </div>
+      <div class="demo-photo">
+        <svg class="hills" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q100 20 200 45 T400 35 V120 H0Z" fill="#FEFDFE" opacity=".35"/><path d="M0 80 Q120 50 240 70 T400 60 V120 H0Z" fill="#DAEFF6"/></svg>
+        <h3>Visas, tours and <span class="vz-accent">More</span></h3>
+        <div class="enquiry-bar vz-glass">
+          <div class="cell"><span class="chip"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/></svg></span><span><small>Destination</small><strong>Schengen</strong></span></div>
+          <div class="cell"><span class="chip"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M231.88,175.08A56.26,56.26,0,0,1,176,224C96.6,224,32,159.4,32,80A56.26,56.26,0,0,1,80.92,24.12a16,16,0,0,1,16.62,9.52l21.12,47.15,0,.12A16,16,0,0,1,117.39,96c-.18.27-.37.52-.57.77L96,121.45c7.49,15.22,23.41,31,38.830,38.51l24.34-20.71a8.120,8.120,0,0,1,.75-.56,16,16,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,231.88,175.08Z"/></svg></span><span><small>Phone</small><strong>+971 · Your number</strong></span></div>
+          <a class="vz-btn vz-btn--enquiry" href="#components">Get info</a>
         </div>
-        <article class="vz-card trip-card">
-          <div class="img">
-            <svg viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q100 20 200 45 T400 35 V80 H0Z" fill="#FEFDFE" opacity=".35"/><path d="M0 70 Q120 45 240 62 T400 55 V80 H0Z" fill="#FFFFFF"/><circle cx="320" cy="30" r="14" fill="#FD614B"/></svg>
+      </div>
+      <div class="btn-row">
+        <a class="vz-btn vz-btn--dark" href="#components">Talk to us</a>
+        <a class="vz-btn vz-btn--on-dark" href="#components">See all visas</a>
+      </div>
+      <div class="btn-panel">
+        <h3>Buttons and status cells</h3>
+        <div class="btn-row">
+          <a class="vz-btn vz-btn--enquiry" href="#components">Get info</a>
+          <a class="vz-btn vz-btn--primary" href="#components">Track enquiry</a>
+          <a class="vz-btn vz-btn--secondary" href="#components">See all visas</a>
+          <a class="vz-btn vz-btn--ghost" href="#components">Read the guide</a>
+        </div>
+        <div class="status-row">
+          <span class="vz-status">Received</span>
+          <span class="vz-status vz-status--info">Docs needed</span>
+          <span class="vz-status vz-status--progress">In progress</span>
+          <span class="vz-status vz-status--success">Approved</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ICONS & ILLUSTRATION -->
+  <section id="icons">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Filled icons, friendly <span class="vz-accent">Travellers</span></h2>
+        <p class="vz-lead">Phosphor icons in the fill weight, always Sky. The chibi travellers are small, decorative and one per view.</p>
+      </div>
+      <div class="two">
+        <div>
+          <h3>Icons</h3>
+          <div class="icon-row" aria-hidden="true">
+            <span class="chip"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M215.52,197.26a8,8,0,0,1-1.86,8.39l-24,24A8,8,0,0,1,184,232a7.09,7.09,0,0,1-.79,0,8,8,0,0,1-5.87-3.52l-44.07-66.12L112,183.59V208a8,8,0,0,1-2.34,5.65s-14,14.060-15.88,15.880A7.91,7.91,0,0,1,91,231.41a8,8,0,0,1-10.41-4.35l-.06-.15-14.7-36.76L29,175.42a8,8,0,0,1-2.69-13.08l16-16A8,8,0,0,1,48,144H72.4l21.27-21.27L27.56,78.65a8,8,0,0,1-1.22-12.32l24-24a8,8,0,0,1,8.39-1.86l85.94,31.25L176.2,40.19a28,28,0,0,1,39.6,39.6l-31.53,31.53Z"/></svg></span>
+            <span class="chip"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/></svg></span>
+            <span class="chip"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M192,48H168V24A24,24,0,0,0,144,0H112A24,24,0,0,0,88,24V48H64A16,16,0,0,0,48,64V208a16,16,0,0,0,16,16H80v16a8,8,0,0,0,16,0V224h64v16a8,8,0,0,0,16,0V224h16a16,16,0,0,0,16-16V64A16,16,0,0,0,192,48ZM96,192a8,8,0,0,1-16,0V80a8,8,0,0,1,16,0Zm40,0a8,8,0,0,1-16,0V80a8,8,0,0,1,16,0ZM152,48H104V24a8,8,0,0,1,8-8h32a8,8,0,0,1,8,8Zm24,144a8,8,0,0,1-16,0V80a8,8,0,0,1,16,0Z"/></svg></span>
+            <span class="chip"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24ZM84,140a12,12,0,1,1,12-12A12,12,0,0,1,84,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,128,140Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,172,140Z"/></svg></span>
           </div>
-          <div class="body">
-            <span class="vz-tag">Family friendly</span>
-            <h4 style="margin-top:var(--vz-space-3)">Kyoto &amp; Osaka</h4>
-            <p class="vz-meta" style="text-transform:uppercase;letter-spacing:.06em;margin:0">7 nights · Mar 12–19</p>
-            <div class="price-row">
-              <span style="font-size:var(--vz-text-sm);color:var(--vz-color-text-muted)">From</span>
-              <span class="vz-figure price">$2,450</span>
-            </div>
+          <ul class="rules">
+            <li>Fill weight for pictures; bold for stroke glyphs (check, close, carets)</li>
+            <li>sky-700 on light, white on sky or Deep Sea; round sky-50 chips</li>
+            <li class="x">Never coral, never outline sets mixed in, never emoji</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Chibi travellers</h3>
+          <div class="chibis">
+            <div class="vz-sprite" style="width:105px"><img src="illustrations/chibi-travelers-3d/sprites/006.webp" alt="" aria-hidden="true" loading="lazy"></div>
+            <div class="vz-sprite" style="width:109px"><img src="illustrations/chibi-travelers-3d/sprites/032.webp" alt="" aria-hidden="true" loading="lazy" style="animation-delay:-.7s"></div>
+            <div class="vz-sprite" style="width:144px"><img src="illustrations/chibi-travelers-3d/sprites/096.webp" alt="" aria-hidden="true" loading="lazy" style="animation-delay:-1.3s"></div>
           </div>
-        </article>
+          <ul class="rules">
+            <li>About 90 to 150px, beside content: empty states, confirmations, 404</li>
+            <li>Hidden from screen readers; still under reduced motion</li>
+            <li class="x">Never on photos, over text or inside the enquiry bar</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- RULES -->
-  <section id="rules" class="band-sky">
+  <section id="rules" class="band-white">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Do &amp; don't</h2>
+        <h2>Do &amp; <span class="vz-accent">Don't</span></h2>
       </div>
       <div class="dd">
         <div class="do">
           <h3>Do</h3>
           <ul class="rules">
-            <li>Balance Snowy White and Sky Blue equally, alternating sections</li>
-            <li>Use one coral CTA per screen, with a Deep Sea label</li>
-            <li>Use sky-700 for links and brand-colored text</li>
-            <li>Use Deep Sea <code>#0A1E2B</code> for all body text</li>
-            <li>Use rounded corners, pill buttons and Deep Sea-tinted shadows</li>
-            <li>Use bright, natural photography with open sky for headlines</li>
-            <li>Use rounded line icons with a 2px stroke</li>
+            <li>Balance sky and white: a sky ground with white cards and frames</li>
+            <li>Keep filled coral for enquiry buttons that say "Get info"</li>
+            <li>Put one Momo Trust Display word in each heading of 24px+</li>
+            <li>Set refs, dates, prices and statuses in Signika</li>
+            <li>Keep glass to navigation, controls, sheets and the enquiry bar</li>
+            <li>Lay collections out as grids, with details below the photo</li>
+            <li>Ship the opaque fallback and stop motion when asked</li>
           </ul>
         </div>
         <div class="dont">
           <h3>Don't</h3>
           <ul class="rules">
-            <li class="x">Put white text on Coral Red <code>#FD614B</code></li>
-            <li class="x">Use Sky Blue <code>#0593C6</code> for paragraphs</li>
-            <li class="x">Use coral to signal errors (use <code>#B3261E</code>)</li>
-            <li class="x">Use sky-to-coral gradients, or coral on sky</li>
-            <li class="x">Use pure black, heavy filters or sharp corners</li>
-            <li class="x">Write Charm paragraphs or ALL-CAPS Charm</li>
-            <li class="x">Use Signika for headlines or body copy</li>
+            <li class="x">Put white text on Coral Red, or use coral for icons or errors</li>
+            <li class="x">Put arrows on buttons or write "Submit"</li>
+            <li class="x">Put a small uppercase label above a heading</li>
+            <li class="x">Scroll anything sideways or put text on the traveller</li>
+            <li class="x">Lay reading content on glass, or use fluted glass</li>
+            <li class="x">Use the retired Charm font, or recolour the logo</li>
+            <li class="x">Use em dashes in copy, or invent prices and ratings</li>
           </ul>
         </div>
       </div>
@@ -333,10 +463,10 @@
   </section>
 </main>
 
-<footer class="vz-inverse" style="background:var(--vz-color-bg);color:var(--vz-color-text)">
+<footer class="vz-tone-keep">
   <div class="wrap">
-    <span class="vz-accent">Travel, beautifully planned.</span>
-    <p style="color:var(--vz-color-text-muted);margin-top:var(--vz-space-4)">Vizamore Brand Kit v1.0, November 2026. Full rules are in <a href="guidelines/01-color.md">01-color.md</a>, <a href="guidelines/02-typography.md">02-typography.md</a> and <a href="guidelines/03-style-rules.md">03-style-rules.md</a>.</p>
+    <img src="logo/vizamore-logo-reversed.svg" alt="Vizamore">
+    <p>Vizamore Brand Kit v2.0, December 2026. Full rules: <a href="guidelines/01-color.md">colour</a>, <a href="guidelines/02-typography.md">typography</a>, <a href="guidelines/03-style-rules.md">style</a>, <a href="guidelines/04-logo.md">logo</a> and <a href="guidelines/05-imagery-icons-illustration.md">imagery</a>.</p>
   </div>
 </footer>
 
@@ -376,6 +506,22 @@
     const hex = el.dataset.hex;
     const done = () => { toast.textContent = `Copied ${hex}`; toast.classList.add('show'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('show'), 1400); };
     try { navigator.clipboard.writeText(hex).then(done, done); } catch { done(); }
+  });
+
+  // Dark mode preview: the kit's own dark tokens, remembered in this browser.
+  const btn = document.getElementById('theme');
+  const apply = mode => {
+    document.documentElement.dataset.theme = mode;
+    btn.textContent = mode === 'dark' ? 'Light mode' : 'Dark mode';
+    btn.setAttribute('aria-pressed', String(mode === 'dark'));
+  };
+  let saved = 'light';
+  try { saved = localStorage.getItem('vz-guide-theme') || 'light'; } catch {}
+  apply(saved);
+  btn.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    apply(next);
+    try { localStorage.setItem('vz-guide-theme', next); } catch {}
   });
 </script>
 </body>

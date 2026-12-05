@@ -1,49 +1,62 @@
 /* ==========================================================================
-   VIZAMORE — Design Tokens (CSS custom properties)
-   Source of truth for color, type, spacing, radius and elevation.
+   VIZAMORE: Design Tokens (CSS custom properties)
+   Source of truth for color, type, spacing, radius, elevation, glass and
+   motion. packages/ui/src/styles/tokens.css is generated from this file.
    Import once at the top of your global stylesheet:
      @import url("./vizamore-tokens.css");
+   Fonts load from ../fonts (self-hosted; the same files the website ships).
    ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Signika:wght@400;600&display=swap");
+/* ---------- Fonts ---------- */
+@font-face { font-family: "Nunito"; src: url("../fonts/nunito-latin-wght-normal.woff2") format("woff2"); font-weight: 200 1000; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("../fonts/nunito-latin-wght-italic.woff2") format("woff2"); font-weight: 200 1000; font-style: italic; font-display: swap; }
+/* Accent font: one weight only. "block" avoids a visible jump from the fallback. */
+@font-face { font-family: "Momo Trust Display"; src: url("../fonts/momo-trust-display-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Signika"; src: url("../fonts/signika-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+/* Arabic */
+@font-face { font-family: "Tajawal"; src: url("../fonts/tajawal-arabic-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Tajawal"; src: url("../fonts/tajawal-arabic-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Tajawal"; src: url("../fonts/tajawal-arabic-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Tajawal"; src: url("../fonts/tajawal-arabic-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Aref Ruqaa"; src: url("../fonts/aref-ruqaa-arabic-700-normal.woff2") format("woff2"); font-weight: 700; font-display: block; }
 
 :root {
   /* ------------------------------------------------------------------------
-     1. BRAND CORE  (never alter these three values)
+     1. BRAND CORE  (never alter these values)
      ------------------------------------------------------------------------ */
-  --vz-sky-blue:    #0593C6;  /* Primary   */
-  --vz-snowy-white: #FEFDFE;  /* Primary   */
-  --vz-coral-red:   #FD614B;  /* Accent    */
-  --vz-deep-sea:    #0A1E2B;  /* Ink — derived text color, not a brand color */
+  --vz-sky-blue:    #0593C6;  /* Primary */
+  --vz-snowy-white: #FEFDFE;  /* Primary */
+  --vz-coral-red:   #FD614B;  /* Accent: the suitcase colour */
+  --vz-deep-sea:    #0A1E2B;  /* Ink: replaces black */
 
   /* ------------------------------------------------------------------------
      2. PRIMITIVE SCALES  (500 = the brand value)
      ------------------------------------------------------------------------ */
-  --vz-sky-50:  #EEF7FB;
-  --vz-sky-100: #DAEFF6;
-  --vz-sky-200: #B4DFEE;
-  --vz-sky-300: #82C9E3;
+  --vz-sky-50:  #EEF7FB;  /* Tint: the public site's ground */
+  --vz-sky-100: #DAEFF6;  /* Wash: tinted bands */
+  --vz-sky-200: #B4DFEE;  /* Mist */
+  --vz-sky-300: #82C9E3;  /* Haze */
   --vz-sky-400: #44AED4;
-  --vz-sky-500: #0593C6;
-  --vz-sky-600: #067EAA;
-  --vz-sky-700: #07698E;
-  --vz-sky-800: #085472;
+  --vz-sky-500: #0593C6;  /* Brand Sky */
+  --vz-sky-600: #067EAA;  /* Action Sky: primary buttons */
+  --vz-sky-700: #07698E;  /* Ink Sky: links, accent words */
+  --vz-sky-800: #085472;  /* Deep Sky */
   --vz-sky-900: #093F56;
 
   --vz-coral-50:  #FFF4F2;
   --vz-coral-100: #FFE7E4;
   --vz-coral-200: #FED0C9;
   --vz-coral-300: #FEB0A5;
-  --vz-coral-400: #FE8978;
+  --vz-coral-400: #FE8978;  /* Lit Coral: CTA hover */
   --vz-coral-500: #FD614B;
   --vz-coral-600: #E0523D;
-  --vz-coral-700: #C34230;
+  --vz-coral-700: #C34230;  /* the hero accent word in light mode */
   --vz-coral-800: #A53322;
   --vz-coral-900: #882315;
 
-  /* Neutrals are cool-tinted toward Sky Blue so greys never look muddy */
+  /* Neutrals ("ink") are cool-tinted toward Sky so greys never look muddy */
   --vz-neutral-0:   #FEFDFE;  /* = Snowy White */
-  --vz-neutral-50:  #F7FAFC;
+  --vz-neutral-50:  #F7FAFC;  /* opaque glass fallback */
   --vz-neutral-100: #EFF5F8;
   --vz-neutral-200: #E3EAEF;
   --vz-neutral-300: #C9D4DC;
@@ -54,12 +67,13 @@
   --vz-neutral-800: #1F2E39;
   --vz-neutral-900: #0A1E2B;  /* = Deep Sea */
 
-  /* Status (functional only — coral is NEVER used to mean "error") */
+  /* Status (functional only; coral is NEVER used to mean "error") */
   --vz-success: #1F7A4F;
   --vz-success-bg: #E8F5EE;
   --vz-warning: #9A5B00;
   --vz-warning-bg: #FFF4E0;
   --vz-error:   #B3261E;
+  --vz-error-strong: #9A1F18;  /* danger button hover */
   --vz-error-bg: #FDECEA;
   --vz-info:    var(--vz-sky-700);
   --vz-info-bg: var(--vz-sky-50);
@@ -67,18 +81,20 @@
   /* ------------------------------------------------------------------------
      3. SEMANTIC ROLES  (use these in components, not the primitives)
      ------------------------------------------------------------------------ */
-  --vz-color-bg:            var(--vz-snowy-white);
-  --vz-color-surface:       #FFFFFF;
+  --vz-color-bg:            var(--vz-snowy-white);  /* portal, documents, print */
+  --vz-color-ground-public: var(--vz-sky-50);       /* the public website sits on sky */
+  --vz-color-surface:       #FFFFFF;                /* cards, inputs, the hero frame */
   --vz-color-surface-soft:  var(--vz-sky-50);
+  --vz-color-surface-band:  var(--vz-sky-100);
   --vz-color-surface-sunk:  var(--vz-neutral-100);
   --vz-color-surface-inverse: var(--vz-deep-sea);
 
   --vz-color-text:          var(--vz-deep-sea);     /* 16.8:1 on Snowy White */
-  --vz-color-text-muted:    var(--vz-neutral-600);  /*  6.5:1 */
-  --vz-color-text-subtle:   var(--vz-neutral-500);  /*  5.0:1 — min for small text */
+  --vz-color-text-muted:    var(--vz-neutral-600);  /*  6.5:1, also lead paragraphs */
+  --vz-color-text-subtle:   var(--vz-neutral-500);  /*  5.0:1, the smallest permitted text */
   --vz-color-text-inverse:  var(--vz-snowy-white);
   --vz-color-heading:       var(--vz-deep-sea);
-  --vz-color-heading-brand: var(--vz-sky-700);      /*  6.1:1 */
+  --vz-color-accent-word:   var(--vz-sky-700);      /* the one accent word in a heading */
 
   --vz-color-link:          var(--vz-sky-700);
   --vz-color-link-hover:    var(--vz-sky-800);
@@ -87,12 +103,16 @@
   --vz-color-primary-hover:    var(--vz-sky-700);
   --vz-color-primary-active:   var(--vz-sky-800);
   --vz-color-primary-on:       var(--vz-snowy-white);
-  --vz-color-brand-fill:       var(--vz-sky-500);   /* large surfaces, hero bands, icons */
+  --vz-color-brand-fill:       var(--vz-sky-500);   /* large fills, focus ring, icon tint */
 
-  --vz-color-accent:           var(--vz-coral-500); /* CTA fill — label in Deep Sea (5.7:1) */
-  --vz-color-accent-hover:     var(--vz-coral-400);
-  --vz-color-accent-on:        var(--vz-deep-sea);
-  --vz-color-accent-strong:    var(--vz-coral-700); /* coral text on light bg, or fill w/ white label: 5.0:1 */
+  --vz-color-enquiry:          var(--vz-coral-500); /* enquiry buttons ONLY; label in Deep Sea (5.7:1) */
+  --vz-color-enquiry-hover:    var(--vz-coral-400);
+  --vz-color-enquiry-on:       var(--vz-deep-sea);
+  /* Older names, kept so existing CSS keeps working */
+  --vz-color-accent:           var(--vz-color-enquiry);
+  --vz-color-accent-hover:     var(--vz-color-enquiry-hover);
+  --vz-color-accent-on:        var(--vz-color-enquiry-on);
+  --vz-color-accent-strong:    var(--vz-coral-700);
   --vz-color-accent-soft:      var(--vz-coral-50);
 
   --vz-color-border:        var(--vz-neutral-200);
@@ -104,39 +124,56 @@
   /* ------------------------------------------------------------------------
      4. TYPOGRAPHY
      ------------------------------------------------------------------------ */
-  --vz-font-primary: "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;     /* system font */
-  --vz-font-accent:  "Charm", "Segoe Script", "Brush Script MT", cursive;                    /* accent — sparingly */
-  --vz-font-meta:    "Signika", "Nunito", "Segoe UI", system-ui, sans-serif;                 /* tertiary — cautiously */
+  --vz-font-primary: "Nunito", "Tajawal", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;   /* everything */
+  --vz-font-accent:  "Momo Trust Display", "Aref Ruqaa", "Arial Black", system-ui, sans-serif;          /* one word per heading */
+  --vz-font-meta:    "Signika", "Nunito", "Tajawal", "Segoe UI", system-ui, sans-serif;                 /* data only */
+  /* Arabic pages put the Arabic faces first */
+  --vz-font-primary-ar: "Tajawal", "Nunito", "Segoe UI", system-ui, sans-serif;
+  --vz-font-accent-ar:  "Aref Ruqaa", "Momo Trust Display", serif;
 
   --vz-weight-regular:   400;
   --vz-weight-semibold:  600;
   --vz-weight-bold:      700;
   --vz-weight-extrabold: 800;
 
-  /* Modular scale 1.25 (Major Third), base 16px */
-  --vz-text-xs:   0.75rem;   /* 12 — legal, Signika labels only */
-  --vz-text-sm:   0.875rem;  /* 14 */
-  --vz-text-base: 1rem;      /* 16 — body minimum */
-  --vz-text-md:   1.125rem;  /* 18 — long-form body */
-  --vz-text-lg:   1.25rem;   /* 20 */
-  --vz-text-xl:   1.5rem;    /* 24 — H4 / Charm minimum */
-  --vz-text-2xl:  1.875rem;  /* 30 — H3 */
-  --vz-text-3xl:  2.25rem;   /* 36 — H2 */
-  --vz-text-4xl:  3rem;      /* 48 — H1 */
-  --vz-text-5xl:  3.75rem;   /* 60 — Display */
-  --vz-text-6xl:  4.5rem;    /* 72 — Hero display */
+  /* Fluid roles used by the website */
+  --vz-type-display:  clamp(2.6rem, 1.2rem + 5.2vw, 5.6rem);   /* hero; 800, 1.02, -0.025em */
+  --vz-type-headline: clamp(2rem, 1.1rem + 2.8vw, 3.6rem);     /* section heading; 800, 1.06, -0.02em */
+  --vz-type-title:    clamp(1.4rem, 1.1rem + 0.9vw, 1.9rem);   /* card heading; 800, 1.2, -0.015em */
+  --vz-type-lead:     clamp(1.0625rem, 0.95rem + 0.4vw, 1.3rem); /* 400, 1.65, neutral-600, 60ch */
+  --vz-type-label:    0.8125rem;                                 /* Signika 600, 13px, uppercase, 0.06em */
 
-  --vz-leading-tight:   1.15;
+  /* Fixed scale 1.25 (Major Third), base 16px, for print and simple pages */
+  --vz-text-xs:   0.75rem;   /* 12 */
+  --vz-text-sm:   0.875rem;  /* 14 */
+  --vz-text-base: 1rem;      /* 16: UI minimum */
+  --vz-text-md:   1.125rem;  /* 18 */
+  --vz-text-prose: 1.0625rem; /* 17: long-form prose */
+  --vz-text-lg:   1.25rem;   /* 20 */
+  --vz-text-xl:   1.5rem;    /* 24: accent word minimum */
+  --vz-text-2xl:  1.875rem;  /* 30 */
+  --vz-text-3xl:  2.25rem;   /* 36 */
+  --vz-text-4xl:  3rem;      /* 48 */
+  --vz-text-5xl:  3.75rem;   /* 60 */
+  --vz-text-6xl:  4.5rem;    /* 72 */
+
+  --vz-leading-display: 1.02;
+  --vz-leading-tight:   1.12;  /* plain headings */
+  --vz-leading-accent:  1.2;   /* any heading that holds an accent word */
   --vz-leading-snug:    1.3;
   --vz-leading-normal:  1.6;
   --vz-leading-relaxed: 1.75;
 
-  --vz-tracking-tight:  -0.015em;  /* Nunito headings ≥ 30px */
-  --vz-tracking-normal: 0;
-  --vz-tracking-wide:   0.08em;    /* short Signika uppercase labels (swatch roles, tags) — never above headings */
+  --vz-tracking-display: -0.025em;
+  --vz-tracking-tight:   -0.015em;
+  --vz-tracking-normal:  0;
+  --vz-tracking-wide:    0.06em;   /* Signika labels and status cells; never above a heading */
+
+  /* The accent word sits at 1.04em of the Nunito around it */
+  --vz-accent-size: 1.04em;
 
   /* ------------------------------------------------------------------------
-     5. SPACING  (4px base grid)
+     5. SPACING & LAYOUT  (4px base grid)
      ------------------------------------------------------------------------ */
   --vz-space-1:  0.25rem;  /*  4 */
   --vz-space-2:  0.5rem;   /*  8 */
@@ -149,40 +186,75 @@
   --vz-space-9:  6rem;     /* 96 */
   --vz-space-10: 8rem;     /* 128 */
 
-  --vz-container-max: 1200px;
-  --vz-measure:       68ch;  /* max line length for body copy */
+  --vz-container-max: 1240px;
+  --vz-gutter:        16px;    /* 24px from 768px, 40px from 1024px */
+  --vz-header-h:      76px;
+  --vz-measure:       68ch;    /* long-form prose */
+  --vz-measure-lead:  60ch;
 
   /* ------------------------------------------------------------------------
      6. SHAPE & ELEVATION
      ------------------------------------------------------------------------ */
-  --vz-radius-sm:   6px;    /* tags, inputs */
-  --vz-radius-md:   12px;   /* cards, images */
-  --vz-radius-lg:   20px;   /* feature panels, modals */
-  --vz-radius-xl:   32px;   /* hero media */
-  --vz-radius-pill: 999px;  /* buttons, chips */
+  --vz-radius-xs:    4px;    /* tiny inline marks (flags use 2px) */
+  --vz-radius-sm:    6px;    /* inputs, tags, status cells */
+  --vz-radius-md:    12px;   /* cards, images, enquiry cells */
+  --vz-radius-lg:    20px;   /* feature panels, sheets, modals */
+  --vz-radius-xl:    32px;   /* bands */
+  --vz-radius-frame: 40px;   /* the hero frame */
+  --vz-radius-pill:  999px;  /* everything you press or pick */
 
-  /* Shadows are tinted with Deep Sea, never pure black */
-  --vz-shadow-sm: 0 1px 2px rgba(10, 30, 43, 0.06), 0 1px 3px rgba(10, 30, 43, 0.08);
-  --vz-shadow-md: 0 4px 12px rgba(10, 30, 43, 0.08), 0 2px 4px rgba(10, 30, 43, 0.05);
-  --vz-shadow-lg: 0 16px 40px rgba(10, 30, 43, 0.12), 0 4px 10px rgba(10, 30, 43, 0.06);
-  --vz-shadow-brand: 0 10px 30px rgba(5, 147, 198, 0.25);
+  /* Shadows are tinted with Deep Sea, never black */
+  --vz-shadow-sm:    0 1px 2px rgba(10, 30, 43, 0.06), 0 1px 3px rgba(10, 30, 43, 0.08);    /* Rest */
+  --vz-shadow-md:    0 4px 12px rgba(10, 30, 43, 0.08), 0 2px 4px rgba(10, 30, 43, 0.05);   /* Lift */
+  --vz-shadow-lg:    0 16px 40px rgba(10, 30, 43, 0.12), 0 4px 10px rgba(10, 30, 43, 0.06); /* Float */
+  --vz-shadow-xl:    0 30px 80px rgba(10, 30, 43, 0.18), 0 8px 24px rgba(10, 30, 43, 0.08); /* Frame: hero frame, modals */
+  --vz-shadow-brand: 0 10px 30px rgba(5, 147, 198, 0.25);   /* sky-filled feature elements */
+  --vz-shadow-enquiry: 0 10px 24px -8px rgba(253, 97, 75, 0.55); /* the coral enquiry button's warm glow, nothing else */
 
   --vz-border-width: 1px;
   --vz-focus-ring: 0 0 0 3px var(--vz-snowy-white), 0 0 0 5px var(--vz-sky-500);
 
   /* ------------------------------------------------------------------------
-     7. MOTION
+     7. GLASS  (navigation, controls, sheets and the enquiry bar only)
      ------------------------------------------------------------------------ */
-  --vz-ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
-  --vz-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
-  --vz-duration-fast: 150ms;
-  --vz-duration-base: 250ms;
-  --vz-duration-slow: 450ms;
+  --vz-glass-fill:        rgba(254, 253, 254, 0.68);
+  --vz-glass-fill-strong: rgba(254, 253, 254, 0.84);
+  --vz-glass-fill-solid:  #F7FAFC;   /* reduced-transparency fallback */
+  --vz-glass-blur:        22px;      /* 12px on phones, with fill .78 */
+  --vz-glass-saturate:    170%;
+  --vz-glass-edge:        rgba(255, 255, 255, 0.72);
+  --vz-glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.75) inset, 0 -1px 0 rgba(10, 30, 43, 0.04) inset,
+    0 18px 44px -12px rgba(10, 30, 43, 0.22), 0 4px 12px rgba(10, 30, 43, 0.06);
+  /* Liquid glass: the floating bars and selected pills */
+  --vz-lg-tint-bar:  rgba(254, 253, 254, 0.58);
+  --vz-lg-tint-dock: rgba(254, 253, 254, 0.56);
+  --vz-lg-tint-pill: rgba(254, 253, 254, 0.5);
+  --vz-lg-selected:  rgba(7, 105, 142, 0.96);  /* selected pill: sky-700 glass, white label 5.6:1 */
+  --vz-scrim:        rgba(10, 30, 43, 0.4);
+
+  /* ------------------------------------------------------------------------
+     8. MOTION
+     ------------------------------------------------------------------------ */
+  --vz-ease-out:   cubic-bezier(0.22, 1, 0.36, 1);   /* arrivals */
+  --vz-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);   /* loops */
+  /* A sampled under-damped spring: one soft overshoot, about 0.5s */
+  --vz-ease-spring: linear(0, 0.029, 0.103, 0.207, 0.326, 0.45, 0.571, 0.683, 0.782, 0.866, 0.935, 0.989, 1.029, 1.056, 1.073, 1.082, 1.083, 1.08, 1.073, 1.064, 1.054, 1.044, 1.034, 1.025, 1.017, 1.01, 1.004, 1, 1);
+  --vz-duration-fast:   150ms;
+  --vz-duration-base:   250ms;
+  --vz-duration-slow:   450ms;
+  --vz-duration-spring: 520ms;
 }
 
-/* Dark / inverse surfaces (footer, night-mode sections, photo overlays) */
-.vz-inverse,
-[data-vz-theme="dark"] {
+@media (min-width: 768px)  { :root { --vz-gutter: 24px; } }
+@media (min-width: 1024px) { :root { --vz-gutter: 40px; } }
+@media (max-width: 767px), (pointer: coarse) {
+  :root { --vz-glass-blur: 12px; --vz-glass-fill: rgba(254, 253, 254, 0.78); }
+}
+
+/* --------------------------------------------------------------------------
+   Inverse sections inside a light page (footer, Deep Sea bands, photo overlays)
+   -------------------------------------------------------------------------- */
+.vz-inverse {
   --vz-color-bg:           var(--vz-deep-sea);
   --vz-color-surface:      var(--vz-neutral-800);
   --vz-color-surface-soft: var(--vz-sky-900);
@@ -190,7 +262,7 @@
   --vz-color-text-muted:   var(--vz-neutral-300);
   --vz-color-text-subtle:  var(--vz-neutral-400);
   --vz-color-heading:      var(--vz-snowy-white);
-  --vz-color-heading-brand: var(--vz-sky-300);
+  --vz-color-accent-word:  var(--vz-snowy-white);
   --vz-color-link:         var(--vz-sky-300);
   --vz-color-link-hover:   var(--vz-sky-200);
   --vz-color-primary:      var(--vz-sky-400);
@@ -200,10 +272,97 @@
   --vz-color-border-strong: var(--vz-neutral-600);
 }
 
+/* --------------------------------------------------------------------------
+   Dark mode: the same system inverted by tokens. Light is the default; dark is
+   only on when the visitor picks it. Grounds go Deep Sea, text goes soft white,
+   sky accents brighten, shadows turn black, dark buttons turn light.
+   -------------------------------------------------------------------------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --vz-snowy-white: #11232F;   /* "snow" surfaces */
+  --vz-deep-sea:    #E9F3F8;   /* "ink" becomes the light text colour */
+  --vz-sky-50:  #0A1620;  --vz-sky-100: #0D1C28;  --vz-sky-200: #133349;  --vz-sky-300: #1D4F6D;
+  --vz-sky-400: #2C80A8;  --vz-sky-500: #3AA8D8;  --vz-sky-600: #56B7DF;  --vz-sky-700: #7FCAEA;
+  --vz-sky-800: #A8DCF1;  --vz-sky-900: #D0ECF7;
+  --vz-coral-50: #2A1613; --vz-coral-100: #3B1C17; --vz-coral-200: #5C2A21; --vz-coral-300: #8F3A2B;
+  --vz-coral-400: #FF7A66; --vz-coral-500: #FD614B; --vz-coral-600: #FF8A78; --vz-coral-700: #FF9C8C;
+  --vz-coral-800: #FFB8AD; --vz-coral-900: #FFD6CF;
+  --vz-neutral-50: #0F1E29; --vz-neutral-100: #162836; --vz-neutral-200: #1E3444; --vz-neutral-300: #2C4657;
+  --vz-neutral-400: #647B8C; --vz-neutral-500: #91A5B4; --vz-neutral-600: #ABBDCA; --vz-neutral-700: #C7D4DE;
+  --vz-neutral-800: #DEE8EF; --vz-neutral-900: #EEF4F8;
+  --vz-success: #63CF98; --vz-success-bg: #10301F;
+  --vz-warning: #F2B660; --vz-warning-bg: #33260D;
+  --vz-error: #FF8A80;   --vz-error-strong: #FF6B5E; --vz-error-bg: #3A1614;
+  --vz-color-surface: #142838;
+  --vz-color-accent-strong: var(--vz-coral-500);  /* the hero word keeps full coral in dark mode */
+  --vz-glass-fill: rgba(17, 35, 47, 0.66);
+  --vz-glass-fill-strong: rgba(17, 35, 47, 0.86);
+  --vz-glass-fill-solid: #11232F;
+  --vz-glass-edge: rgba(180, 223, 238, 0.2);
+  --vz-lg-tint-bar:  rgba(13, 28, 40, 0.6);
+  --vz-lg-tint-dock: rgba(13, 28, 40, 0.62);
+  --vz-lg-tint-pill: rgba(180, 223, 238, 0.16);
+  --vz-lg-selected:  rgba(127, 202, 234, 0.95);  /* light sky pill, Deep Sea label 8:1 */
+  --vz-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --vz-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35), 0 2px 4px rgba(0, 0, 0, 0.25);
+  --vz-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45), 0 4px 10px rgba(0, 0, 0, 0.3);
+  --vz-shadow-xl: 0 30px 80px rgba(0, 0, 0, 0.55), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --vz-shadow-brand: 0 10px 30px rgba(58, 168, 216, 0.3);
+  --vz-scrim: rgba(2, 8, 12, 0.6);
+}
+
+/* Surfaces that are dark or branded in both themes keep the light palette:
+   the Deep Sea footer, sky bands, coral enquiry buttons, text over photos. */
+:root[data-theme="dark"] :is(.vz-tone-keep, .vz-btn--enquiry, .vz-btn--accent) {
+  --vz-snowy-white: #FEFDFE;
+  --vz-deep-sea:    #0A1E2B;
+  --vz-sky-50:  #EEF7FB;  --vz-sky-100: #DAEFF6;  --vz-sky-200: #B4DFEE;  --vz-sky-300: #82C9E3;
+  --vz-sky-400: #44AED4;  --vz-sky-500: #0593C6;  --vz-sky-600: #067EAA;  --vz-sky-700: #07698E;
+  --vz-sky-800: #085472;  --vz-sky-900: #093F56;
+  --vz-coral-50: #FFF4F2; --vz-coral-100: #FFE7E4; --vz-coral-200: #FED0C9; --vz-coral-300: #FEB0A5;
+  --vz-coral-400: #FE8978; --vz-coral-500: #FD614B; --vz-coral-600: #E0523D; --vz-coral-700: #C34230;
+  --vz-coral-800: #A53322; --vz-coral-900: #882315;
+  --vz-neutral-50: #F7FAFC; --vz-neutral-100: #EFF5F8; --vz-neutral-200: #E3EAEF; --vz-neutral-300: #C9D4DC;
+  --vz-neutral-400: #9AAAB6; --vz-neutral-500: #5F717E; --vz-neutral-600: #4E5F6C; --vz-neutral-700: #36454F;
+  --vz-neutral-800: #1F2E39; --vz-neutral-900: #0A1E2B;
+  --vz-success: #1F7A4F; --vz-success-bg: #E8F5EE;
+  --vz-warning: #9A5B00; --vz-warning-bg: #FFF4E0;
+  --vz-error: #B3261E;   --vz-error-strong: #9A1F18; --vz-error-bg: #FDECEA;
+  /* Semantic roles resolve where they are declared, so restate them here */
+  --vz-color-surface: #FFFFFF;
+  --vz-color-text: var(--vz-deep-sea);
+  --vz-color-text-muted: var(--vz-neutral-600);
+  --vz-color-text-subtle: var(--vz-neutral-500);
+  --vz-color-heading: var(--vz-deep-sea);
+  --vz-color-accent-word: var(--vz-sky-700);
+  --vz-color-link: var(--vz-sky-700);
+  --vz-color-link-hover: var(--vz-sky-800);
+  --vz-color-primary: var(--vz-sky-600);
+  --vz-color-primary-hover: var(--vz-sky-700);
+  --vz-color-primary-on: var(--vz-snowy-white);
+  --vz-color-enquiry: var(--vz-coral-500);
+  --vz-color-enquiry-hover: var(--vz-coral-400);
+  --vz-color-enquiry-on: var(--vz-deep-sea);
+  --vz-color-accent: var(--vz-coral-500);
+  --vz-color-accent-hover: var(--vz-coral-400);
+  --vz-color-accent-on: var(--vz-deep-sea);
+  --vz-color-accent-strong: var(--vz-coral-700);
+  --vz-color-border: var(--vz-neutral-200);
+  --vz-glass-fill: rgba(254, 253, 254, 0.68);
+  --vz-glass-fill-strong: rgba(254, 253, 254, 0.84);
+  --vz-glass-fill-solid: #F7FAFC;
+  --vz-glass-edge: rgba(255, 255, 255, 0.72);
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --vz-duration-fast: 0ms;
     --vz-duration-base: 0ms;
     --vz-duration-slow: 0ms;
+    --vz-duration-spring: 0ms;
   }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root { --vz-glass-fill: var(--vz-glass-fill-solid); --vz-glass-fill-strong: var(--vz-glass-fill-solid); --vz-glass-blur: 0px; }
 }

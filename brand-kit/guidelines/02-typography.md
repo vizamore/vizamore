@@ -1,98 +1,106 @@
 # Vizamore: Typography
 
-Vizamore uses three typefaces, each with its own job and a clear limit.
+Vizamore uses three Latin typefaces, each with its own job, plus two Arabic faces for /ar pages.
 
-| Tier | Typeface | Role | Share of text on a page |
+| Tier | Typeface | Role | Share of text |
 |---|---|---|---|
-| 1 | **Nunito** | System font: headings, body, UI, buttons, navigation, forms | ~90%+ |
-| 2 | **Charm** | Accent script: short emotional flourishes | 1–3 words per view |
-| 3 | **Signika** | Tertiary, used cautiously: labels, data, figures, tags | ≤ 10% |
+| 1 | **Nunito** | Everything: headings at 800, body, UI, buttons, navigation, forms | ~90%+ |
+| 2 | **Momo Trust Display** | The accent: one word per heading, and the logo's wordmark | 1 word per heading |
+| 3 | **Signika** | Data only: refs, dates, prices, counts, statuses, tags | ≤ 10% |
+| Arabic | **Tajawal** (text) and **Aref Ruqaa** (accent) | The same roles on Arabic pages | n/a |
 
-All three are free on Google Fonts (SIL Open Font License).
+> **Charm is retired.** It was the accent font until December 2026. Momo Trust Display replaced it on the website and in the logo. The CSS class on the site is still `.charm` and the token `--font-script`, for history.
 
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Signika:wght@400;600&display=swap" rel="stylesheet">
-```
+## Font files
 
-For print or desktop design work, download and install them from fonts.google.com: Nunito, Charm, Signika.
+The kit ships the exact files the website loads, in `brand-kit/fonts/`:
+
+| File | Family | Weights |
+|---|---|---|
+| `nunito-latin-wght-normal.woff2`, `nunito-latin-wght-italic.woff2` | Nunito | variable 200 to 1000 |
+| `momo-trust-display-latin-400-normal.woff2` | Momo Trust Display | 400 (its only weight) |
+| `signika-latin-wght-normal.woff2` | Signika | variable 300 to 700 |
+| `tajawal-arabic-{400,500,700,800}-normal.woff2` | Tajawal | 400, 500, 700, 800 |
+| `aref-ruqaa-arabic-700-normal.woff2` | Aref Ruqaa | 700 |
+
+`tokens/vizamore-tokens.css` declares the `@font-face` rules for all of them. All five families are free under the SIL Open Font License 1.1 (the files come from Fontsource); you can use, embed and print them, but not sell the font files on their own. For design tools, install the desktop versions from Google Fonts or Fontsource.
 
 ---
 
 ## 1. Nunito: the system font
 
-Nunito's rounded terminals feel friendly and approachable, which suits a consultancy that holds the traveller's hand. It does almost all of the work.
+A round, friendly sans at heavy weight does all the talking.
 
-**Weights in use:** 400 Regular, 600 SemiBold, 700 Bold, 800 ExtraBold (+ 400 Italic).
-Don't use 200/300 (too weak on Snowy White) or 900 (too heavy next to Charm).
+**Weights in use:** 400 body, 600 small labels and form labels, 700 buttons, 800 every heading (+ 400 italic).
 
-| Style | Size / line-height | Weight | Tracking | Notes |
-|---|---|---|---|---|
-| Display | 60–72 / 1.05 | 800 | -0.015em | Hero only, one per page |
-| H1 | 48 / 1.15 | 800 | -0.015em | One per page |
-| H2 | 36 / 1.15 | 800 | -0.015em | Section titles |
-| H3 | 30 / 1.3 | 700 | -0.015em | |
-| H4 | 24 / 1.3 | 700 | 0 | |
-| H5 / H6 | 20 / 18 | 700 | 0 | |
-| Lead | 20 / 1.75 | 400 | 0 | Intro paragraph, neutral-600 |
-| Body L | 18 / 1.6 | 400 | 0 | Long-form articles, guides |
-| Body | 16 / 1.6 | 400 | 0 | Default. **Never smaller than 16px on web** |
-| Small | 14 / 1.5 | 400–600 | 0 | Captions, helper text |
-| Button | 16 / 1 | 700 | 0 | Sentence case |
+| Role | Size | Weight | Leading | Tracking | Notes |
+|---|---|---|---|---|---|
+| Display | clamp(2.6rem, 1.2rem + 5.2vw, 5.6rem) | 800 | 1.02 | -0.025em | Page heroes |
+| Headline | clamp(2rem, 1.1rem + 2.8vw, 3.6rem) | 800 | 1.06 | -0.02em | Section headings |
+| Title | clamp(1.4rem, 1.1rem + 0.9vw, 1.9rem) | 800 | 1.2 | -0.015em | Card and sub-section headings |
+| Lead | clamp(1.0625rem, 0.95rem + 0.4vw, 1.3rem) | 400 | 1.65 | 0 | The one-paragraph promise under a heading; neutral-600, max 60ch |
+| Body | 16px | 400 | 1.6 | 0 | **The UI minimum. Never smaller on web** |
+| Prose | 17px | 400 | 1.75 | 0 | Articles and guides, 68ch measure, neutral-700 |
+| Button | 15.6 to 16px | 700 | 1 | 0 | Sentence case, no arrows |
 
-**Mobile:** reduce Display to 40–44, H1 to 36, H2 to 28, H3 to 24. Body stays at 16.
+All h1 to h4 default to 800, -0.015em, 1.12 leading and balanced wrapping. A heading that holds an accent word gets 1.2 leading.
 
 **Rules**
-- Use sentence case for headings and buttons. Don't set Nunito headings in all caps.
-- Keep body text to a maximum line length of about 68 characters.
-- Text color is Deep Sea `#0A1E2B`. Brand-colored headings use sky-700.
+- Sentence case for headings and buttons. No all-caps Nunito.
+- Text colour is Deep Sea `#0A1E2B`.
 - Use bold for emphasis. Italic is for titles of publications and foreign phrases only.
 
 ---
 
-## 2. Charm: the accent script
+## 2. Momo Trust Display: the accent
 
-Charm adds a handwritten, postcard-from-abroad warmth. It works because it's rare.
+One Momo Trust Display word, a touch wider and taller than Nunito, gives each heading its accent. The logo's wordmark is set in the same face, so the logo and the headings share a voice.
 
-**Weights:** 400 and 700. Prefer **700** on screen, because it holds up better at small sizes.
+**The Accent Word Rule**
+- **One accent word per heading,** in headings of 24px or larger. A short accent phrase is allowed when it names one thing: "Boarding pass", "10 years in travel", "Travel insurance".
+- **Set inside the Nunito heading at 1.04em,** weight 400 (its only weight) with `font-synthesis: none`, line-height 1. Momo's capitals stand 0.77em tall against Nunito's 0.72em, so at 1.04em they rise about a tenth above the words beside them. That lift is the accent.
+- **First letter capitalised:** the word reads as a proper noun ("and More", "a Visa"). Single words get `text-transform: capitalize`; phrases are capitalised in the source.
+- **Colour:** sky-700 on light grounds, Snowy White on dark. Only the home hero's word is coral: coral-700 in light mode, the full coral-500 in dark mode.
+- **Load with `font-display: block`:** one short invisible moment instead of a jump from the fallback.
+- **When headings animate in,** widen the line masks about 0.3em on each side so the taller word is never clipped while it rises.
 
-**Use it for**
-- One swapped word or short phrase inside a Nunito headline: *"Your next **adventure** starts here"*, with "adventure" in Charm.
-- Taglines and sign-offs: *"Travel, beautifully planned."*, *"Bon voyage!"*
-- Destination names on campaign artwork and social posts.
-- Personal touches: a consultant's signature on letters or thank-you cards.
-
-**Rules**
-- **One Charm moment per view** (one screen, slide, page or post).
-- **Maximum 6 words.** Never use it for sentences, paragraphs, lists, buttons, navigation, form labels, prices or legal text.
-- **Minimum size: 24px on screen, 18pt in print.** Set it at about 110–120% of the Nunito text beside it so the x-heights look balanced.
-- **Never in ALL CAPS** and never letter-spaced. Script letters are meant to join.
-- Colors: Sky Blue, Deep Sea, or Snowy White on Sky/Deep Sea/photography. On light sky tints (sky-50/100), use sky-600 instead of Sky Blue, which drops below 3:1 there. For coral Charm, use **coral-600 `#E0523D` on light backgrounds**, because Coral Red `#FD614B` is only 2.96:1 on Snowy White. Use **Coral Red on Deep Sea** (5.7:1).
-- Never put Charm and Signika in the same component (e.g. the same card or banner).
-- Never use it as the logo or a replacement wordmark.
+**Never**
+- In body copy, buttons, navigation, forms, prices or labels.
+- In headings smaller than 24px.
+- More than one per heading, or bolded (no synthetic bold).
+- Letter-spaced.
 
 ---
 
-## 3. Signika: tertiary, used cautiously
+## 3. Signika: the departures board
 
-Signika is a slightly condensed, very legible sans built for wayfinding. It's useful where Nunito's round shapes get too wide or too soft, but it shouldn't compete with Nunito.
+Data is set like a departures board. Signika is compact and tabular.
 
-**Weights:** 400 and 600 only.
+**The Departures Board Rule:** Signika is only for data: references, dates, prices, counts, statuses and tags, always with tabular figures (`font-variant-numeric: tabular-nums`). If it is not something you would read off a departures board, it is Nunito.
 
-**Use it for**
-- **Data and details:** itinerary tables, flight times, dates, durations, reference numbers.
-- **Figures:** prices, statistics, countdowns. Use `font-variant-numeric: tabular-nums`.
-- **Tags and chips:** "Visa assistance", "Family friendly", "Limited seats".
-- **Infographics and maps:** labels and legends.
+| Use | Style |
+|---|---|
+| **Label** (status cells, refs, fact labels, package meta) | 600, 13px, uppercase, 0.06em tracking, 1.2 leading |
+| **Figures** (prices, counts, stats) | 600, tabular figures, sized with the content |
+| **Meta lines** (flight times, dates, durations) | 400, 14px, neutral-600, tabular figures |
+| **Status cells** | See 03-style-rules.md: 32px departures-board cells that flip through glyphs when a status changes |
 
 **Rules**
-- **No more than about 10% of the text on any page.** If you're reaching for it in a paragraph, use Nunito.
-- **Never for headlines larger than H5**, and never for body paragraphs.
+- **No more than about 10% of the text on any page.**
+- **Never for headlines or body paragraphs.**
 - **Never in buttons or navigation.** Those are Nunito.
-- **Never next to Charm** in the same component.
-- **No eyebrow labels.** Don't put a small uppercase label (like "CURATED JOURNEYS") above a heading. The heading carries itself; if the words matter, work them into the heading or the intro text.
+- **No eyebrow labels.** Don't put a small uppercase label (like "CURATED JOURNEYS") above a heading. Labels sit beside or inside data, never above a heading. The heading leads; context goes after it.
 - When in doubt, use Nunito.
+
+---
+
+## 4. Arabic pages (/ar)
+
+- **Tajawal** for text and headings: no letter-spacing (tracking breaks letter joins), 1.38 leading on headings, 1.75 on body.
+- **Aref Ruqaa 700** for the accent word in place of Momo Trust Display, at 1.12em, line-height 1.25, no capitalisation.
+- **Western digits** (0 to 9).
+- Latin words inside Arabic text fall through to Nunito, Momo Trust Display and Signika.
+- Layouts mirror; use logical properties (start/end), never left/right.
 
 ---
 
@@ -100,24 +108,25 @@ Signika is a slightly condensed, very legible sans built for wayfinding. It's us
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│ Your next adventure starts here     ← Nunito 800, 48, Deep Sea
-│                     ^^^^^^^^^        "adventure" in Charm 700, Sky Blue
-│ We plan every detail so you can     ← Nunito 400, 20, neutral-600
+│ Your next Adventure starts here     ← Nunito 800, Headline, Deep Sea
+│           ^^^^^^^^^                    "Adventure" in Momo Trust Display, 1.04em, sky-700
+│ We plan every detail so you can     ← Nunito 400, Lead, neutral-600
 │ simply enjoy the journey.
-│ [ Book a consultation ]             ← Nunito 700, 16, coral button
+│ [ Get info ]                        ← Nunito 700, coral enquiry button, Deep Sea label
 └──────────────────────────────────────────────────────────┘
 ```
 
 ```
-┌───────────── Itinerary card ─────────────┐
-│ Kyoto & Osaka                 ← Nunito 700, 24
-│ 7 NIGHTS · MAR 12–19          ← Signika 600, 12, UPPERCASE, neutral-600
+┌───────────── Package card ───────────────┐
+│ [photo]                                   ← details sit below the photo, never on it
+│ Kyoto & Osaka                 ← Nunito 800, Title
+│ 7 NIGHTS · MAR 12–19          ← Signika 600, 13, uppercase, 0.06em, neutral-600
 │ Temples, tea houses and …     ← Nunito 400, 16
-│ From  $2,450                  ← "From" Nunito 14 / price Signika 600 24
+│ From  AED 0,000               ← "From" Nunito 14 / price Signika 600 tabular
 └──────────────────────────────────────────┘
 ```
 
 ## Fallback stacks
-- Nunito → `"Segoe UI", system-ui, -apple-system, Roboto, sans-serif`
-- Charm → `"Segoe Script", "Brush Script MT", cursive`. In emails, where web fonts often fail, **render Charm as an image** with alt text instead of relying on the fallback.
-- Signika → `Nunito, "Segoe UI", system-ui, sans-serif`
+- Nunito → `Tajawal, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif`
+- Momo Trust Display → `"Aref Ruqaa", "Arial Black", system-ui, sans-serif`. In emails, where web fonts often fail, render the accent word as an image with alt text, or let the whole heading fall back to Nunito 800.
+- Signika → `Nunito, Tajawal, "Segoe UI", system-ui, sans-serif`

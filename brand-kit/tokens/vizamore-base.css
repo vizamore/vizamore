@@ -1,6 +1,7 @@
 /* ==========================================================================
-   VIZAMORE — Base styles & brand primitives
+   VIZAMORE: Base styles & brand primitives
    Requires vizamore-tokens.css to be loaded first.
+   Mirrors the website (apps/web globals.css and @vizamore/ui).
    ========================================================================== */
 
 html { -webkit-text-size-adjust: 100%; }
@@ -16,44 +17,71 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ---------- Headings: always Nunito ---------- */
+/* ---------- Headings: always Nunito 800 ---------- */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--vz-font-primary);
+  font-weight: var(--vz-weight-extrabold);
   color: var(--vz-color-heading);
+  line-height: var(--vz-leading-tight);
+  letter-spacing: var(--vz-tracking-tight);
   margin: 0 0 var(--vz-space-4);
   text-wrap: balance;
 }
-h1 { font-size: var(--vz-text-4xl); font-weight: var(--vz-weight-extrabold); line-height: var(--vz-leading-tight); letter-spacing: var(--vz-tracking-tight); }
-h2 { font-size: var(--vz-text-3xl); font-weight: var(--vz-weight-extrabold); line-height: var(--vz-leading-tight); letter-spacing: var(--vz-tracking-tight); }
-h3 { font-size: var(--vz-text-2xl); font-weight: var(--vz-weight-bold);      line-height: var(--vz-leading-snug);  letter-spacing: var(--vz-tracking-tight); }
-h4 { font-size: var(--vz-text-xl);  font-weight: var(--vz-weight-bold);      line-height: var(--vz-leading-snug); }
-h5 { font-size: var(--vz-text-lg);  font-weight: var(--vz-weight-bold);      line-height: var(--vz-leading-snug); }
-h6 { font-size: var(--vz-text-md);  font-weight: var(--vz-weight-bold);      line-height: var(--vz-leading-snug); }
+.vz-display  { font-size: var(--vz-type-display);  line-height: var(--vz-leading-display); letter-spacing: var(--vz-tracking-display); }
+.vz-headline { font-size: var(--vz-type-headline); line-height: 1.06; letter-spacing: -0.02em; }
+.vz-title    { font-size: var(--vz-type-title);    line-height: 1.2; }
+h1 { font-size: var(--vz-type-headline); }
+h2 { font-size: var(--vz-type-headline); line-height: 1.06; letter-spacing: -0.02em; }
+h3 { font-size: var(--vz-type-title); line-height: 1.2; }
+h4 { font-size: var(--vz-text-xl); }
+h5 { font-size: var(--vz-text-lg); }
+h6 { font-size: var(--vz-text-md); }
+/* A heading that holds an accent word gets more leading so the taller letters never touch */
+:is(h1, h2, h3, .vz-display, .vz-headline, .vz-title):has(.vz-accent) { line-height: var(--vz-leading-accent); }
 
 p { margin: 0 0 var(--vz-space-4); max-width: var(--vz-measure); }
-.vz-lead { font-size: var(--vz-text-lg); color: var(--vz-color-text-muted); line-height: var(--vz-leading-relaxed); }
+.vz-lead { font-size: var(--vz-type-lead); line-height: 1.65; color: var(--vz-color-text-muted); max-width: var(--vz-measure-lead); }
+.vz-prose { font-size: var(--vz-text-prose); line-height: var(--vz-leading-relaxed); max-width: var(--vz-measure); }
 
-a { color: var(--vz-color-link); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a { color: var(--vz-color-link); text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
 a:hover { color: var(--vz-color-link-hover); }
 
 :focus-visible { outline: none; box-shadow: var(--vz-focus-ring); border-radius: var(--vz-radius-sm); }
 
-/* ---------- Charm: accent font (short flourishes only, ≥ 24px) ---------- */
+/* ---------- The accent word: Momo Trust Display, one per heading (24px+) ---------- */
 .vz-accent {
   font-family: var(--vz-font-accent);
-  font-weight: var(--vz-weight-bold);
-  font-size: max(1.5rem, 1.15em);   /* scales with the heading it sits in, never below 24px */
+  font-weight: 400;          /* its only weight */
+  font-synthesis: none;      /* never a fake bold */
+  font-size: var(--vz-accent-size);
+  line-height: 1;
   letter-spacing: 0;
-  text-transform: none;
-  /* line-height inherits: tight inside headings, roomy on its own. Charm's tall loops need it */
+  padding-inline: 0.02em;
+  text-transform: capitalize;  /* reads as a proper noun: "and More", "a Visa" */
+  color: var(--vz-color-accent-word);
 }
-.vz-accent--sky   { color: var(--vz-sky-500); }   /* use only at ≥ 24px bold / display sizes */
-.vz-accent--coral { color: var(--vz-coral-600); } /* 3.8:1 on Snowy White (large text). Coral-500 is 2.96:1 there, so it fails */
-.vz-inverse .vz-accent--coral,
-[data-vz-theme="dark"] .vz-accent--coral { color: var(--vz-coral-500); } /* 5.7:1 on Deep Sea */
+/* A short accent phrase ("Boarding pass") is capitalised in the source instead */
+.vz-accent--phrase { text-transform: none; }
+/* Only the home hero's accent word is coral */
+.vz-accent--hero { color: var(--vz-color-accent-strong); }
+.vz-inverse .vz-accent { color: var(--vz-snowy-white); }
 
-/* ---------- Signika: tertiary font (labels, data, meta — cautiously) ---------- */
-/* No eyebrow/kicker labels above headings: headings stand on their own. */
+/* Arabic pages: Tajawal text, Aref Ruqaa accent, no tracking, more leading */
+:lang(ar) body, body:lang(ar) { font-family: var(--vz-font-primary-ar); }
+:lang(ar) :is(h1, h2, h3, h4, h5, h6) { letter-spacing: 0; line-height: 1.38; }
+:lang(ar) p { line-height: var(--vz-leading-relaxed); }
+:lang(ar) .vz-accent { font-family: var(--vz-font-accent-ar); font-weight: 700; font-size: 1.12em; line-height: 1.25; text-transform: none; padding-inline: 0.06em; }
+
+/* ---------- Signika: data only (the departures board) ---------- */
+.vz-label {
+  font-family: var(--vz-font-meta);
+  font-weight: var(--vz-weight-semibold);
+  font-size: var(--vz-type-label);
+  line-height: 1.2;
+  letter-spacing: var(--vz-tracking-wide);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
 .vz-meta {
   font-family: var(--vz-font-meta);
   font-size: var(--vz-text-sm);
@@ -65,31 +93,62 @@ a:hover { color: var(--vz-color-link-hover); }
   font-weight: var(--vz-weight-semibold);
   font-variant-numeric: tabular-nums;
 }
+/* No eyebrow/kicker labels above headings: headings stand on their own. */
 
-/* ---------- Buttons ---------- */
+/* ---------- Buttons: Nunito 700 on a full pill, no arrows ---------- */
 .vz-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--vz-space-2);
-  min-height: 48px; padding: 0 var(--vz-space-5);
+  height: 48px; padding: 0 var(--vz-space-5);
   border: 2px solid transparent; border-radius: var(--vz-radius-pill);
-  font-family: var(--vz-font-primary); font-size: var(--vz-text-base); font-weight: var(--vz-weight-bold);
-  line-height: 1; text-decoration: none; cursor: pointer;
-  transition: background-color var(--vz-duration-fast) var(--vz-ease-out),
-              transform var(--vz-duration-fast) var(--vz-ease-out),
-              box-shadow var(--vz-duration-base) var(--vz-ease-out);
+  font-family: var(--vz-font-primary); font-size: 0.975rem; font-weight: var(--vz-weight-bold);
+  line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color 200ms var(--vz-ease-out), color 200ms var(--vz-ease-out),
+              box-shadow 200ms var(--vz-ease-out), transform 200ms var(--vz-ease-out);
 }
-.vz-btn:active { transform: translateY(1px); }
+.vz-btn:active { transform: scale(0.98); }
+.vz-btn--sm { height: 44px; padding: 0 var(--vz-space-4); font-size: 0.95rem; }
+.vz-btn--lg { height: 52px; padding: 0 var(--vz-space-5); font-size: 1rem; }
+.vz-btn[disabled], .vz-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 
-/* Primary — Sky (default action) */
+/* Enquiry: coral, Deep Sea label, warm glow. ONLY for enquiry actions ("Get info"). */
+.vz-btn--enquiry, .vz-btn--accent { background: var(--vz-color-enquiry); color: var(--vz-color-enquiry-on); box-shadow: var(--vz-shadow-enquiry); }
+.vz-btn--enquiry:hover, .vz-btn--accent:hover { background: var(--vz-color-enquiry-hover); color: var(--vz-color-enquiry-on); }
+
+/* Primary: the default action everywhere coral is not */
 .vz-btn--primary { background: var(--vz-color-primary); color: var(--vz-color-primary-on); }
 .vz-btn--primary:hover { background: var(--vz-color-primary-hover); color: var(--vz-color-primary-on); }
 
-/* Accent — Coral (ONE per screen: the conversion action, e.g. "Book a consultation") */
-.vz-btn--accent { background: var(--vz-color-accent); color: var(--vz-color-accent-on); box-shadow: var(--vz-shadow-md); }
-.vz-btn--accent:hover { background: var(--vz-color-accent-hover); color: var(--vz-color-accent-on); }
+/* Dark: Deep Sea pill ("Talk to us", segmented selections) */
+.vz-btn--dark { background: var(--vz-deep-sea); color: var(--vz-snowy-white); }
+.vz-btn--dark:hover { background: var(--vz-neutral-800); color: var(--vz-snowy-white); }
 
-/* Secondary — outline */
+/* Secondary: outline */
 .vz-btn--secondary { background: transparent; color: var(--vz-sky-700); border-color: var(--vz-sky-600); }
 .vz-btn--secondary:hover { background: var(--vz-sky-50); color: var(--vz-sky-800); }
+
+/* Ghost: label only */
+.vz-btn--ghost { background: transparent; color: var(--vz-sky-700); }
+.vz-btn--ghost:hover { background: var(--vz-sky-50); }
+
+/* On dark bands */
+.vz-btn--on-dark { background: transparent; color: var(--vz-snowy-white); border-color: rgba(254, 253, 254, 0.7); }
+.vz-btn--on-dark:hover { background: rgba(254, 253, 254, 0.1); }
+
+/* ---------- Glass: navigation, controls, sheets, the enquiry bar ---------- */
+.vz-glass {
+  background: var(--vz-glass-fill);
+  -webkit-backdrop-filter: blur(var(--vz-glass-blur)) saturate(var(--vz-glass-saturate));
+  backdrop-filter: blur(var(--vz-glass-blur)) saturate(var(--vz-glass-saturate));
+  border: 1px solid var(--vz-glass-edge);
+  box-shadow: var(--vz-glass-shadow);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .vz-glass { background: var(--vz-glass-fill-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Toggles and tabs give slightly while pressed and spring back */
+.vz-press { transition: transform var(--vz-duration-spring) var(--vz-ease-spring); }
+.vz-press:active { transform: scale(0.95); transition-duration: 110ms; }
 
 /* ---------- Cards ---------- */
 .vz-card {
@@ -100,13 +159,25 @@ a:hover { color: var(--vz-color-link-hover); }
   padding: var(--vz-space-5);
 }
 
-/* ---------- Tags / chips ---------- */
+/* ---------- Tags and status cells (Signika) ---------- */
 .vz-tag {
   display: inline-flex; align-items: center; gap: var(--vz-space-1);
   padding: var(--vz-space-1) var(--vz-space-3);
   border-radius: var(--vz-radius-pill);
   font-family: var(--vz-font-meta); font-size: var(--vz-text-xs); font-weight: var(--vz-weight-semibold);
-  letter-spacing: 0.04em; text-transform: uppercase;
+  letter-spacing: var(--vz-tracking-wide); text-transform: uppercase;
   background: var(--vz-sky-50); color: var(--vz-sky-800);
 }
-.vz-tag--coral { background: var(--vz-coral-50); color: var(--vz-coral-800); }
+/* A departures-board cell: 32px, 6px corners, a small leading dot */
+.vz-status {
+  display: inline-flex; align-items: center; gap: var(--vz-space-2);
+  height: 32px; padding: 0 10px; border-radius: var(--vz-radius-sm);
+  font-family: var(--vz-font-meta); font-size: var(--vz-type-label); font-weight: var(--vz-weight-semibold);
+  letter-spacing: var(--vz-tracking-wide); text-transform: uppercase; font-variant-numeric: tabular-nums;
+  background: var(--vz-neutral-100); color: var(--vz-neutral-800);
+}
+.vz-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.vz-status--info     { background: var(--vz-sky-100); color: var(--vz-sky-800); }
+.vz-status--progress { background: var(--vz-sky-600); color: var(--vz-snowy-white); }
+.vz-status--success  { background: var(--vz-success-bg); color: var(--vz-success); }
+.vz-status--attention { background: var(--vz-warning-bg); color: var(--vz-warning); }

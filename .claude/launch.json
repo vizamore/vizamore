@@ -50,6 +50,15 @@
       "port": 5179
     },
     {
+      "name": "brand-kit",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "brand-kit/serve.js",
+        "5180"
+      ],
+      "port": 5180
+    },
+    {
       "name": "review-build",
       "runtimeExecutable": "py",
       "runtimeArgs": [
