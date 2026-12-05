@@ -56,7 +56,7 @@ A feature is done when its rows below pass, the docs it touches are updated, and
 - [ ] On the server: OTP email lands in Gmail and Outlook inboxes with SPF, DKIM and DMARC passing.
 
 ## Design and quality
-- [x] Brand colours and fonts only (Tailwind default palette removed); filled coral only on enquiry buttons (Deep Sea text); one Charm word per heading, 24 px or larger; filled icons.
+- [x] Brand colours and fonts only (Tailwind default palette removed); filled coral only on enquiry buttons (Deep Sea text); one Momo Trust Display accent word per heading, in headings of 24 px or larger; filled icons.
 - [x] Text on glass meets 4.5:1; glass turns opaque under reduced transparency; motion stops under reduced motion.
 - [x] Nothing scrolls sideways on any page width (home checked at 1440, 1366 and 390: no horizontal overflow); card details sit below photos.
 - [x] The hero keeps the traveller clear at short window heights (1366x640 checked); the header lives in the frame's top edge and floats once you scroll; the phone tab bar is always visible and the page reserves its height (footer ends at the bar).
@@ -74,4 +74,6 @@ A feature is done when its rows below pass, the docs it touches are updated, and
 - [ ] A native Arabic speaker has reviewed the Arabic copy.
 - [x] Light mode is the default (even on a device set to dark); dark mode is opt-in with the header toggle, survives a reload and has no light flash on load (e2e/i18n.spec.ts).
 - [x] A visa or tour page's enquiry form always shows that page's destination, even after a different one was picked on another page (e2e/i18n.spec.ts).
-- [x] Charm accent words are never clipped while headings reveal, and headings with a Charm word have room above and below.
+- [x] Switching pages from the phone dock or the header slides the selected pill sideways only, even after scrolling.
+- [x] Changing theme or language reveals the new page in a ripple from the toggle (instant under reduced motion); switching language keeps the chosen theme.
+- [x] Accent words are never clipped while headings reveal, and headings with an accent word have room above and below.

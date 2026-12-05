@@ -30,4 +30,4 @@
 
 Arabic: Tajawal (400/500/700/800) and Aref Ruqaa 700, Arabic subsets from @fontsource, loaded only when Arabic text renders (`preload: false`) and placed first in the font stacks on `/ar` pages. Languages are a `[lang]` route segment plus `src/i18n` (no i18n library): `tr()`/`useTr()` keep both languages side by side in each component.
 
-Fonts: Nunito (variable), Charm 700 and Signika (variable) self-hosted with `next/font/local` from `src/app/fonts/` in each app (woff2 files taken from @fontsource, SIL Open Font License), so a build never depends on reaching Google Fonts (when it couldn't, `next/font/google` quietly fell back to Arial); the Roundcube skin ships Nunito woff2 files so webmail works without outbound font requests.
+Fonts: Nunito (variable), Momo Trust Display 400 and Signika (variable) self-hosted with `next/font/local` from `src/app/fonts/` in each app (woff2 files taken from @fontsource, SIL Open Font License), so a build never depends on reaching Google Fonts (when it couldn't, `next/font/google` quietly fell back to Arial); the Roundcube skin ships Nunito woff2 files so webmail works without outbound font requests.

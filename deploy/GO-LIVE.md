@@ -6,7 +6,7 @@ One Ubuntu VPS runs everything: iRedMail (Postfix, Dovecot, Roundcube, PostgreSQ
 
 - OVH VPS, **Ubuntu 24.04 LTS** (iRedMail 1.8's supported release), 4 vCPU, 8 GB RAM, 160 GB disk.
 - Hostname: `mail.vizamore.com`. Timezone: `timedatectl set-timezone Asia/Dubai`.
-- In the OVH panel: set the **reverse DNS (PTR)** of the IPv4 and IPv6 to `mail.vizamore.com`, and ask OVH to **unblock outbound port 25** if it's blocked for your range.
+- In the OVH panel: set the **reverse DNS (PTR)** of the IPv4 and IPv6 to `mail.vizamore.com`, and ask OVH to **unblock outbound port 25** if it's blocked for your range. If the host won't open port 25 (Oracle Cloud, DigitalOcean, Vultr and new Hetzner servers block it), follow **3a** to send through a relay instead.
 - Firewall: `ufw allow 22,25,80,443,465,587,993/tcp && ufw enable`.
 
 ## 2. DNS (at the registrar)
@@ -19,7 +19,7 @@ One Ubuntu VPS runs everything: iRedMail (Postfix, Dovecot, Roundcube, PostgreSQ
 | TXT | `dkim._domainkey` | from `amavisd showkeys` after step 3 |
 | TXT | `_dmarc` | `v=DMARC1; p=quarantine; rua=mailto:dmarc@vizamore.com; adkim=s; aspf=s` |
 
-Start DMARC at `p=none` for two weeks if you want reports before enforcing.
+Start DMARC at `p=none` for two weeks if you want reports before enforcing. Sending through a relay (3a) adds the relay to the SPF record and adds its own DNS records.
 
 ## 3. iRedMail with the PostgreSQL backend
 
@@ -34,6 +34,41 @@ In the installer pick: storage `/var/vmail`, web server **Nginx**, backend **Pos
 Then publish the DKIM key: `amavisd -c /etc/amavisd/amavisd.conf showkeys` and add the TXT record from step 2.
 
 **PHP 8.5 and Roundcube:** if webmail shows error 500 with `Cannot redeclare function array_first()`, Roundcube's bootstrap predates PHP 8.5's built-in `array_first`. Wrap the function in `/opt/www/roundcubemail/program/lib/Roundcube/bootstrap.php` in `if (!function_exists('array_first')) { ... }` (same for `array_last`), and re-apply after Roundcube updates. Ubuntu 24.04 ships PHP 8.3, which doesn't have this problem.
+
+## 3a. Sending through a relay (only when outbound port 25 is blocked)
+
+Receiving still works without outbound port 25: other servers deliver to the MX on **inbound** port 25, so keep it open in the host's network rules (on Oracle Cloud, the subnet's security list) as well as `ufw`. Only outgoing mail changes. Postfix hands every message for an outside address to a relay service on port 587, and the relay delivers it from its own well-known addresses. Local delivery between vizamore.com mailboxes, Roundcube, the portal's mailbox screens and the app's own mail (nodemailer to Postfix on `127.0.0.1:587`, step 7) stay exactly as they are. The server's own PTR record stops mattering for delivery.
+
+**Pick a relay** that accepts ordinary person-to-person mail (staff write from Roundcube, not only automated messages) and check its current free allowance: Oracle Cloud Email Delivery, Amazon SES, Brevo, Mailjet and SMTP2GO all offer SMTP relay on port 587. Prefer one that verifies the **whole domain**. Some, Oracle's among them, approve senders one address at a time; then every mailbox that sends outside must be added there first.
+
+**At the relay:**
+1. Add and verify `vizamore.com`, then publish the DNS records it asks for: its DKIM records and, if it offers one, a custom bounce (MAIL FROM) subdomain.
+2. Turn **off** open and click tracking. Tracking rewrites the message body, which breaks the DKIM signature iRedMail adds.
+3. Create SMTP credentials and note the SMTP host it gives you.
+
+**DNS:** add the relay's SPF include to the record from step 2, for example `v=spf1 mx include:<relay's SPF host> -all`, using the exact value from the relay's setup page. Keep the iRedMail DKIM record. It still signs every message as `d=vizamore.com`, and that's what lets strict DMARC (`adkim=s`) pass whatever bounce address the relay uses.
+
+**Postfix** (replace the host and credentials with the relay's):
+
+```bash
+cat > /etc/postfix/sasl_passwd <<'EOF'
+[smtp.relay.example]:587 SMTP_USERNAME:SMTP_PASSWORD
+EOF
+chmod 600 /etc/postfix/sasl_passwd && postmap /etc/postfix/sasl_passwd
+
+postconf -e 'relayhost = [smtp.relay.example]:587' \
+  'smtp_sasl_auth_enable = yes' \
+  'smtp_sasl_password_maps = hash:/etc/postfix/sasl_passwd' \
+  'smtp_sasl_security_options = noanonymous' \
+  'smtp_sasl_tls_security_options = noanonymous' \
+  'smtp_tls_security_level = encrypt' \
+  'smtp_tls_CAfile = /etc/ssl/certs/ca-certificates.crt'
+systemctl reload postfix
+```
+
+The square brackets stop Postfix looking up MX records for the relay host. `relayhost` covers only mail for outside domains, because iRedMail delivers its own domains through Dovecot, and Amavis still scans and DKIM-signs before the relay sees anything.
+
+**Test:** send a message from Roundcube to an outside inbox, then run `grep 'relay=smtp.relay.example' /var/log/mail.log | tail -3` and look for `status=sent`. `postqueue -p` lists anything stuck. In the received message's source, check `spf=pass`, `dkim=pass` (`d=vizamore.com`) and `dmarc=pass`. If the relay rejects the sender, that address isn't verified there yet.
 
 ## 4. Node.js and the app user
 
@@ -175,6 +210,7 @@ Copy `/var/backups/vizamore` and `/var/vmail/backup` off the server (OVH backup 
 - [ ] `https://vizamore.com` loads; an enquiry arrives in **Leads** and the alert reaches sales@.
 - [ ] Signup after an enquiry: the code arrives at an outside inbox (Gmail, Outlook) in the inbox, not spam. Open the message source and check `spf=pass`, `dkim=pass`, `dmarc=pass`.
 - [ ] mail-tester.com scores 9/10 or better for a message from a staff mailbox.
+- [ ] Mail from outside (Gmail, Outlook) reaches a staff mailbox. With a relay (3a), this proves inbound port 25 is open.
 - [ ] `https://team.vizamore.com` signs in; each role sees only its pages.
 - [ ] Webmail: an org-locked setting is hidden from a user's Settings; the signature appears in a new message.
 - [ ] `/uploads/cv/...` returns 404 publicly; CVs download from the portal only.

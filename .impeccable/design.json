@@ -419,7 +419,7 @@
         "purpose": "UI text at 16px minimum; prose 17px at 1.75 on a 68ch measure."
       },
       "script": {
-        "displayName": "Charm Word",
+        "displayName": "Accent Word",
         "purpose": "One word per view inside a Nunito heading, 24px or larger, Action Sky."
       },
       "label": {
@@ -642,12 +642,12 @@
       "css": ".ds-nav{display:flex;flex-direction:column;gap:4px;width:240px;padding:12px;border-radius:20px;background:rgba(254,253,254,.84);box-shadow:0 1px 0 rgba(255,255,255,.75) inset,0 18px 44px -12px rgba(10,30,43,.22),0 4px 12px rgba(10,30,43,.06);}.ds-nav-item{display:flex;align-items:center;height:44px;padding:0 14px;border-radius:12px;font-family:var(--font-sans, Nunito, 'Segoe UI', system-ui, sans-serif);font-weight:600;font-size:16px;color:#0a1e2b;text-decoration:none;transition:background-color .15s;}.ds-nav-item:hover{background:#eef7fb;}.ds-nav-item:focus-visible{box-shadow:0 0 0 3px #fefdfe,0 0 0 5px #0593c6;outline:none;}.ds-nav-item.is-active{background:#0a1e2b;color:#fefdfe;font-weight:700;}"
     },
     {
-      "name": "Display with Charm Word",
+      "name": "Display with Accent Word",
       "kind": "custom",
       "refersTo": "display",
-      "description": "Nunito 800 heading carrying the view's one Charm word.",
+      "description": "Nunito 800 heading carrying the view's one accent word.",
       "html": "<h1 class=\"ds-display\">Holidays, Visas and <span class=\"ds-charm\">more</span></h1>",
-      "css": ".ds-display{margin:0;font-family:var(--font-sans, Nunito, 'Segoe UI', system-ui, sans-serif);font-weight:800;font-size:56px;line-height:1.02;letter-spacing:-.025em;color:#0a1e2b;}.ds-charm{font-family:var(--font-script, Charm, 'Segoe Script', cursive);font-weight:700;font-size:1.16em;line-height:.9;letter-spacing:0;color:#067eaa;}"
+      "css": ".ds-display{margin:0;font-family:var(--font-sans, Nunito, 'Segoe UI', system-ui, sans-serif);font-weight:800;font-size:56px;line-height:1.02;letter-spacing:-.025em;color:#0a1e2b;}.ds-charm{font-family:var(--font-script, Momo Trust Display, 'Arial Black', sans-serif);font-weight:400;font-size:1.04em;line-height:1;letter-spacing:0;color:#067eaa;}"
     },
     {
       "name": "Hero Frame",
@@ -660,19 +660,19 @@
   ],
   "narrative": {
     "northStar": "The Concourse Glass Wall",
-    "overview": "Vizamore is an airport terminal seen through its curtain wall. The public site sits on sky (a Sky Tint ground with slow sky-family light), the photography is framed by a white rounded border like a window in that wall, and the things you act on are frosted panels and white cards floating in front. Coral is the colour of the suitcase: the enquiry buttons and small accents (icon chips, dots, the Charm word in a heading) carry it. Everything else is cool and legible.\n\nThe same world runs at two volumes. The public site (a Persuade surface) is lit and visa-first: the hero photo runs edge to edge under an inset white frame whose top edge holds the navigation, every collection is a grid you read by scrolling down (never sideways), a dotted flight path is the continuous thread, and headings rise line by line. The staff portal (an Operate surface) is the operations desk behind the same wall: glass only on the sidebar, top bar, sheets and dialogs, content on opaque white cards, and the faint blob field visible only around the navigation. The webmail skin carries the palette and Nunito into Roundcube and stops there.\n\nData is set like a departures board. References, dates, prices, counts and statuses are Signika with tabular figures; status chips are departures-board cells that flip through glyphs (split-flap) when a status changes. Customers and staff read the same status vocabulary.",
+    "overview": "Vizamore is an airport terminal seen through its curtain wall. The public site sits on sky (a Sky Tint ground with slow sky-family light), the photography is framed by a white rounded border like a window in that wall, and the things you act on are frosted panels and white cards floating in front. Coral is the colour of the suitcase: the enquiry buttons and small accents (icon chips, dots, the accent word in a heading) carry it. Everything else is cool and legible.\n\nThe same world runs at two volumes. The public site (a Persuade surface) is lit and visa-first: the hero photo runs edge to edge under an inset white frame whose top edge holds the navigation, every collection is a grid you read by scrolling down (never sideways), a dotted flight path is the continuous thread, and headings rise line by line. The staff portal (an Operate surface) is the operations desk behind the same wall: glass only on the sidebar, top bar, sheets and dialogs, content on opaque white cards, and the faint blob field visible only around the navigation. The webmail skin carries the palette and Nunito into Roundcube and stops there.\n\nData is set like a departures board. References, dates, prices, counts and statuses are Signika with tabular figures; status chips are departures-board cells that flip through glyphs (split-flap) when a status changes. Customers and staff read the same status vocabulary.",
     "keyCharacteristics": [
       "Snowy White ground, Deep Sea text, sky-family light; Tailwind's default palette is cleared so only brand colours exist.",
       "Liquid glass on the navigation, controls, sheets and the enquiry bar, never on plain reading content.",
       "A white rounded frame over full-bleed photography in the hero. No fluted glass; the floating bars and selected pills are liquid glass that refracts what passes under its rim.",
-      "Nunito everywhere at 800 for headings, one Charm word per heading, Signika only for data. Filled icons (Phosphor fill; bold for small glyphs).",
+      "Nunito everywhere at 800 for headings, one accent word per heading, Signika only for data. Filled icons (Phosphor fill; bold for small glyphs).",
       "Pills for actions and chips; a 12 / 20 / 32 radius ladder for cards, sheets and frames.",
       "Shadows always tinted with Deep Sea, never black."
     ],
     "rules": [
       {
         "name": "The Suitcase Rule",
-        "body": "Coral marks the way to enquire: filled coral buttons are for enquiry actions only, always with Deep Sea text. Beyond that, coral is used sparingly, only where attention is the point (the hero word, unread counts, the saved heart). Icons, icon chips, dots, edges and Charm words are Sky; coral text in body copy is never used.",
+        "body": "Coral marks the way to enquire: filled coral buttons are for enquiry actions only, always with Deep Sea text. Beyond that, coral is used sparingly, only where attention is the point (the hero word, unread counts, the saved heart). Icons, icon chips, dots, edges and accent words are Sky; coral text in body copy is never used.",
         "section": "colors"
       },
       {
@@ -686,8 +686,8 @@
         "section": "colors"
       },
       {
-        "name": "The Charm Word Rule",
-        "body": "One Charm word per heading, at 24px or larger, set inside a Nunito heading at about 115% of its size, first letter capitalised (`.charm` applies `text-transform: capitalize`; a short accent phrase such as \"Boarding pass\", \"10 years in travel\" or \"Travel insurance\" adds `normal-case` and is capitalised in the source). Sky-700 on light grounds, snow on dark; only the hero's \"More\" is coral-700. Never body copy.",
+        "name": "The Accent Word Rule",
+        "body": "One Momo Trust Display word per heading, in headings of 24px or larger, set inside a Nunito heading at 1.04em, first letter capitalised (`.charm` applies `text-transform: capitalize`; a short accent phrase such as \"Boarding pass\", \"10 years in travel\" or \"Travel insurance\" adds `normal-case` and is capitalised in the source). Sky-700 on light grounds, snow on dark; only the hero's \"More\" is coral-700. Never body copy.",
         "section": "typography"
       },
       {
@@ -733,7 +733,7 @@
       "Do use the themed select (`NativeSelect` / `Select` in `@vizamore/ui`): a rounded pill trigger and a rounded snow list with a check on the chosen row. No browser-default dropdowns.",
       "Do show social links as their brand logos (Phosphor fill) in round buttons.",
       "Do set refs, dates, prices, counts and statuses in Signika with tabular figures, and statuses as board cells.",
-      "Do put one Charm word in each section heading, 24px or larger.",
+      "Do put one Momo Trust Display accent word in each section heading of 24px or larger.",
       "Do keep glass to navigation, controls, sheets, the enquiry bar and the dark visa plates, with text at 4.5:1 or better.",
       "Do ship the opaque reduced-transparency fallback with every glass surface.",
       "Do honour `prefers-reduced-motion` and `prefers-reduced-transparency` everywhere.",
@@ -745,7 +745,7 @@
       "Don't use coral for errors, or put white text on coral.",
       "Don't scroll anything sideways; collections are grids you read by scrolling down.",
       "Don't put card details on top of a photo; they go below it.",
-      "Don't use Charm for more than a short phrase, or below 24px.",
+      "Don't use the accent font for more than a short phrase, or in headings below 24px.",
       "Don't use Tailwind default colours or off-token hex values.",
       "Don't lay plain reading content (articles, address blocks, long lists) on glass."
     ]

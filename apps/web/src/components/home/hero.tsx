@@ -138,7 +138,8 @@ export function Hero() {
               priority
               sizes="100vw"
               quality={80}
-              className="object-cover object-[74%_38%] rtl:-scale-x-100"
+              // Not mirrored on Arabic pages: on phones no text sits over the photo.
+              className="object-cover object-[74%_38%]"
             />
           </div>
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(160deg,rgba(130,201,227,0.3),rgba(180,223,238,0.12))] mix-blend-multiply" />
@@ -158,7 +159,8 @@ export function Hero() {
             listenToRequests
             heading={
               <h2 className="mb-4 text-[1.6rem] font-extrabold leading-tight">
-                {t("Where do you", "إلى أين")} <span className="charm text-sky-700">{t("want", "تحب")}</span> {t("to go?", "أن تسافر؟")}
+                {t("Where do you want to", "إلى أين تحب أن")} <span className="charm text-sky-700">{t("go", "تسافر")}</span>
+                {t("?", "؟")}
               </h2>
             }
           />

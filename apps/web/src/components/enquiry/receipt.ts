@@ -103,8 +103,10 @@ export async function downloadEnquiryReceipt(opts: { ref: string; summary: strin
 
   const sans = fontVar("--font-nunito", fontVar("--font-tajawal", "'Segoe UI', Arial, sans-serif"));
   const data = fontVar("--font-signika", sans);
-  const script = fontVar("--font-charm", fontVar("--font-ruqaa", "cursive"));
-  await Promise.all([`800 64px ${sans}`, `600 30px ${sans}`, `400 30px ${sans}`, `600 72px ${data}`, `700 76px ${script}`].map((f) => document.fonts.load(f).catch(() => undefined)));
+  // The accent word: Momo Trust Display in English, Aref Ruqaa in Arabic.
+  const script = ar ? fontVar("--font-ruqaa", "serif") : fontVar("--font-momo", "'Arial Black', sans-serif");
+  const scriptFont = ar ? `700 76px ${script}` : `400 68px ${script}`;
+  await Promise.all([`800 64px ${sans}`, `600 30px ${sans}`, `400 30px ${sans}`, `600 72px ${data}`, scriptFont].map((f) => document.fonts.load(f).catch(() => undefined)));
 
   // Sky ground and a white card
   const bg = ctx.createLinearGradient(0, 0, W, H);
@@ -150,7 +152,7 @@ export async function downloadEnquiryReceipt(opts: { ref: string; summary: strin
   ctx.stroke();
   y += 170;
 
-  // Title: "Enquiry" + Charm "Received"
+  // Title: "Enquiry" + the accent word "Received"
   ctx.fillStyle = C.ink;
   ctx.font = `800 64px ${sans}`;
   ctx.textBaseline = "alphabetic";
@@ -158,7 +160,7 @@ export async function downloadEnquiryReceipt(opts: { ref: string; summary: strin
   fill(word1, x0, y);
   const tw = ctx.measureText(word1 + " ").width;
   ctx.fillStyle = C.coral700;
-  ctx.font = `700 76px ${script}`;
+  ctx.font = scriptFont;
   fill(t("Received", "طلبك"), ar ? x0 - tw : x0 + tw, y);
   y += 60;
 

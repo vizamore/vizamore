@@ -13,7 +13,7 @@ const nunito = localFont({
   display: "swap",
   fallback: ["Segoe UI", "system-ui", "sans-serif"],
 });
-const charm = localFont({ src: "./fonts/charm-latin-700-normal.woff2", weight: "700", style: "normal", variable: "--font-charm", display: "swap", fallback: ["Segoe Script", "cursive"] });
+const momo = localFont({ src: "./fonts/momo-trust-display-latin-400-normal.woff2", weight: "400", style: "normal", variable: "--font-momo", display: "swap", fallback: ["Arial Black", "system-ui", "sans-serif"] });
 const signika = localFont({ src: "./fonts/signika-latin-wght-normal.woff2", weight: "300 700", style: "normal", variable: "--font-signika", display: "swap", fallback: ["Segoe UI", "system-ui", "sans-serif"] });
 
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ export const viewport: Viewport = { themeColor: "#0A1E2B", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${nunito.variable} ${charm.variable} ${signika.variable}`}>
+    <html lang="en" className={`${nunito.variable} ${momo.variable} ${signika.variable}`}>
       <body className="bg-ink-50">
         <ToastProvider>{children}</ToastProvider>
       </body>

@@ -66,7 +66,9 @@
 - [x] Round 17 fixes: the site no longer remounts the whole page about a second after load (Lenis was wrapping the page and only switched on after the pointer check), which also dropped early clicks; end-to-end tests open the Destination picker through a shared retrying helper, and the password test resets its demo account first so an interrupted run can't lock later runs out
 - [x] Hero photo restored and upscaled to 3344 x 1882 (same shot, new blur placeholder, Open Graph size updated); brand-kit logo work committed (flight, orbit, swoosh and symbol studies, rebuilt kit)
 - [x] Logo wordmark set in Momo Trust Display ("Vizamore", capital V); kit extended with Sky and one-colour versions of every mark and lockup, Sky wordmark, Sky app icon and light, dark and Sky favicons (with .ico files); site, portal and webmail skin updated, logo widths re-measured (3.246:1)
-- [x] Flight reference image taken out of the repository (kept locally, ignored by git)
+- [x] Flight reference image taken out of the repository and its history (kept locally, ignored by git)
+- [x] Round 18: the accent word is Momo Trust Display instead of Charm (briefly Boldonse; web, portal, share receipt; 1.04em, capitals about a tenth above Nunito; Arabic keeps Aref Ruqaa). `deploy/GO-LIVE.md` 3a: sending through a relay when the host blocks outbound port 25
+- [x] Round 19: phone enquiry heading accents "Go" ("تسافر" on /ar); selected pills are sky-700 blue glass (light sky in dark mode) instead of Deep Sea; theme and language toggles are separate pills; the dock and header pills no longer drop in from the old scroll position on the first tab switch after scrolling (`layoutScroll` on the fixed header and dock); theme and language changes play a liquid ripple (a view transition that spreads out from the toggle with a feathered edge); dark mode no longer resets to light when switching language; the phone hero photo is no longer mirrored on Arabic pages (only desktop flips it, for the headline)
 
 ## Open
 - [ ] Native review of the Arabic copy

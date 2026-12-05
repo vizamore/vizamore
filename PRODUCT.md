@@ -44,7 +44,7 @@ A consultant-led service with a Dubai team that has more than 10 years of indust
 
 ## Brand Commitments
 
-- Brand kit in `brand-kit/` is binding: Sky Blue `#0593C6`, Snowy White `#FEFDFE`, Coral Red `#FD614B` (enquiry buttons and accents), Deep Sea `#0A1E2B` ink; Nunito for almost everything, one Charm word per heading, Signika for data and tags only; logo files in `brand-kit/logo/`.
+- Brand kit in `brand-kit/` is binding: Sky Blue `#0593C6`, Snowy White `#FEFDFE`, Coral Red `#FD614B` (enquiry buttons and accents), Deep Sea `#0A1E2B` ink; Nunito for almost everything, one Momo Trust Display accent word per heading (Charm until December 2026), Signika for data and tags only; logo files in `brand-kit/logo/`.
 - User-pinned look: liquid glass on navigation and controls, blurred out-of-focus animated blobs behind content on a sky ground. Fluted glass was removed at the user's request (2026-11-27 revision), as were sideways-scrolling strips. Visas lead, tours are secondary. Hero photo supplied by the user (traveller with a coral suitcase in an airport). Desktop hero modelled on a framed landing-page reference; mobile modelled on a travel-app reference with category tiles and a floating bottom nav.
 - The rest of the site should feel like the user's HolidayBud project: big, easy to read, uncluttered.
 - Voice: warm, clear, reassuring; "you" and "we"; no travel clichés; no eyebrow labels; no em dashes in copy.

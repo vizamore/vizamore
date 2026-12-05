@@ -19,9 +19,9 @@ const nunito = localFont({
   display: "swap",
   fallback: ["Segoe UI", "system-ui", "sans-serif"],
 });
-// Charm blocks briefly instead of swapping: one accent word should appear once,
-// in its own face, not jump from a fallback script.
-const charm = localFont({ src: "../fonts/charm-latin-700-normal.woff2", weight: "700", style: "normal", variable: "--font-charm", display: "block", fallback: ["Segoe Script", "cursive"] });
+// Momo Trust Display (the accent word) blocks briefly instead of swapping: one accent word
+// should appear once, in its own face, not jump from a fallback.
+const momo = localFont({ src: "../fonts/momo-trust-display-latin-400-normal.woff2", weight: "400", style: "normal", variable: "--font-momo", display: "block", fallback: ["Arial Black", "system-ui", "sans-serif"] });
 const signika = localFont({ src: "../fonts/signika-latin-wght-normal.woff2", weight: "300 700", style: "normal", variable: "--font-signika", display: "swap", fallback: ["Segoe UI", "system-ui", "sans-serif"] });
 // Arabic: Tajawal for text (paired with Nunito, which has no Arabic letters) and
 // Aref Ruqaa for the accent word. Arabic-only subsets, loaded when Arabic text renders.
@@ -102,7 +102,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       lang={htmlLangOf(lang)}
       dir={dirOf(lang)}
       suppressHydrationWarning
-      className={`${nunito.variable} ${charm.variable} ${signika.variable} ${tajawal.variable} ${ruqaa.variable}`}
+      className={`${nunito.variable} ${momo.variable} ${signika.variable} ${tajawal.variable} ${ruqaa.variable}`}
     >
       <body>
         <Script id="vz-theme" strategy="beforeInteractive">

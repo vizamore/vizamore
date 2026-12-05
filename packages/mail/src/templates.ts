@@ -1,6 +1,6 @@
 // Transactional email templates. Table layout and inline styles so they
-// render in Outlook and Gmail alike. Brand colours from brand-kit/tokens; Charm
-// is never used in email (web fonts fail there and the brand rule says render
+// render in Outlook and Gmail alike. Brand colours from brand-kit/tokens; the accent
+// font (Momo Trust Display) is never used in email (web fonts fail there and the brand rule says render
 // it as an image instead, which these messages don't need).
 
 const C = {

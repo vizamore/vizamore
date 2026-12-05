@@ -47,7 +47,10 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
       {/* On the home page the header starts inside the hero frame's top edge;
           once you scroll, the frame lets go and it becomes a floating bar.
           In dark mode the photo's top scrim turns Deep Sea, so the header follows the theme. */}
-      <header
+      {/* layoutScroll on a fixed element tells Motion the nav pill lives in the
+          viewport, so page scroll never enters its slide (see MobileTabBar). */}
+      <motion.header
+        layoutScroll
         data-framed={framed || undefined}
         className={cn(
           "fixed inset-x-0 z-50 transition-[top] duration-500 ease-[var(--ease-out)]",
@@ -121,7 +124,7 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
             </div>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       <AnimatePresence>
         {menu ? (
@@ -200,8 +203,12 @@ export function MobileTabBar({ signedIn }: { signedIn: boolean }) {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href.split("/").slice(0, 2).join("/")));
   // Always on screen: a floating liquid-glass dock. No fade or blur strip behind
   // it; the page scrolls freely underneath and bends through the glass rim.
+  // layoutScroll on the fixed <nav>: Motion then measures the sliding pill in
+  // the viewport, not the page. Without it, switching tabs after scrolling (the
+  // new page opens at the top) made the pill drop in from the old scroll distance.
   return (
-    <nav
+    <motion.nav
+      layoutScroll
       aria-label={t("Quick", "روابط سريعة")}
       data-tabbar
       className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[max(12px,env(safe-area-inset-bottom))] lg:hidden"
@@ -228,6 +235,6 @@ export function MobileTabBar({ signedIn }: { signedIn: boolean }) {
           );
         })}
       </ul>
-    </nav>
+    </motion.nav>
   );
 }
