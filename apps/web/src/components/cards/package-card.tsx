@@ -49,7 +49,7 @@ export function PackageCard({
   const price = p.priceFrom ? formatAEDL(p.priceFrom, lang) : null;
   const nights = nightsLabel(p.nights, lang);
   return (
-    <article className={cn("group relative flex h-full flex-col overflow-hidden rounded-xl bg-snow shadow-md transition-shadow duration-300 hover:shadow-lg", className)}>
+    <article className={cn("group relative flex h-full flex-col overflow-hidden rounded-xl bg-snow shadow-md vz-lift hover:shadow-lg", className)}>
       <div className={cn("relative overflow-hidden", size === "lg" ? "aspect-[4/3] sm:aspect-[16/11]" : "aspect-[4/3]")}>
         <Image
           src={p.heroImage}

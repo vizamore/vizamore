@@ -6,10 +6,16 @@ import { MotionConfig } from "motion/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import { springSoft } from "./springs";
+
+/** easeOutQuint: anchored jumps start briskly and land softly. */
+const easeOutQuint = (t: number) => 1 - Math.pow(1 - t, 5);
 
 let registered = false;
 // The live Lenis instance (window.lenis only holds version info in Lenis 1.3).
-let currentLenis: { scrollTo: (target: string | HTMLElement | number, opts?: { offset?: number; duration?: number }) => void } | null = null;
+let currentLenis: {
+  scrollTo: (target: string | HTMLElement | number, opts?: { offset?: number; duration?: number; easing?: (t: number) => number }) => void;
+} | null = null;
 export function registerGsap() {
   if (registered || typeof window === "undefined") return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -94,19 +100,22 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   // check ran after hydration, and React rebuilt the whole page: anything
   // clicked or typed in the first second was lost.
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="user" transition={springSoft}>
       {children}
       {reduced ? null : (
         <ReactLenis
           root
           ref={lenisRef}
           options={{
-            duration: 1.1,
-            easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            // Lerp instead of a fixed duration: each frame closes 9% of the gap,
+            // so a flick glides out and a new wheel tick picks up from where
+            // the page is, with no restart or stall between ticks.
+            lerp: 0.09,
+            wheelMultiplier: 1,
             smoothWheel: true,
             syncTouch: false,
             autoRaf: false,
-            anchors: { offset: -96 },
+            anchors: { offset: -96, duration: 1.2, easing: easeOutQuint },
             // Let lists, popovers and dialogs scroll natively instead of the page.
             prevent: (node: HTMLElement) =>
               !!node.closest?.(".vz-popover, .vz-scroll, [data-lenis-prevent], [role='listbox'], [role='dialog'], [data-rac][data-trigger]"),
@@ -120,7 +129,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 /** Scroll smoothly to an element or the top (falls back to native). */
 export function scrollToTarget(target: string | HTMLElement | number, offset = -96) {
   if (currentLenis) {
-    currentLenis.scrollTo(target, { offset, duration: 1.1 });
+    currentLenis.scrollTo(target, { offset, duration: 1.2, easing: easeOutQuint });
     return;
   }
   if (typeof target === "number") window.scrollTo({ top: target, behavior: "smooth" });

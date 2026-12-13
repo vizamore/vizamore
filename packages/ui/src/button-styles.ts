@@ -6,10 +6,11 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const base =
   "relative inline-flex items-center justify-center gap-2 rounded-pill font-bold whitespace-nowrap select-none " +
-  "transition-[background-color,color,box-shadow,transform,opacity] duration-200 ease-out " +
+  // vz-press: colours ease, the press springs back with a small overshoot.
+  "vz-press [--press-scale:0.96] " +
   "outline-hidden focus-visible:shadow-[var(--focus-ring)] data-[focus-visible]:shadow-[var(--focus-ring)] " +
   "disabled:opacity-50 disabled:cursor-not-allowed data-[disabled]:opacity-50 data-[disabled]:cursor-not-allowed " +
-  "active:scale-[0.98] data-[pressed]:scale-[0.98] cursor-pointer";
+  "cursor-pointer";
 
 const variants: Record<ButtonVariant, string> = {
   accent: "tone-keep bg-coral-500 text-deep hover:bg-coral-400 data-[hovered]:bg-coral-400 shadow-[0_10px_24px_-8px_rgba(253,97,75,0.55)]",

@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Info, TriangleAlert, X } from "./icons";
 import { cn } from "./cn";
 import { useUiText } from "./ui-text";
+import { springPop } from "./motion/springs";
 
 // ---------------------------------------------------------------- modal dialog
 
@@ -106,7 +107,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               initial={{ opacity: 0, y: 16, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, transition: { duration: 0.15 } }}
-              transition={{ type: "spring", stiffness: 380, damping: 32 }}
+              transition={springPop}
               role={t.tone === "error" ? "alert" : "status"}
               className="glass glass-strong pointer-events-auto flex max-w-md items-start gap-3 rounded-lg px-4 py-3 text-base font-semibold"
             >

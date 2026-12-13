@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "@/components/site/link";
 import { AnimatePresence, motion } from "motion/react";
-import { RevealText, buttonClass, cn, LiquidPill } from "@vizamore/ui";
+import { RevealText, buttonClass, cn, LiquidPill, springSoft } from "@vizamore/ui";
 import { PackageCard, type PackageCardData } from "@/components/cards/package-card";
 import { useLang, useTr } from "@/i18n/client";
 import { categoryLabel } from "@/i18n/data";
@@ -67,7 +67,7 @@ export function PackagesSection({ packages, categories }: { packages: PackageCar
                 key={p.slug}
                 layout
                 initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0, transition: { delay: i * 0.04, duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
+                animate={{ opacity: 1, y: 0, transition: { ...springSoft, delay: i * 0.04 } }}
                 exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.15 } }}
               >
                 <PackageCard p={p} tileOnPhone />

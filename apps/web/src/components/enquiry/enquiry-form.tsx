@@ -29,6 +29,7 @@ import {
   useToast,
   type PhoneValue,
   LiquidPill,
+  springPop,
 } from "@vizamore/ui";
 import { addDays, enquirySchema, formatPhone, nightsBetween, toE164, type Service, type ServiceGroupId } from "@vizamore/core";
 import { submitEnquiry } from "@/lib/actions/enquiry";
@@ -484,7 +485,7 @@ export function EnquiryForm({
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6, transition: { duration: 0.12 } }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              transition={springPop}
               className="flex min-w-0 flex-1 items-stretch divide-x divide-ink-200/80"
             >
               {[...fields, phoneField].map((f, i) => (

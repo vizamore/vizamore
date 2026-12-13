@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { BedDouble, Plane, ShieldCheck } from "@vizamore/ui/icons";
-import { BlobField, RevealText, Segmented } from "@vizamore/ui";
+import { BlobField, RevealText, Segmented, springSoft } from "@vizamore/ui";
 import type { Service } from "@vizamore/core";
 import { useEnquiry } from "@/components/enquiry/enquiry-context";
 import { useTr } from "@/i18n/client";
@@ -107,7 +107,7 @@ export function OthersBand() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8, transition: { duration: 0.12 } }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              transition={springSoft}
               className="grid gap-5 sm:grid-cols-[1fr_1.05fr]"
             >
               <div className="relative aspect-[16/10] overflow-hidden rounded-lg sm:aspect-auto sm:min-h-[300px]">

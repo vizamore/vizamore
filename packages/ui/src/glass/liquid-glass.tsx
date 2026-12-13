@@ -18,6 +18,7 @@ import { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState, ty
 import { createPortal } from "react-dom";
 import { motion, type Transition } from "motion/react";
 import { cn } from "../cn";
+import { springBounce } from "../motion/springs";
 
 type Optics = {
   /** Width of the curved rim, px. Defaults to 40% of the corner radius, 8 to 18 px. */
@@ -207,9 +208,6 @@ export function useLiquidRefraction<T extends HTMLElement>(optics: Optics = {}) 
     : null;
   return { ref, style, svg, refracting: Boolean(map) };
 }
-
-/** Apple-like spring: settles quickly with one soft overshoot. */
-export const springBounce: Transition = { type: "spring", bounce: 0.3, visualDuration: 0.42 };
 
 type PillProps = {
   layoutId: string;

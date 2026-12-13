@@ -35,7 +35,7 @@ export function DestinationsStrip() {
             <Link
               key={p.code}
               href={`/tours?country=${p.code}`}
-              className="group flex flex-col overflow-hidden rounded-xl bg-snow shadow-md outline-hidden transition-shadow hover:shadow-lg focus-visible:shadow-[var(--focus-ring)]"
+              className="group flex flex-col overflow-hidden rounded-xl bg-snow shadow-md outline-hidden vz-lift hover:shadow-lg focus-visible:shadow-[var(--focus-ring)]"
             >
               <div className="relative aspect-[4/3] overflow-hidden lg:aspect-[16/10]">
                 <Image src={p.img} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]" {...blurProps(p.img)} />

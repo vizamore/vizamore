@@ -60,7 +60,8 @@ Server actions get Next's built-in origin check against cross-site posts.
 - DESIGN.md (with `.impeccable/design.json`) records the shipped design system: tokens, components and the rules behind them.
 - `packages/ui/src/styles/tokens.css` maps the brand kit into Tailwind's theme; glass and skeleton classes live in `index.css`.
 - The home hero (`components/home/hero.tsx`) is a full-bleed photo under an inset white frame. `SiteHeader` has a `framed` state on the home page at the top (it sits inside the frame's top edge) and a floating-bar state once you scroll past 48px or on any other page. `MobileTabBar` stays hidden until the page has scrolled half a screen.
-- Icons: `@vizamore/ui/icons` wraps Phosphor's SSR entry with the old lucide names (fill weight for pictorial icons, bold for glyphs), so it works in server and client components alike.
+- Icons: `@vizamore/ui/icons` wraps Phosphor's SSR entry with the old lucide names (fill weight for pictorial icons, bold for glyphs), so it works in server and client components alike. Plane, PlaneTakeoff and PlaneLanding are inline Material Symbols Rounded paths behind the same props.
+- Springs live in `packages/ui/src/motion/springs.ts`; `MotionProvider` makes `springSoft` the default transition for every motion component. `Reveal` turns CSS transitions off on its targets while GSAP moves them (cards carry `.vz-lift`) and clears that when done.
 - `MotionProvider` runs Lenis on GSAP's ticker and keeps ScrollTrigger in sync. Lenis (root mode) is rendered beside the page, never around it, so turning it on after the pointer check doesn't remount the page and drop early clicks or typing. Everything respects `prefers-reduced-motion`; glass respects `prefers-reduced-transparency`.
 
 ## Languages (English and Arabic)

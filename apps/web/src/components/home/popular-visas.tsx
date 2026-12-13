@@ -46,7 +46,7 @@ export function PopularVisas() {
           {POPULAR_VISAS.map((raw) => {
             const v = visaText(raw, lang);
             return (
-              <article key={v.slug} className="group relative flex flex-col overflow-hidden rounded-xl bg-snow shadow-md transition-shadow duration-300 hover:shadow-lg">
+              <article key={v.slug} className="group relative flex flex-col overflow-hidden rounded-xl bg-snow shadow-md vz-lift hover:shadow-lg">
                 <div className="relative aspect-[16/10] overflow-hidden sm:aspect-[16/11] lg:aspect-[16/10]">
                   <Image
                     src={v.image}

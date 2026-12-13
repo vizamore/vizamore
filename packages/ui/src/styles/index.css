@@ -4,7 +4,8 @@
 /* dark: utilities follow the site theme (data-theme on <html>), not the OS directly. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Spring release for toggles: under-damped, one ~8% overshoot, settles in about 0.5s. */
+/* The site's spring: under-damped, one ~8% overshoot, settles in about 0.5s.
+   Every press, lift, popover and dialog entrance uses it. */
 :root {
   --ease-spring: linear(0, 0.029, 0.103, 0.207, 0.326, 0.45, 0.571, 0.683, 0.782, 0.866, 0.935, 0.989, 1.029, 1.056, 1.073, 1.082, 1.083, 1.08, 1.073, 1.064, 1.054, 1.044, 1.034, 1.025, 1.017, 1.01, 1.004, 1, 1);
 }
@@ -132,17 +133,6 @@
       0 10px 22px -8px rgba(7, 105, 142, 0.45);
   }
 
-  /* Press feel for toggles and tabs: a quick give on press, then a springy
-     release with one soft overshoot (the Apple HIG "direct manipulation" feel). */
-  .vz-press {
-    transition: transform 520ms var(--ease-spring);
-  }
-  .vz-press:active,
-  .vz-press[data-pressed] {
-    transform: scale(0.95);
-    transition: transform 110ms var(--ease-out);
-  }
-
   /* Thin rounded scrollbar for scrolling areas inside rounded surfaces. */
   .vz-scroll { scrollbar-width: thin; scrollbar-color: var(--color-sky-300) transparent; scrollbar-gutter: stable; }
   .vz-scroll::-webkit-scrollbar { width: 10px; }
@@ -159,11 +149,11 @@
   }
 
   /* ------------------------------------------------------------ RAC overlays */
-  .vz-popover[data-entering] { animation: vz-pop-in 180ms var(--ease-out); }
+  .vz-popover[data-entering] { animation: vz-pop-in 440ms var(--ease-spring); }
   .vz-popover[data-exiting] { animation: vz-pop-out 120ms ease-in forwards; }
   .vz-modal-overlay[data-entering] { animation: vz-fade-in 220ms var(--ease-out); }
   .vz-modal-overlay[data-exiting] { animation: vz-fade-out 160ms ease-in forwards; }
-  .vz-modal[data-entering] { animation: vz-rise-in 320ms var(--ease-out); }
+  .vz-modal[data-entering] { animation: vz-rise-in 580ms var(--ease-spring); }
   .vz-modal[data-exiting] { animation: vz-rise-out 160ms ease-in forwards; }
 
   /* ------------------------------------------------------------ heading reveal masks
@@ -185,12 +175,46 @@
   }
 }
 
-@keyframes vz-pop-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+@keyframes vz-pop-in { from { opacity: 0; transform: translateY(-8px) scale(0.96); } 40% { opacity: 1; } }
 @keyframes vz-pop-out { to { opacity: 0; transform: translateY(-4px) scale(0.98); } }
 @keyframes vz-fade-in { from { opacity: 0; } }
 @keyframes vz-fade-out { to { opacity: 0; } }
-@keyframes vz-rise-in { from { opacity: 0; transform: translateY(24px) scale(0.98); } }
+@keyframes vz-rise-in { from { opacity: 0; transform: translateY(32px) scale(0.96); } 35% { opacity: 1; } }
 @keyframes vz-rise-out { to { opacity: 0; transform: translateY(12px); } }
+
+/* ------------------------------------------------------------ spring feel
+   Kept outside the layers on purpose: unlayered rules beat Tailwind's
+   transition-* utilities, which would otherwise replace the spring on any
+   element that also says transition-colors. */
+
+/* Press: a quick give on press, then a springy release with one soft
+   overshoot (the Apple HIG "direct manipulation" feel). Colours still ease. */
+.vz-press {
+  transition-property: transform, color, background-color, border-color, box-shadow, opacity;
+  transition-duration: 560ms, 200ms, 200ms, 200ms, 240ms, 200ms;
+  transition-timing-function: var(--ease-spring), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out);
+}
+.vz-press:active,
+.vz-press[data-pressed] {
+  transform: scale(var(--press-scale, 0.95));
+  transition-duration: 110ms, 200ms, 200ms, 200ms, 240ms, 200ms;
+  transition-timing-function: var(--ease-out);
+}
+
+/* Lift: cards rise on hover with a little bounce and dip when pressed. */
+.vz-lift {
+  transition-property: transform, box-shadow;
+  transition-duration: 640ms, 320ms;
+  transition-timing-function: var(--ease-spring), var(--ease-out);
+}
+@media (hover: hover) {
+  .vz-lift:hover { transform: translateY(-6px); }
+}
+.vz-lift:active {
+  transform: translateY(-1px) scale(0.985);
+  transition-duration: 120ms, 320ms;
+  transition-timing-function: var(--ease-out);
+}
 
 @media (prefers-reduced-transparency: reduce) {
   .liquid-glass { background: var(--glass-fill-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -209,4 +233,5 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .vz-lift:hover, .vz-lift:active, .vz-press:active, .vz-press[data-pressed] { transform: none; }
 }

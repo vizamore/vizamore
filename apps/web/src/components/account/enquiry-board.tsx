@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Chat, ChevronDown, Plane } from "@vizamore/ui/icons";
 import { BOARD_STEPS, boardStepIndex, type EnquiryDetails, type LeadStatus, type Service } from "@vizamore/core";
-import { BoardStatus, cn, type BoardTone, type ConversationMessage } from "@vizamore/ui";
+import { BoardStatus, cn, springSoft, type BoardTone, type ConversationMessage } from "@vizamore/ui";
 import { CustomerConversation } from "@/components/conversation/customer-conversation";
 import { useLang, useTr } from "@/i18n/client";
 import { boardHint, boardLabel, formatDayL, formatRangeL, serviceLabel, summariseEnquiryL } from "@/i18n/data";
@@ -157,7 +157,7 @@ function BoardRow({ lead, defaultOpen }: { lead: BoardLead; defaultOpen: boolean
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={springSoft}
             className="overflow-hidden border-t border-ink-200/70 bg-white/50"
           >
             <ol className="space-y-5 p-5 sm:p-6">

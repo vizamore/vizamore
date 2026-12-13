@@ -75,5 +75,6 @@ A feature is done when its rows below pass, the docs it touches are updated, and
 - [x] Light mode is the default (even on a device set to dark); dark mode is opt-in with the header toggle, survives a reload and has no light flash on load (e2e/i18n.spec.ts).
 - [x] A visa or tour page's enquiry form always shows that page's destination, even after a different one was picked on another page (e2e/i18n.spec.ts).
 - [x] Switching pages from the phone dock or the header slides the selected pill sideways only, even after scrolling.
+- [x] Buttons, tabs and toggles give on press and spring back; cards lift on hover with a small overshoot; under reduced motion none of them move.
 - [x] Changing theme or language reveals the new page in a ripple from the toggle (instant under reduced motion); switching language keeps the chosen theme.
 - [x] Accent words are never clipped while headings reveal, and headings with an accent word have room above and below.

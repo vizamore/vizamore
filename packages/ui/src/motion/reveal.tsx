@@ -120,13 +120,18 @@ export function Reveal({
               ? { scale: 0.94, opacity: 0 }
               : { opacity: 0 };
     const ctx = gsap.context(() => {
+      // Cards carry a CSS spring on transform (.vz-lift); left on, it would
+      // chase every frame GSAP writes and the reveal would lag behind.
+      gsap.set(targets, { transition: "none" });
       gsap.from(targets, {
         ...from,
-        duration: effect.startsWith("clip") ? 1.2 : 0.9,
-        ease: effect.startsWith("clip") ? "expo.inOut" : "expo.out",
+        // Rising and scaling cards land with a small overshoot, like the
+        // springs elsewhere; wipes and fades stay smooth.
+        duration: effect.startsWith("clip") ? 1.2 : effect === "fade" ? 0.9 : 1,
+        ease: effect.startsWith("clip") ? "expo.inOut" : effect === "rise" ? "back.out(1.3)" : effect === "scale" ? "back.out(1.6)" : "expo.out",
         delay,
         stagger: stagger ?? 0,
-        clearProps: "clipPath,transform,opacity",
+        clearProps: "clipPath,transform,opacity,transition",
         scrollTrigger: { trigger: el, start: revealStart(start), once: true },
       });
     }, el);

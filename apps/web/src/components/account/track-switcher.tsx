@@ -2,16 +2,13 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { cn, LiquidPill } from "@vizamore/ui";
+import { cn, LiquidPill, springSoft } from "@vizamore/ui";
 import { AtSign, Ticket } from "@vizamore/ui/icons";
 import { SignInForm } from "./sign-in-form";
 import { TrackForm } from "./track-form";
 import { useTr } from "@/i18n/client";
 
 type Way = "email" | "phone";
-
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * One card: pick how to look the enquiry up and the fields change to match.
@@ -71,7 +68,7 @@ export function TrackSwitcher({ initial = "email" }: { initial?: Way }) {
         role="tabpanel"
         aria-label={t("Your details", "بياناتك")}
         layout={!reduce}
-        transition={{ duration: 0.35, ease: EASE }}
+        transition={springSoft}
         className="relative mt-5"
       >
         <AnimatePresence mode="popLayout" initial={false} custom={dir}>
@@ -87,7 +84,7 @@ export function TrackSwitcher({ initial = "email" }: { initial?: Way }) {
             initial="enter"
             animate="center"
             exit="exit"
-            transition={{ duration: reduce ? 0 : 0.3, ease: EASE }}
+            transition={reduce ? { duration: 0 } : springSoft}
           >
             {way === "phone" ? <TrackForm bare /> : <SignInForm bare />}
           </motion.div>

@@ -8,9 +8,9 @@
 | Language | TypeScript | 5.9 | TS 7 (native) isn't supported by Next's type check yet |
 | Styling | Tailwind CSS v4 (`@theme` tokens) | 4.3 | Brand tokens only; the default palette is cleared |
 | Accessible controls | React Aria Components | 1.22 | Searchable selects, multi-select, calendars, dialogs with keyboard and screen-reader support |
-| Motion | GSAP (ScrollTrigger, SplitText) + Lenis | 3.15 / 1.3 | Smooth scrolling and line reveals on one clock |
+| Motion | GSAP (ScrollTrigger, SplitText) + Lenis | 3.15 / 1.3 | Smooth scrolling (lerp 0.09, fine pointers) and line reveals on one clock |
 | Micro-motion | motion (Framer Motion) | 14 | Tab pills, presence and layout transitions |
-| Icons | @phosphor-icons/react (site, shared UI) · lucide-react (portal) | 2.1 · 1.x | Filled icons on the public site via `@vizamore/ui/icons` (fill weight; bold for small glyphs) |
+| Icons | @phosphor-icons/react (site, shared UI) · lucide-react (portal) | 2.1 · 1.x | Filled icons on the public site via `@vizamore/ui/icons` (fill weight; bold for small glyphs). The three plane icons are Material Symbols Rounded paths (Apache 2.0), inlined |
 | Push | web-push | 3.x | Live enquiry updates to installed or subscribed devices (VAPID) |
 | Review build | Next static export (webpack) | 16 | `npm run build:demo`: backend-free copy of the site for GitHub Pages |
 | Flags | country-flag-icons (SVG files in `public/flags`) | 1.6 | Windows can't render flag emoji |

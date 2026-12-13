@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Heart, X } from "@vizamore/ui/icons";
 import { COUNTRIES } from "@vizamore/core";
-import { NativeSelect, cn, LiquidPill } from "@vizamore/ui";
+import { NativeSelect, cn, LiquidPill, springSoft } from "@vizamore/ui";
 import { PackageCard, type PackageCardData } from "@/components/cards/package-card";
 import { useSaved } from "@/components/cards/save-button";
 import { useLang, useTr } from "@/i18n/client";
@@ -122,7 +122,7 @@ export function TourBrowser({ packages, categories }: { packages: Row[]; categor
         <motion.div layout className="mt-6 grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
           <AnimatePresence mode="popLayout" initial={false}>
             {shown.map((p) => (
-              <motion.div key={p.slug} layout initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.12 } }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>
+              <motion.div key={p.slug} layout initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.12 } }} transition={springSoft}>
                 <PackageCard p={p} tileOnPhone />
               </motion.div>
             ))}

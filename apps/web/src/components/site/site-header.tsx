@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "@/components/site/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Compass, Home, Menu, Phone, Route, TreePalm, UserRound, X, Stamp } from "@vizamore/ui/icons";
-import { cn, LiquidPill, useLiquidRefraction } from "@vizamore/ui";
+import { cn, LiquidPill, springPop, useLiquidRefraction } from "@vizamore/ui";
 import { nav, site } from "@/config/site";
 import { useBarePath, useLang, useTr } from "@/i18n/client";
 import { Logo } from "./logo";
@@ -159,7 +159,7 @@ export function SiteHeader({ signedIn }: { signedIn: boolean }) {
                   { href: "/insurance", label: "Travel insurance", ar: "تأمين السفر" },
                   { href: "/contact", label: "Contact", ar: "تواصل معنا" },
                 ].map((n, i) => (
-                  <motion.li key={n.href} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0, transition: { delay: 0.04 * i, duration: 0.35, ease: [0.22, 1, 0.36, 1] } }}>
+                  <motion.li key={n.href} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0, transition: { ...springPop, delay: 0.04 * i } }}>
                     <Link
                       href={n.href}
                       aria-current={active(n.href) ? "page" : undefined}

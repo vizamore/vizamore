@@ -5,7 +5,8 @@ export { buttonClass, type ButtonVariant, type ButtonSize } from "./button-style
 export { Spinner, Skeleton, LoadingBlock } from "./spinner";
 export { GlassPanel } from "./glass/panel";
 export { BlobField } from "./glass/blob-field";
-export { LiquidPill, LiquidSurface, useLiquidRefraction, canRefract, springBounce } from "./glass/liquid-glass";
+export { LiquidPill, LiquidSurface, useLiquidRefraction, canRefract } from "./glass/liquid-glass";
+export { springBounce, springSoft, springPop, exitQuick } from "./motion/springs";
 export { MotionProvider, registerGsap, scrollToTarget, usePrefersReducedMotion } from "./motion/motion-provider";
 export { RevealText, Reveal, Parallax, DrawOnScroll } from "./motion/reveal";
 export { useMedia, useIsPhone } from "./use-media";
